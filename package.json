@@ -1,0 +1,28 @@
+{
+  "name": "brainsprinkles",
+  "version": "1.0.0",
+  "description": "*A cozy little place for everything in your head.* 🦄☕🐶",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "esbuild frontend/universe.js --bundle --format=iife --outfile=static/universe.bundle.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CristylePGarrard/BrainSprinkles.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/CristylePGarrard/BrainSprinkles/issues"
+  },
+  "homepage": "https://github.com/CristylePGarrard/BrainSprinkles#readme",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

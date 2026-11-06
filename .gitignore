@@ -16,3 +16,5 @@ dist/
 *.spec.bak
 # Generated icon assets
 assets/BrainSprinkles.iconset/
+# Node dependencies
+node_modules/

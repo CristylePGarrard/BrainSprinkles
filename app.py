@@ -97,6 +97,38 @@ def entry_dict(row):
 def index():
     return render_template("index.html")
 
+@app.get("/universe")
+def universe():
+    return render_template("universe.html")
+
+@app.get("/api/universe")
+def universe_data():
+    with db() as con:
+        rows = con.execute("""
+            SELECT *
+            FROM entries
+            WHERE deleted=0 AND is_archived=0
+            ORDER BY updated_at DESC
+        """).fetchall()
+
+        links = con.execute("""
+            SELECT
+                l.source_id,
+                l.target_id
+            FROM links l
+            JOIN entries source ON source.id=l.source_id
+            JOIN entries target ON target.id=l.target_id
+            WHERE source.deleted=0
+              AND source.is_archived=0
+              AND target.deleted=0
+              AND target.is_archived=0
+        """).fetchall()
+
+    return jsonify({
+        "entries": [entry_dict(row) for row in rows],
+        "links": [dict(link) for link in links]
+    })
+
 @app.get("/api/entries")
 def entries():
     q = request.args.get("q", "").strip()
