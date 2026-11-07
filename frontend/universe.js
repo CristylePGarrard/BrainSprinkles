@@ -16,6 +16,21 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.z = 5;
 
+function getViewPosition(xPercent, yPercent, z) {
+    const distance = camera.position.z - z;
+
+    const visibleHeight =
+        2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
+
+    const visibleWidth = visibleHeight * camera.aspect;
+
+    return {
+        x: (xPercent / 100) * visibleWidth / 2,
+        y: (yPercent / 100) * visibleHeight / 2,
+        z
+    };
+}
+
 // ----------------------------------------
 // RENDERER
 // ----------------------------------------
@@ -86,6 +101,401 @@ const starMaterial = new THREE.PointsMaterial({
 
 const stars = new THREE.Points(starGeometry, starMaterial);
 scene.add(stars);
+// ----------------------------------------
+// CELESTIAL OBJECTS
+// ----------------------------------------
+
+const celestialObjects = [];
+
+const celestialColors = {
+    turquoise: 0x36f1d0,
+    pink: 0xff6ec7,
+    lavender: 0xb99aff,
+    blue: 0x55aaff,
+    gold: 0xffd477
+};
+
+// Create a soft circular radial glow.
+function createGlowTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+
+    const ctx = canvas.getContext('2d');
+
+    const gradient = ctx.createRadialGradient(
+        64, 64, 0,
+        64, 64, 64
+    );
+
+    gradient.addColorStop(0, 'rgba(255,255,255,1)');
+    gradient.addColorStop(0.2, 'rgba(255,255,255,0.8)');
+    gradient.addColorStop(0.5, 'rgba(255,255,255,0.25)');
+    gradient.addColorStop(1, 'rgba(255,255,255,0)');
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 128, 128);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    return texture;
+}
+
+const celestialGlowTexture = createGlowTexture();
+
+// Create a glowing celestial orb.
+function createCelestialOrb({
+    x,
+    y,
+    z,
+    size,
+    color,
+    glowSize = 2.8,
+    rotationSpeed = 0.002,
+    ring = false,
+    ringColor = color,
+    ringTilt = 1.1,
+    ringScale = 2.3
+}) {
+    const group = new THREE.Group();
+
+    const geometry = new THREE.SphereGeometry(
+        size,
+        32,
+        32
+    );
+
+    const material = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.8,
+        roughness: 0.35,
+        metalness: 0.15
+    });
+
+    const planet = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    group.add(planet);
+
+    if (ring) {
+        const ringGeometry = new THREE.RingGeometry(
+            size * 1.35,
+            size * ringScale,
+            96
+        );
+
+        const ringMaterial = new THREE.MeshStandardMaterial({
+            color: ringColor,
+            emissive: ringColor,
+            emissiveIntensity: 0.45,
+            roughness: 0.4,
+            metalness: 0.25,
+            transparent: true,
+            opacity: 0.75,
+            side: THREE.DoubleSide,
+            depthWrite: false
+        });
+
+        const planetRing = new THREE.Mesh(
+            ringGeometry,
+            ringMaterial
+        );
+
+        planetRing.rotation.set(ringTilt, 0, -0.25);
+
+        group.add(planetRing);
+    }
+
+    // Soft glowing halo.
+    const glowMaterial = new THREE.SpriteMaterial({
+        map: celestialGlowTexture,
+        color,
+        transparent: true,
+        opacity: 0.85,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const glow = new THREE.Sprite(glowMaterial);
+
+    glow.scale.set(
+        size * glowSize * 1.6,
+        size * glowSize * 1.6,
+        1
+    );
+
+    group.add(glow);
+
+    group.position.set(x, y, z);
+
+    scene.add(group);
+
+    celestialObjects.push({
+        group,
+        planet,
+        rotationSpeed,
+
+        originalX: x,
+        originalY: y,
+
+        floatOffset: Math.random() * Math.PI * 2,
+        floatSpeed: 0.2 + Math.random() * 0.25,
+        floatAmount: 0.12 + Math.random() * 0.18,
+
+        driftOffsetX: Math.random() * Math.PI * 2,
+        driftOffsetY: Math.random() * Math.PI * 2,
+
+        driftSpeedX: 0.08 + Math.random() * 0.12,
+        driftSpeedY: 0.06 + Math.random() * 0.10,
+
+        driftAmountX: 0.25 + Math.random() * 0.35,
+        driftAmountY: 0.15 + Math.random() * 0.25
+    });
+
+    return group;
+}
+// ----------------------------------------
+// INITIAL CELESTIAL COLLECTION
+// ----------------------------------------
+
+const celestialLayout = [
+    {
+        x: -85, y: 65, z: -18, size: 0.48,
+        color: celestialColors.turquoise, glowSize: 3.5, ring: true
+    },
+    {
+        x: 85, y: 75, z: -22, size: 0.38,
+        color: celestialColors.pink, glowSize: 3.8
+    },
+    {
+        x: -55, y: 35, z: -24, size: 0.32,
+        color: celestialColors.lavender
+    },
+    {
+        x: 65, y: 30, z: -20, size: 0.28,
+        color: celestialColors.gold
+    },
+    {
+        x: -90, y: 10, z: -17, size: 0.35,
+        color: celestialColors.blue
+    },
+    {
+        x: 90, y: 10, z: -25, size: 0.42,
+        color: celestialColors.pink, glowSize: 3.8, ring: true, ringColor: celestialColors.lavender
+    },
+    {
+        x: 5, y: 85, z: -28, size: 0.22,
+        color: celestialColors.gold, ring: true, ringColor: celestialColors.turquoise, ringTilt: 0.5
+    },
+    {
+        x: 15, y: 45, z: -22, size: 0.20,
+        color: celestialColors.turquoise, glowSize: 4
+    }
+];
+
+celestialLayout.forEach((orb) => {
+    const position = getViewPosition(orb.x, orb.y, orb.z);
+
+    createCelestialOrb({
+        ...orb,
+        ...position
+    });
+});
+
+// Distant spiral galaxy
+function createSpiralGalaxy() {
+    const galaxyGroup = new THREE.Group();
+
+    const particleCount = 3500;
+    const armCount = 4;
+    const galaxyRadius = 17;
+
+    const positions = [];
+    const colors = [];
+
+    const coreColor = new THREE.Color(0xffe4c4);
+    const pinkColor = new THREE.Color(0xff6ec7);
+    const purpleColor = new THREE.Color(0xb99aff);
+    const blueColor = new THREE.Color(0x55aaff);
+
+    for (let i = 0; i < particleCount; i++) {
+        const radius = Math.pow(Math.random(), 0.7) * galaxyRadius;
+
+        const arm = i % armCount;
+        const armAngle = (arm / armCount) * Math.PI * 2;
+
+        const spiralAngle = armAngle + radius * 0.32;
+
+        const scatter = (Math.random() - 0.5) * 0.35;
+
+        const angle = spiralAngle + scatter;
+
+        const x = Math.cos(angle) * radius +
+            (Math.random() - 0.5) * 0.5;
+
+        const y = Math.sin(angle) * radius * 0.65 +
+            (Math.random() - 0.5) * 0.5;
+
+        const z = (Math.random() - 0.5) * 0.8;
+
+        positions.push(x, y, z);
+
+        const color = new THREE.Color();
+        const t = radius / galaxyRadius;
+
+        if (t < 0.3) {
+            color.copy(coreColor).lerp(pinkColor, t / 0.3);
+        } else if (t < 0.7) {
+            color.copy(pinkColor).lerp(purpleColor, (t - 0.3) / 0.4);
+        } else {
+            color.copy(purpleColor).lerp(blueColor, (t - 0.7) / 0.3);
+        }
+
+        colors.push(color.r, color.g, color.b);
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    geometry.setAttribute(
+        'color',
+        new THREE.Float32BufferAttribute(colors, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+        size: 0.10,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.8,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+        sizeAttenuation: true
+    });
+
+    const galaxy = new THREE.Points(geometry, material);
+    galaxyGroup.add(galaxy);
+
+    // Soft glowing galaxy core
+    const coreMaterial = new THREE.SpriteMaterial({
+        map: celestialGlowTexture,
+        color: 0xffa6df,
+        transparent: true,
+        opacity: 0.65,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const core = new THREE.Sprite(coreMaterial);
+    core.scale.set(5, 5, 1);
+
+    galaxyGroup.add(core);
+
+    // Place it far behind the clouds and planets
+    galaxyGroup.position.set(22, 15, -48);
+
+    // Tilt the galaxy slightly
+    galaxyGroup.rotation.x = 0.45;
+    galaxyGroup.rotation.z = -0.25;
+
+    scene.add(galaxyGroup);
+
+    return galaxyGroup;
+}
+
+const spiralGalaxy = createSpiralGalaxy();
+
+const shootingStars = [];
+
+const shootingStarColors = [
+    0xffffff,
+    0x36f1d0,
+    0xff6ec7,
+    0xb99aff
+];
+
+function createShootingStar() {
+    const group = new THREE.Group();
+
+    const color = shootingStarColors[
+        Math.floor(Math.random() * shootingStarColors.length)
+    ];
+    const direction = Math.random() < 0.5 ? 1 : -1;
+    const slope = 0.3 + Math.random() * 0.5;
+    // Bright star head
+    const headGeometry = new THREE.SphereGeometry(0.045, 8, 8);
+
+    const headMaterial = new THREE.MeshBasicMaterial({
+        color: 0xffffff
+    });
+
+    const head = new THREE.Mesh(headGeometry, headMaterial);
+    group.add(head);
+
+    // Glowing trail
+    const trailGeometry = new THREE.BufferGeometry();
+    const trailPositions = new Float32Array([
+        0, 0, 0,
+        -direction * 1.8,
+        -slope * 1.8,
+        0
+    ]);
+
+    trailGeometry.setAttribute(
+        'position',
+        new THREE.BufferAttribute(trailPositions, 3)
+    );
+
+    const trailMaterial = new THREE.LineBasicMaterial({
+        color,
+        transparent: true,
+        opacity: 0.8
+    });
+
+    const trail = new THREE.Line(trailGeometry, trailMaterial);
+    group.add(trail);
+
+    // Glow around the star
+    const glowMaterial = new THREE.SpriteMaterial({
+        map: celestialGlowTexture,
+        color,
+        transparent: true,
+        opacity: 0.9,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const glow = new THREE.Sprite(glowMaterial);
+    glow.scale.set(0.65, 0.65, 1);
+    group.add(glow);
+
+    group.position.set(
+        direction === 1 ? -22 : 22,
+        4 + Math.random() * 12,
+        -15 - Math.random() * 15
+    );
+
+    scene.add(group);
+
+    shootingStars.push({
+        group,
+        trailMaterial,
+        glowMaterial,
+        direction,
+        slope,
+        speed: 0.12 + Math.random() * 0.10,
+        life: 0,
+        maxLife: 55 + Math.random() * 35,
+        active: true
+    });
+}
 
 // ----------------------------------------
 // NEON GRID HORIZON
@@ -701,6 +1111,67 @@ function animate() {
         mistDrift.x,
         mistDrift.y
     );
+    // Gently float and rotate celestial objects.
+    const elapsed = performance.now() * 0.001;
+
+    celestialObjects.forEach((object) => {
+        // Gentle planetary rotation.
+        object.group.rotation.y += object.rotationSpeed;
+        object.group.rotation.x += object.rotationSpeed * 0.4;
+
+        // Independent horizontal wandering.
+        object.group.position.x =
+            object.originalX +
+            Math.sin(
+                elapsed * object.driftSpeedX + object.driftOffsetX
+            ) * object.driftAmountX;
+
+        // Vertical floating and wandering.
+        object.group.position.y =
+            object.originalY +
+            Math.sin(
+                elapsed * object.floatSpeed + object.floatOffset
+            ) * object.floatAmount +
+            Math.sin(
+                elapsed * object.driftSpeedY + object.driftOffsetY
+            ) * object.driftAmountY;
+    });
+
+    // Shooting star animation
+    for (let i = shootingStars.length - 1; i >= 0; i--) {
+        const star = shootingStars[i];
+
+        star.group.position.x += star.speed * star.direction;
+        star.group.position.y += star.speed * star.slope;
+
+        star.life++;
+
+        const fadeIn = Math.min(star.life / 8, 1);
+        const fadeOut = Math.max(
+            1 - star.life / star.maxLife,
+            0
+        );
+
+        const opacity = fadeIn * fadeOut;
+
+        star.trailMaterial.opacity = opacity * 0.8;
+        star.glowMaterial.opacity = opacity * 0.9;
+
+        if (star.life >= star.maxLife) {
+            scene.remove(star.group);
+
+            star.group.children.forEach((child) => {
+                child.geometry?.dispose();
+                child.material?.dispose();
+            });
+
+            shootingStars.splice(i, 1);
+        }
+    }
+    if (Math.random() < 0.008 && shootingStars.length < 3) {
+        createShootingStar();
+    }
+    spiralGalaxy.rotation.z += 0.00055;
     renderer.render(scene, camera);
 }
 

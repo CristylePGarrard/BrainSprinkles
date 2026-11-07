@@ -715,7 +715,7 @@
     }
     throw new Error(`THREE.TextureUtils: Unknown texture type ${type}.`);
   }
-  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PlaneGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, fov, aspect, CubeCamera, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Matrix2;
+  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, fov, aspect, CubeCamera, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Matrix2;
   var init_three_core = __esm({
     "node_modules/three/build/three.core.js"() {
       REVISION = "187";
@@ -14565,6 +14565,176 @@
           return new _PlaneGeometry(data.width, data.height, data.widthSegments, data.heightSegments);
         }
       };
+      RingGeometry = class _RingGeometry extends BufferGeometry {
+        /**
+         * Constructs a new ring geometry.
+         *
+         * @param {number} [innerRadius=0.5] - The inner radius of the ring.
+         * @param {number} [outerRadius=1] - The outer radius of the ring.
+         * @param {number} [thetaSegments=32] - Number of segments. A higher number means the ring will be more round. Minimum is `3`.
+         * @param {number} [phiSegments=1] - Number of segments per ring segment. Minimum is `1`.
+         * @param {number} [thetaStart=0] - Starting angle in radians.
+         * @param {number} [thetaLength=Math.PI*2] - Central angle in radians.
+         */
+        constructor(innerRadius = 0.5, outerRadius = 1, thetaSegments = 32, phiSegments = 1, thetaStart = 0, thetaLength = Math.PI * 2) {
+          super();
+          this.type = "RingGeometry";
+          this.parameters = {
+            innerRadius,
+            outerRadius,
+            thetaSegments,
+            phiSegments,
+            thetaStart,
+            thetaLength
+          };
+          thetaSegments = Math.max(3, thetaSegments);
+          phiSegments = Math.max(1, phiSegments);
+          const indices = [];
+          const vertices = [];
+          const normals = [];
+          const uvs = [];
+          let radius = innerRadius;
+          const radiusStep = (outerRadius - innerRadius) / phiSegments;
+          const vertex2 = new Vector3();
+          const uv = new Vector2();
+          for (let j = 0; j <= phiSegments; j++) {
+            for (let i = 0; i <= thetaSegments; i++) {
+              const segment = thetaStart + i / thetaSegments * thetaLength;
+              vertex2.x = radius * Math.cos(segment);
+              vertex2.y = radius * Math.sin(segment);
+              vertices.push(vertex2.x, vertex2.y, vertex2.z);
+              normals.push(0, 0, 1);
+              uv.x = (vertex2.x / outerRadius + 1) / 2;
+              uv.y = (vertex2.y / outerRadius + 1) / 2;
+              uvs.push(uv.x, uv.y);
+            }
+            radius += radiusStep;
+          }
+          for (let j = 0; j < phiSegments; j++) {
+            const thetaSegmentLevel = j * (thetaSegments + 1);
+            for (let i = 0; i < thetaSegments; i++) {
+              const segment = i + thetaSegmentLevel;
+              const a = segment;
+              const b = segment + thetaSegments + 1;
+              const c = segment + thetaSegments + 2;
+              const d = segment + 1;
+              indices.push(a, b, d);
+              indices.push(b, c, d);
+            }
+          }
+          this.setIndex(indices);
+          this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
+          this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
+          this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+        }
+        copy(source) {
+          super.copy(source);
+          this.parameters = Object.assign({}, source.parameters);
+          return this;
+        }
+        /**
+         * Factory method for creating an instance of this class from the given
+         * JSON object.
+         *
+         * @param {Object} data - A JSON object representing the serialized geometry.
+         * @return {RingGeometry} A new instance.
+         */
+        static fromJSON(data) {
+          return new _RingGeometry(data.innerRadius, data.outerRadius, data.thetaSegments, data.phiSegments, data.thetaStart, data.thetaLength);
+        }
+      };
+      SphereGeometry = class _SphereGeometry extends BufferGeometry {
+        /**
+         * Constructs a new sphere geometry.
+         *
+         * @param {number} [radius=1] - The sphere radius.
+         * @param {number} [widthSegments=32] - The number of horizontal segments. Minimum value is `3`.
+         * @param {number} [heightSegments=16] - The number of vertical segments. Minimum value is `2`.
+         * @param {number} [phiStart=0] - The horizontal starting angle in radians.
+         * @param {number} [phiLength=Math.PI*2] - The horizontal sweep angle size.
+         * @param {number} [thetaStart=0] - The vertical starting angle in radians.
+         * @param {number} [thetaLength=Math.PI] - The vertical sweep angle size.
+         */
+        constructor(radius = 1, widthSegments = 32, heightSegments = 16, phiStart = 0, phiLength = Math.PI * 2, thetaStart = 0, thetaLength = Math.PI) {
+          super();
+          this.type = "SphereGeometry";
+          this.parameters = {
+            radius,
+            widthSegments,
+            heightSegments,
+            phiStart,
+            phiLength,
+            thetaStart,
+            thetaLength
+          };
+          widthSegments = Math.max(3, Math.floor(widthSegments));
+          heightSegments = Math.max(2, Math.floor(heightSegments));
+          const thetaEnd = Math.min(thetaStart + thetaLength, Math.PI);
+          let index = 0;
+          const grid = [];
+          const vertex2 = new Vector3();
+          const normal = new Vector3();
+          const indices = [];
+          const vertices = [];
+          const normals = [];
+          const uvs = [];
+          for (let iy = 0; iy <= heightSegments; iy++) {
+            const verticesRow = [];
+            const v = iy / heightSegments;
+            const theta = thetaStart + v * thetaLength;
+            const y = radius * Math.cos(theta);
+            const ringRadius = Math.sqrt(radius * radius - y * y);
+            let uOffset = 0;
+            if (iy === 0 && thetaStart === 0) {
+              uOffset = 0.5 / widthSegments;
+            } else if (iy === heightSegments && thetaEnd === Math.PI) {
+              uOffset = -0.5 / widthSegments;
+            }
+            for (let ix = 0; ix <= widthSegments; ix++) {
+              const u = ix / widthSegments;
+              const phi = phiStart + u * phiLength;
+              vertex2.x = -ringRadius * Math.cos(phi);
+              vertex2.y = y;
+              vertex2.z = ringRadius * Math.sin(phi);
+              vertices.push(vertex2.x, vertex2.y, vertex2.z);
+              normal.copy(vertex2).normalize();
+              normals.push(normal.x, normal.y, normal.z);
+              uvs.push(u + uOffset, 1 - v);
+              verticesRow.push(index++);
+            }
+            grid.push(verticesRow);
+          }
+          for (let iy = 0; iy < heightSegments; iy++) {
+            for (let ix = 0; ix < widthSegments; ix++) {
+              const a = grid[iy][ix + 1];
+              const b = grid[iy][ix];
+              const c = grid[iy + 1][ix];
+              const d = grid[iy + 1][ix + 1];
+              if (iy !== 0 || thetaStart > 0) indices.push(a, b, d);
+              if (iy !== heightSegments - 1 || thetaEnd < Math.PI) indices.push(b, c, d);
+            }
+          }
+          this.setIndex(indices);
+          this.setAttribute("position", new Float32BufferAttribute(vertices, 3));
+          this.setAttribute("normal", new Float32BufferAttribute(normals, 3));
+          this.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+        }
+        copy(source) {
+          super.copy(source);
+          this.parameters = Object.assign({}, source.parameters);
+          return this;
+        }
+        /**
+         * Factory method for creating an instance of this class from the given
+         * JSON object.
+         *
+         * @param {Object} data - A JSON object representing the serialized geometry.
+         * @return {SphereGeometry} A new instance.
+         */
+        static fromJSON(data) {
+          return new _SphereGeometry(data.radius, data.widthSegments, data.heightSegments, data.phiStart, data.phiLength, data.thetaStart, data.thetaLength);
+        }
+      };
       UniformsUtils = { clone: cloneUniforms, merge: mergeUniforms };
       default_vertex = "void main() {\n	gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );\n}";
       default_fragment = "void main() {\n	gl_FragColor = vec4( 1.0, 0.0, 0.0, 1.0 );\n}";
@@ -14759,6 +14929,91 @@
           super(parameters);
           this.isRawShaderMaterial = true;
           this.type = "RawShaderMaterial";
+        }
+      };
+      MeshStandardMaterial = class extends Material {
+        /**
+         * Constructs a new mesh standard material.
+         *
+         * @param {Object} [parameters] - An object with one or more properties
+         * defining the material's appearance. Any property of the material
+         * (including any property from inherited materials) can be passed
+         * in here. Color values can be passed any type of value accepted
+         * by {@link Color#set}.
+         */
+        constructor(parameters) {
+          super();
+          this.isMeshStandardMaterial = true;
+          this.type = "MeshStandardMaterial";
+          this.defines = { "STANDARD": "" };
+          this.color = new Color(16777215);
+          this.roughness = 1;
+          this.metalness = 0;
+          this.map = null;
+          this.lightMap = null;
+          this.lightMapIntensity = 1;
+          this.aoMap = null;
+          this.aoMapIntensity = 1;
+          this.emissive = new Color(0);
+          this.emissiveIntensity = 1;
+          this.emissiveMap = null;
+          this.bumpMap = null;
+          this.bumpScale = 1;
+          this.normalMap = null;
+          this.normalMapType = TangentSpaceNormalMap;
+          this.normalScale = new Vector2(1, 1);
+          this.displacementMap = null;
+          this.displacementScale = 1;
+          this.displacementBias = 0;
+          this.roughnessMap = null;
+          this.metalnessMap = null;
+          this.alphaMap = null;
+          this.envMap = null;
+          this.envMapRotation = new Euler();
+          this.envMapIntensity = 1;
+          this.wireframe = false;
+          this.wireframeLinewidth = 1;
+          this.wireframeLinecap = "round";
+          this.wireframeLinejoin = "round";
+          this.flatShading = false;
+          this.fog = true;
+          this.setValues(parameters);
+        }
+        copy(source) {
+          super.copy(source);
+          this.defines = { "STANDARD": "" };
+          this.color.copy(source.color);
+          this.roughness = source.roughness;
+          this.metalness = source.metalness;
+          this.map = source.map;
+          this.lightMap = source.lightMap;
+          this.lightMapIntensity = source.lightMapIntensity;
+          this.aoMap = source.aoMap;
+          this.aoMapIntensity = source.aoMapIntensity;
+          this.emissive.copy(source.emissive);
+          this.emissiveMap = source.emissiveMap;
+          this.emissiveIntensity = source.emissiveIntensity;
+          this.bumpMap = source.bumpMap;
+          this.bumpScale = source.bumpScale;
+          this.normalMap = source.normalMap;
+          this.normalMapType = source.normalMapType;
+          this.normalScale.copy(source.normalScale);
+          this.displacementMap = source.displacementMap;
+          this.displacementScale = source.displacementScale;
+          this.displacementBias = source.displacementBias;
+          this.roughnessMap = source.roughnessMap;
+          this.metalnessMap = source.metalnessMap;
+          this.alphaMap = source.alphaMap;
+          this.envMap = source.envMap;
+          this.envMapRotation.copy(source.envMapRotation);
+          this.envMapIntensity = source.envMapIntensity;
+          this.wireframe = source.wireframe;
+          this.wireframeLinewidth = source.wireframeLinewidth;
+          this.wireframeLinecap = source.wireframeLinecap;
+          this.wireframeLinejoin = source.wireframeLinejoin;
+          this.flatShading = source.flatShading;
+          this.fog = source.fog;
+          return this;
         }
       };
       MeshDepthMaterial = class extends Material {
@@ -28310,6 +28565,16 @@ void main() {
         1e3
       );
       camera.position.z = 5;
+      function getViewPosition(xPercent, yPercent, z) {
+        const distance = camera.position.z - z;
+        const visibleHeight = 2 * Math.tan(MathUtils.degToRad(camera.fov / 2)) * distance;
+        const visibleWidth = visibleHeight * camera.aspect;
+        return {
+          x: xPercent / 100 * visibleWidth / 2,
+          y: yPercent / 100 * visibleHeight / 2,
+          z
+        };
+      }
       var renderer = new WebGLRenderer({
         antialias: true
       });
@@ -28356,6 +28621,341 @@ void main() {
       });
       var stars = new Points(starGeometry, starMaterial);
       scene.add(stars);
+      var celestialObjects = [];
+      var celestialColors = {
+        turquoise: 3600848,
+        pink: 16740039,
+        lavender: 12163839,
+        blue: 5614335,
+        gold: 16766071
+      };
+      function createGlowTexture() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 128;
+        canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        const gradient = ctx.createRadialGradient(
+          64,
+          64,
+          0,
+          64,
+          64,
+          64
+        );
+        gradient.addColorStop(0, "rgba(255,255,255,1)");
+        gradient.addColorStop(0.2, "rgba(255,255,255,0.8)");
+        gradient.addColorStop(0.5, "rgba(255,255,255,0.25)");
+        gradient.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, 128, 128);
+        const texture = new CanvasTexture(canvas);
+        texture.colorSpace = SRGBColorSpace;
+        return texture;
+      }
+      var celestialGlowTexture = createGlowTexture();
+      function createCelestialOrb({
+        x,
+        y,
+        z,
+        size,
+        color,
+        glowSize = 2.8,
+        rotationSpeed = 2e-3,
+        ring = false,
+        ringColor = color,
+        ringTilt = 1.1,
+        ringScale = 2.3
+      }) {
+        const group = new Group();
+        const geometry = new SphereGeometry(
+          size,
+          32,
+          32
+        );
+        const material = new MeshStandardMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: 0.8,
+          roughness: 0.35,
+          metalness: 0.15
+        });
+        const planet = new Mesh(
+          geometry,
+          material
+        );
+        group.add(planet);
+        if (ring) {
+          const ringGeometry = new RingGeometry(
+            size * 1.35,
+            size * ringScale,
+            96
+          );
+          const ringMaterial = new MeshStandardMaterial({
+            color: ringColor,
+            emissive: ringColor,
+            emissiveIntensity: 0.45,
+            roughness: 0.4,
+            metalness: 0.25,
+            transparent: true,
+            opacity: 0.75,
+            side: DoubleSide,
+            depthWrite: false
+          });
+          const planetRing = new Mesh(
+            ringGeometry,
+            ringMaterial
+          );
+          planetRing.rotation.set(ringTilt, 0, -0.25);
+          group.add(planetRing);
+        }
+        const glowMaterial2 = new SpriteMaterial({
+          map: celestialGlowTexture,
+          color,
+          transparent: true,
+          opacity: 0.85,
+          blending: AdditiveBlending,
+          depthWrite: false
+        });
+        const glow = new Sprite(glowMaterial2);
+        glow.scale.set(
+          size * glowSize * 1.6,
+          size * glowSize * 1.6,
+          1
+        );
+        group.add(glow);
+        group.position.set(x, y, z);
+        scene.add(group);
+        celestialObjects.push({
+          group,
+          planet,
+          rotationSpeed,
+          originalX: x,
+          originalY: y,
+          floatOffset: Math.random() * Math.PI * 2,
+          floatSpeed: 0.2 + Math.random() * 0.25,
+          floatAmount: 0.12 + Math.random() * 0.18,
+          driftOffsetX: Math.random() * Math.PI * 2,
+          driftOffsetY: Math.random() * Math.PI * 2,
+          driftSpeedX: 0.08 + Math.random() * 0.12,
+          driftSpeedY: 0.06 + Math.random() * 0.1,
+          driftAmountX: 0.25 + Math.random() * 0.35,
+          driftAmountY: 0.15 + Math.random() * 0.25
+        });
+        return group;
+      }
+      var celestialLayout = [
+        {
+          x: -85,
+          y: 65,
+          z: -18,
+          size: 0.48,
+          color: celestialColors.turquoise,
+          glowSize: 3.5,
+          ring: true
+        },
+        {
+          x: 85,
+          y: 75,
+          z: -22,
+          size: 0.38,
+          color: celestialColors.pink,
+          glowSize: 3.8
+        },
+        {
+          x: -55,
+          y: 35,
+          z: -24,
+          size: 0.32,
+          color: celestialColors.lavender
+        },
+        {
+          x: 65,
+          y: 30,
+          z: -20,
+          size: 0.28,
+          color: celestialColors.gold
+        },
+        {
+          x: -90,
+          y: 10,
+          z: -17,
+          size: 0.35,
+          color: celestialColors.blue
+        },
+        {
+          x: 90,
+          y: 10,
+          z: -25,
+          size: 0.42,
+          color: celestialColors.pink,
+          glowSize: 3.8,
+          ring: true,
+          ringColor: celestialColors.lavender
+        },
+        {
+          x: 5,
+          y: 85,
+          z: -28,
+          size: 0.22,
+          color: celestialColors.gold,
+          ring: true,
+          ringColor: celestialColors.turquoise,
+          ringTilt: 0.5
+        },
+        {
+          x: 15,
+          y: 45,
+          z: -22,
+          size: 0.2,
+          color: celestialColors.turquoise,
+          glowSize: 4
+        }
+      ];
+      celestialLayout.forEach((orb) => {
+        const position = getViewPosition(orb.x, orb.y, orb.z);
+        createCelestialOrb({
+          ...orb,
+          ...position
+        });
+      });
+      function createSpiralGalaxy() {
+        const galaxyGroup = new Group();
+        const particleCount = 3500;
+        const armCount = 4;
+        const galaxyRadius = 17;
+        const positions2 = [];
+        const colors2 = [];
+        const coreColor = new Color(16770244);
+        const pinkColor = new Color(16740039);
+        const purpleColor = new Color(12163839);
+        const blueColor = new Color(5614335);
+        for (let i = 0; i < particleCount; i++) {
+          const radius = Math.pow(Math.random(), 0.7) * galaxyRadius;
+          const arm = i % armCount;
+          const armAngle = arm / armCount * Math.PI * 2;
+          const spiralAngle = armAngle + radius * 0.32;
+          const scatter = (Math.random() - 0.5) * 0.35;
+          const angle = spiralAngle + scatter;
+          const x = Math.cos(angle) * radius + (Math.random() - 0.5) * 0.5;
+          const y = Math.sin(angle) * radius * 0.65 + (Math.random() - 0.5) * 0.5;
+          const z = (Math.random() - 0.5) * 0.8;
+          positions2.push(x, y, z);
+          const color = new Color();
+          const t = radius / galaxyRadius;
+          if (t < 0.3) {
+            color.copy(coreColor).lerp(pinkColor, t / 0.3);
+          } else if (t < 0.7) {
+            color.copy(pinkColor).lerp(purpleColor, (t - 0.3) / 0.4);
+          } else {
+            color.copy(purpleColor).lerp(blueColor, (t - 0.7) / 0.3);
+          }
+          colors2.push(color.r, color.g, color.b);
+        }
+        const geometry = new BufferGeometry();
+        geometry.setAttribute(
+          "position",
+          new Float32BufferAttribute(positions2, 3)
+        );
+        geometry.setAttribute(
+          "color",
+          new Float32BufferAttribute(colors2, 3)
+        );
+        const material = new PointsMaterial({
+          size: 0.1,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.8,
+          blending: AdditiveBlending,
+          depthWrite: false,
+          sizeAttenuation: true
+        });
+        const galaxy = new Points(geometry, material);
+        galaxyGroup.add(galaxy);
+        const coreMaterial = new SpriteMaterial({
+          map: celestialGlowTexture,
+          color: 16754399,
+          transparent: true,
+          opacity: 0.65,
+          blending: AdditiveBlending,
+          depthWrite: false
+        });
+        const core = new Sprite(coreMaterial);
+        core.scale.set(5, 5, 1);
+        galaxyGroup.add(core);
+        galaxyGroup.position.set(22, 15, -48);
+        galaxyGroup.rotation.x = 0.45;
+        galaxyGroup.rotation.z = -0.25;
+        scene.add(galaxyGroup);
+        return galaxyGroup;
+      }
+      var spiralGalaxy = createSpiralGalaxy();
+      var shootingStars = [];
+      var shootingStarColors = [
+        16777215,
+        3600848,
+        16740039,
+        12163839
+      ];
+      function createShootingStar() {
+        const group = new Group();
+        const color = shootingStarColors[Math.floor(Math.random() * shootingStarColors.length)];
+        const direction = Math.random() < 0.5 ? 1 : -1;
+        const slope = 0.3 + Math.random() * 0.5;
+        const headGeometry = new SphereGeometry(0.045, 8, 8);
+        const headMaterial = new MeshBasicMaterial({
+          color: 16777215
+        });
+        const head = new Mesh(headGeometry, headMaterial);
+        group.add(head);
+        const trailGeometry = new BufferGeometry();
+        const trailPositions = new Float32Array([
+          0,
+          0,
+          0,
+          -direction * 1.8,
+          -slope * 1.8,
+          0
+        ]);
+        trailGeometry.setAttribute(
+          "position",
+          new BufferAttribute(trailPositions, 3)
+        );
+        const trailMaterial = new LineBasicMaterial({
+          color,
+          transparent: true,
+          opacity: 0.8
+        });
+        const trail = new Line(trailGeometry, trailMaterial);
+        group.add(trail);
+        const glowMaterial2 = new SpriteMaterial({
+          map: celestialGlowTexture,
+          color,
+          transparent: true,
+          opacity: 0.9,
+          blending: AdditiveBlending,
+          depthWrite: false
+        });
+        const glow = new Sprite(glowMaterial2);
+        glow.scale.set(0.65, 0.65, 1);
+        group.add(glow);
+        group.position.set(
+          direction === 1 ? -22 : 22,
+          4 + Math.random() * 12,
+          -15 - Math.random() * 15
+        );
+        scene.add(group);
+        shootingStars.push({
+          group,
+          trailMaterial,
+          glowMaterial: glowMaterial2,
+          direction,
+          slope,
+          speed: 0.12 + Math.random() * 0.1,
+          life: 0,
+          maxLife: 55 + Math.random() * 35,
+          active: true
+        });
+      }
       var gridGroup = new Group();
       var gridWidth = 100;
       var gridDepth = 100;
@@ -28782,6 +29382,45 @@ void main() {
           mistDrift.x,
           mistDrift.y
         );
+        const elapsed = performance.now() * 1e-3;
+        celestialObjects.forEach((object) => {
+          object.group.rotation.y += object.rotationSpeed;
+          object.group.rotation.x += object.rotationSpeed * 0.4;
+          object.group.position.x = object.originalX + Math.sin(
+            elapsed * object.driftSpeedX + object.driftOffsetX
+          ) * object.driftAmountX;
+          object.group.position.y = object.originalY + Math.sin(
+            elapsed * object.floatSpeed + object.floatOffset
+          ) * object.floatAmount + Math.sin(
+            elapsed * object.driftSpeedY + object.driftOffsetY
+          ) * object.driftAmountY;
+        });
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const star = shootingStars[i];
+          star.group.position.x += star.speed * star.direction;
+          star.group.position.y += star.speed * star.slope;
+          star.life++;
+          const fadeIn = Math.min(star.life / 8, 1);
+          const fadeOut = Math.max(
+            1 - star.life / star.maxLife,
+            0
+          );
+          const opacity = fadeIn * fadeOut;
+          star.trailMaterial.opacity = opacity * 0.8;
+          star.glowMaterial.opacity = opacity * 0.9;
+          if (star.life >= star.maxLife) {
+            scene.remove(star.group);
+            star.group.children.forEach((child) => {
+              child.geometry?.dispose();
+              child.material?.dispose();
+            });
+            shootingStars.splice(i, 1);
+          }
+        }
+        if (Math.random() < 8e-3 && shootingStars.length < 3) {
+          createShootingStar();
+        }
+        spiralGalaxy.rotation.z += 55e-5;
         renderer.render(scene, camera);
       }
       animate();
