@@ -715,7 +715,7 @@
     }
     throw new Error(`THREE.TextureUtils: Unknown texture type ${type}.`);
   }
-  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, fov, aspect, CubeCamera, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Matrix2;
+  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PolyhedronGeometry, IcosahedronGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, DirectionalLightShadow, DirectionalLight, fov, aspect, CubeCamera, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Clock, Matrix2;
   var init_three_core = __esm({
     "node_modules/three/build/three.core.js"() {
       REVISION = "187";
@@ -14494,6 +14494,307 @@
           return new _BoxGeometry(data.width, data.height, data.depth, data.widthSegments, data.heightSegments, data.depthSegments);
         }
       };
+      PolyhedronGeometry = class _PolyhedronGeometry extends BufferGeometry {
+        /**
+         * Constructs a new polyhedron geometry.
+         *
+         * @param {Array<number>} [vertices] - A flat array of vertices describing the base shape.
+         * @param {Array<number>} [indices] - A flat array of indices describing the base shape.
+         * @param {number} [radius=1] - The radius of the shape.
+         * @param {number} [detail=0] - How many levels to subdivide the geometry. The more detail, the smoother the shape.
+         */
+        constructor(vertices = [], indices = [], radius = 1, detail = 0) {
+          super();
+          this.type = "PolyhedronGeometry";
+          this.parameters = {
+            vertices,
+            indices,
+            radius,
+            detail
+          };
+          const vertexBuffer = [];
+          const uvBuffer = [];
+          subdivide(detail);
+          applyRadius(radius);
+          generateUVs();
+          this.setAttribute("position", new Float32BufferAttribute(vertexBuffer, 3));
+          this.setAttribute("normal", new Float32BufferAttribute(vertexBuffer.slice(), 3));
+          this.setAttribute("uv", new Float32BufferAttribute(uvBuffer, 2));
+          if (detail === 0) {
+            this.computeVertexNormals();
+          } else {
+            this.normalizeNormals();
+          }
+          function subdivide(detail2) {
+            const a = new Vector3();
+            const b = new Vector3();
+            const c = new Vector3();
+            for (let i = 0; i < indices.length; i += 3) {
+              getVertexByIndex(indices[i + 0], a);
+              getVertexByIndex(indices[i + 1], b);
+              getVertexByIndex(indices[i + 2], c);
+              subdivideFace(a, b, c, detail2);
+            }
+          }
+          function subdivideFace(a, b, c, detail2) {
+            const cols = detail2 + 1;
+            const v = [];
+            for (let i = 0; i <= cols; i++) {
+              v[i] = [];
+              const aj = a.clone().lerp(c, i / cols);
+              const bj = b.clone().lerp(c, i / cols);
+              const rows = cols - i;
+              for (let j = 0; j <= rows; j++) {
+                if (j === 0 && i === cols) {
+                  v[i][j] = aj;
+                } else {
+                  v[i][j] = aj.clone().lerp(bj, j / rows);
+                }
+              }
+            }
+            for (let i = 0; i < cols; i++) {
+              for (let j = 0; j < 2 * (cols - i) - 1; j++) {
+                const k = Math.floor(j / 2);
+                if (j % 2 === 0) {
+                  pushVertex(v[i][k + 1]);
+                  pushVertex(v[i + 1][k]);
+                  pushVertex(v[i][k]);
+                } else {
+                  pushVertex(v[i][k + 1]);
+                  pushVertex(v[i + 1][k + 1]);
+                  pushVertex(v[i + 1][k]);
+                }
+              }
+            }
+          }
+          function applyRadius(radius2) {
+            const vertex2 = new Vector3();
+            for (let i = 0; i < vertexBuffer.length; i += 3) {
+              vertex2.x = vertexBuffer[i + 0];
+              vertex2.y = vertexBuffer[i + 1];
+              vertex2.z = vertexBuffer[i + 2];
+              vertex2.normalize().multiplyScalar(radius2);
+              vertexBuffer[i + 0] = vertex2.x;
+              vertexBuffer[i + 1] = vertex2.y;
+              vertexBuffer[i + 2] = vertex2.z;
+            }
+          }
+          function generateUVs() {
+            const vertex2 = new Vector3();
+            for (let i = 0; i < vertexBuffer.length; i += 3) {
+              vertex2.x = vertexBuffer[i + 0];
+              vertex2.y = vertexBuffer[i + 1];
+              vertex2.z = vertexBuffer[i + 2];
+              const u = azimuth(vertex2) / 2 / Math.PI + 0.5;
+              const v = inclination(vertex2) / Math.PI + 0.5;
+              uvBuffer.push(u, 1 - v);
+            }
+            correctUVs();
+            correctSeam();
+          }
+          function correctSeam() {
+            for (let i = 0; i < uvBuffer.length; i += 6) {
+              const x0 = uvBuffer[i + 0];
+              const x1 = uvBuffer[i + 2];
+              const x2 = uvBuffer[i + 4];
+              const max = Math.max(x0, x1, x2);
+              const min = Math.min(x0, x1, x2);
+              if (max > 0.9 && min < 0.1) {
+                if (x0 < 0.2) uvBuffer[i + 0] += 1;
+                if (x1 < 0.2) uvBuffer[i + 2] += 1;
+                if (x2 < 0.2) uvBuffer[i + 4] += 1;
+              }
+            }
+          }
+          function pushVertex(vertex2) {
+            vertexBuffer.push(vertex2.x, vertex2.y, vertex2.z);
+          }
+          function getVertexByIndex(index, vertex2) {
+            const stride = index * 3;
+            vertex2.x = vertices[stride + 0];
+            vertex2.y = vertices[stride + 1];
+            vertex2.z = vertices[stride + 2];
+          }
+          function correctUVs() {
+            const a = new Vector3();
+            const b = new Vector3();
+            const c = new Vector3();
+            const centroid = new Vector3();
+            const uvA = new Vector2();
+            const uvB = new Vector2();
+            const uvC = new Vector2();
+            for (let i = 0, j = 0; i < vertexBuffer.length; i += 9, j += 6) {
+              a.set(vertexBuffer[i + 0], vertexBuffer[i + 1], vertexBuffer[i + 2]);
+              b.set(vertexBuffer[i + 3], vertexBuffer[i + 4], vertexBuffer[i + 5]);
+              c.set(vertexBuffer[i + 6], vertexBuffer[i + 7], vertexBuffer[i + 8]);
+              uvA.set(uvBuffer[j + 0], uvBuffer[j + 1]);
+              uvB.set(uvBuffer[j + 2], uvBuffer[j + 3]);
+              uvC.set(uvBuffer[j + 4], uvBuffer[j + 5]);
+              centroid.copy(a).add(b).add(c).divideScalar(3);
+              const azi = azimuth(centroid);
+              correctUV(uvA, j + 0, a, azi);
+              correctUV(uvB, j + 2, b, azi);
+              correctUV(uvC, j + 4, c, azi);
+            }
+          }
+          function correctUV(uv, stride, vector, azimuth2) {
+            if (azimuth2 < 0 && uv.x === 1) {
+              uvBuffer[stride] = uv.x - 1;
+            }
+            if (vector.x === 0 && vector.z === 0) {
+              uvBuffer[stride] = azimuth2 / 2 / Math.PI + 0.5;
+            }
+          }
+          function azimuth(vector) {
+            return Math.atan2(vector.z, -vector.x);
+          }
+          function inclination(vector) {
+            return Math.atan2(-vector.y, Math.sqrt(vector.x * vector.x + vector.z * vector.z));
+          }
+        }
+        copy(source) {
+          super.copy(source);
+          this.parameters = Object.assign({}, source.parameters);
+          return this;
+        }
+        /**
+         * Factory method for creating an instance of this class from the given
+         * JSON object.
+         *
+         * @param {Object} data - A JSON object representing the serialized geometry.
+         * @return {PolyhedronGeometry} A new instance.
+         */
+        static fromJSON(data) {
+          return new _PolyhedronGeometry(data.vertices, data.indices, data.radius, data.detail);
+        }
+      };
+      IcosahedronGeometry = class _IcosahedronGeometry extends PolyhedronGeometry {
+        /**
+         * Constructs a new icosahedron geometry.
+         *
+         * @param {number} [radius=1] - Radius of the icosahedron.
+         * @param {number} [detail=0] - Setting this to a value greater than `0` adds vertices making it no longer a icosahedron.
+         */
+        constructor(radius = 1, detail = 0) {
+          const t = (1 + Math.sqrt(5)) / 2;
+          const vertices = [
+            -1,
+            t,
+            0,
+            1,
+            t,
+            0,
+            -1,
+            -t,
+            0,
+            1,
+            -t,
+            0,
+            0,
+            -1,
+            t,
+            0,
+            1,
+            t,
+            0,
+            -1,
+            -t,
+            0,
+            1,
+            -t,
+            t,
+            0,
+            -1,
+            t,
+            0,
+            1,
+            -t,
+            0,
+            -1,
+            -t,
+            0,
+            1
+          ];
+          const indices = [
+            0,
+            11,
+            5,
+            0,
+            5,
+            1,
+            0,
+            1,
+            7,
+            0,
+            7,
+            10,
+            0,
+            10,
+            11,
+            1,
+            5,
+            9,
+            5,
+            11,
+            4,
+            11,
+            10,
+            2,
+            10,
+            7,
+            6,
+            7,
+            1,
+            8,
+            3,
+            9,
+            4,
+            3,
+            4,
+            2,
+            3,
+            2,
+            6,
+            3,
+            6,
+            8,
+            3,
+            8,
+            9,
+            4,
+            9,
+            5,
+            2,
+            4,
+            11,
+            6,
+            2,
+            10,
+            8,
+            6,
+            7,
+            9,
+            8,
+            1
+          ];
+          super(vertices, indices, radius, detail);
+          this.type = "IcosahedronGeometry";
+          this.parameters = {
+            radius,
+            detail
+          };
+        }
+        /**
+         * Factory method for creating an instance of this class from the given
+         * JSON object.
+         *
+         * @param {Object} data - A JSON object representing the serialized geometry.
+         * @return {IcosahedronGeometry} A new instance.
+         */
+        static fromJSON(data) {
+          return new _IcosahedronGeometry(data.radius, data.detail);
+        }
+      };
       PlaneGeometry = class _PlaneGeometry extends BufferGeometry {
         /**
          * Constructs a new plane geometry.
@@ -16093,6 +16394,275 @@
         }
       };
       Loader.DEFAULT_MATERIAL_NAME = "__DEFAULT";
+      Light = class extends Object3D {
+        /**
+         * Registers the node class that `WebGPURenderer` uses to shade lights of this type.
+         *
+         * @param {AnalyticLightNode.constructor} lightNodeClass - The light node class.
+         */
+        static registerNode(lightNodeClass) {
+          this.prototype._lightNode = lightNodeClass;
+        }
+        /**
+         * Constructs a new light.
+         *
+         * @param {(number|Color|string)} [color=0xffffff] - The light's color.
+         * @param {number} [intensity=1] - The light's strength/intensity.
+         */
+        constructor(color, intensity = 1) {
+          super();
+          this.isLight = true;
+          this.type = "Light";
+          this.color = new Color(color);
+          this.intensity = intensity;
+        }
+        copy(source, recursive) {
+          super.copy(source, recursive);
+          this.color.copy(source.color);
+          this.intensity = source.intensity;
+          return this;
+        }
+        toJSON(meta) {
+          const data = super.toJSON(meta);
+          data.object.color = this.color.getHex();
+          data.object.intensity = this.intensity;
+          return data;
+        }
+      };
+      HemisphereLight = class extends Light {
+        /**
+         * Constructs a new hemisphere light.
+         *
+         * @param {(number|Color|string)} [skyColor=0xffffff] - The light's sky color.
+         * @param {(number|Color|string)} [groundColor=0xffffff] - The light's ground color.
+         * @param {number} [intensity=1] - The light's strength/intensity.
+         */
+        constructor(skyColor, groundColor, intensity) {
+          super(skyColor, intensity);
+          this.isHemisphereLight = true;
+          this.type = "HemisphereLight";
+          this.position.copy(Object3D.DEFAULT_UP);
+          this.updateMatrix();
+          this.groundColor = new Color(groundColor);
+        }
+        copy(source, recursive) {
+          super.copy(source, recursive);
+          this.groundColor.copy(source.groundColor);
+          return this;
+        }
+        toJSON(meta) {
+          const data = super.toJSON(meta);
+          data.object.groundColor = this.groundColor.getHex();
+          return data;
+        }
+      };
+      _projScreenMatrix = /* @__PURE__ */ new Matrix4();
+      _lightPositionWorld = /* @__PURE__ */ new Vector3();
+      _lookTarget = /* @__PURE__ */ new Vector3();
+      LightShadow = class {
+        /**
+         * Constructs a new light shadow.
+         *
+         * @param {Camera} camera - The light's view of the world.
+         */
+        constructor(camera) {
+          this.camera = camera;
+          this.intensity = 1;
+          this.bias = 0;
+          this.biasNode = null;
+          this.normalBias = 0;
+          this.radius = 1;
+          this.blurSamples = 8;
+          this.mapSize = new Vector2(512, 512);
+          this.mapType = UnsignedByteType;
+          this.map = null;
+          this.mapPass = null;
+          this.matrix = new Matrix4();
+          this.autoUpdate = true;
+          this.needsUpdate = false;
+          this._frustum = new Frustum();
+          this._frameExtents = new Vector2(1, 1);
+          this._viewportCount = 1;
+          this._viewports = [
+            new Vector4(0, 0, 1, 1)
+          ];
+        }
+        /**
+         * Used internally by the renderer to get the number of viewports that need
+         * to be rendered for this shadow.
+         *
+         * @return {number} The viewport count.
+         */
+        getViewportCount() {
+          return this._viewportCount;
+        }
+        /**
+         * Used internally by the renderer to get the camera that renders the given viewport.
+         *
+         * @param {number} [viewportIndex=0] - The viewport index.
+         * @return {Camera} The shadow camera.
+         */
+        getCamera() {
+          return this.camera;
+        }
+        /**
+         * Gets the shadow cameras frustum. Used internally by the renderer to cull objects.
+         *
+         * @return {Frustum} The shadow camera frustum.
+         */
+        getFrustum() {
+          return this._frustum;
+        }
+        /**
+         * Update the matrices for the camera and shadow, used internally by the renderer.
+         *
+         * @param {Light} light - The light for which the shadow is being rendered.
+         */
+        updateMatrices(light) {
+          const shadowCamera = this.camera;
+          _lightPositionWorld.setFromMatrixPosition(light.matrixWorld);
+          shadowCamera.position.copy(_lightPositionWorld);
+          _lookTarget.setFromMatrixPosition(light.target.matrixWorld);
+          shadowCamera.lookAt(_lookTarget);
+          shadowCamera.updateMatrixWorld();
+          this._updateMatrix(shadowCamera, this.matrix, this._frustum);
+        }
+        /**
+         * Updates a shadow projection matrix and its corresponding frustum.
+         *
+         * @private
+         * @param {Camera} shadowCamera - The shadow camera.
+         * @param {Matrix4} shadowMatrix - The target shadow matrix.
+         * @param {Frustum} frustum - The target frustum.
+         * @param {Vector4} [viewport] - The viewport within the shadow atlas.
+         */
+        _updateMatrix(shadowCamera, shadowMatrix, frustum, viewport) {
+          _projScreenMatrix.multiplyMatrices(shadowCamera.projectionMatrix, shadowCamera.matrixWorldInverse);
+          frustum.setFromProjectionMatrix(_projScreenMatrix, shadowCamera.coordinateSystem, shadowCamera.reversedDepth);
+          const frameExtents = this._frameExtents;
+          const scaleX = viewport ? viewport.z / frameExtents.x : 1;
+          const scaleY = viewport ? viewport.w / frameExtents.y : 1;
+          const offsetX = viewport ? viewport.x / frameExtents.x : 0;
+          const offsetY = viewport ? viewport.y / frameExtents.y : 0;
+          if (shadowCamera.coordinateSystem === WebGPUCoordinateSystem || shadowCamera.reversedDepth) {
+            shadowMatrix.set(
+              0.5 * scaleX,
+              0,
+              0,
+              0.5 * scaleX + offsetX,
+              0,
+              0.5 * scaleY,
+              0,
+              0.5 * scaleY + offsetY,
+              0,
+              0,
+              1,
+              0,
+              // Identity Z (preserving the correct [0, 1] range from the projection matrix)
+              0,
+              0,
+              0,
+              1
+            );
+          } else {
+            shadowMatrix.set(
+              0.5 * scaleX,
+              0,
+              0,
+              0.5 * scaleX + offsetX,
+              0,
+              0.5 * scaleY,
+              0,
+              0.5 * scaleY + offsetY,
+              0,
+              0,
+              0.5,
+              0.5,
+              0,
+              0,
+              0,
+              1
+            );
+          }
+          shadowMatrix.multiply(_projScreenMatrix);
+        }
+        /**
+         * Returns a viewport definition for the given viewport index.
+         *
+         * @param {number} viewportIndex - The viewport index.
+         * @return {Vector4} The viewport.
+         */
+        getViewport(viewportIndex) {
+          return this._viewports[viewportIndex];
+        }
+        /**
+         * Returns the frame extends.
+         *
+         * @return {Vector2} The frame extends.
+         */
+        getFrameExtents() {
+          return this._frameExtents;
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever this instance is no longer used in your app.
+         */
+        dispose() {
+          if (this.map) {
+            this.map.dispose();
+          }
+          if (this.mapPass) {
+            this.mapPass.dispose();
+          }
+        }
+        /**
+         * Copies the values of the given light shadow instance to this instance.
+         *
+         * @param {LightShadow} source - The light shadow to copy.
+         * @return {LightShadow} A reference to this light shadow instance.
+         */
+        copy(source) {
+          this.camera = source.camera.clone();
+          this.intensity = source.intensity;
+          this.bias = source.bias;
+          this.radius = source.radius;
+          this.autoUpdate = source.autoUpdate;
+          this.needsUpdate = source.needsUpdate;
+          this.normalBias = source.normalBias;
+          this.blurSamples = source.blurSamples;
+          this.mapSize.copy(source.mapSize);
+          this.mapType = source.mapType;
+          this.biasNode = source.biasNode;
+          return this;
+        }
+        /**
+         * Returns a new light shadow instance with copied values from this instance.
+         *
+         * @return {LightShadow} A clone of this instance.
+         */
+        clone() {
+          return new this.constructor().copy(this);
+        }
+        /**
+         * Serializes the light shadow into JSON.
+         *
+         * @return {Object} A JSON object representing the serialized light shadow.
+         * @see {@link ObjectLoader#parse}
+         */
+        toJSON() {
+          const object = {};
+          object.intensity = this.intensity;
+          object.bias = this.bias;
+          object.normalBias = this.normalBias;
+          object.radius = this.radius;
+          object.blurSamples = this.blurSamples;
+          object.mapSize = this.mapSize.toArray();
+          object.mapType = this.mapType;
+          object.camera = this.camera.toJSON(false).object;
+          delete object.camera.matrix;
+          return object;
+        }
+      };
       _position$2 = /* @__PURE__ */ new Vector3();
       _quaternion$2 = /* @__PURE__ */ new Quaternion();
       _scale$2 = /* @__PURE__ */ new Vector3();
@@ -16501,6 +17071,48 @@
           data.object.near = this.near;
           data.object.far = this.far;
           if (this.view !== null) data.object.view = Object.assign({}, this.view);
+          return data;
+        }
+      };
+      DirectionalLightShadow = class extends LightShadow {
+        /**
+         * Constructs a new directional light shadow.
+         */
+        constructor() {
+          super(new OrthographicCamera(-5, 5, 5, -5, 0.5, 500));
+          this.isDirectionalLightShadow = true;
+        }
+      };
+      DirectionalLight = class extends Light {
+        /**
+         * Constructs a new directional light.
+         *
+         * @param {(number|Color|string)} [color=0xffffff] - The light's color.
+         * @param {number} [intensity=1] - The light's strength/intensity.
+         */
+        constructor(color, intensity) {
+          super(color, intensity);
+          this.isDirectionalLight = true;
+          this.type = "DirectionalLight";
+          this.position.copy(Object3D.DEFAULT_UP);
+          this.updateMatrix();
+          this.target = new Object3D();
+          this.shadow = new DirectionalLightShadow();
+        }
+        dispose() {
+          super.dispose();
+          this.shadow.dispose();
+        }
+        copy(source) {
+          super.copy(source);
+          this.target = source.target.clone();
+          this.shadow = source.shadow.clone();
+          return this;
+        }
+        toJSON(meta) {
+          const data = super.toJSON(meta);
+          data.object.shadow = this.shadow.toJSON();
+          data.object.target = this.target.uuid;
           return data;
         }
       };
@@ -17073,6 +17685,69 @@
         ]
       ];
       _controlInterpolantsResultBuffer = new Float32Array(1);
+      Clock = class {
+        /**
+         * Constructs a new clock.
+         *
+         * @deprecated since 183.
+         * @param {boolean} [autoStart=true] - Whether to automatically start the clock when
+         * `getDelta()` is called for the first time.
+         */
+        constructor(autoStart = true) {
+          this.autoStart = autoStart;
+          this.startTime = 0;
+          this.oldTime = 0;
+          this.elapsedTime = 0;
+          this.running = false;
+          warn("Clock: This module has been deprecated. Please use THREE.Timer instead.");
+        }
+        /**
+         * Starts the clock. When `autoStart` is set to `true`, the method is automatically
+         * called by the class.
+         */
+        start() {
+          this.startTime = performance.now();
+          this.oldTime = this.startTime;
+          this.elapsedTime = 0;
+          this.running = true;
+        }
+        /**
+         * Stops the clock.
+         */
+        stop() {
+          this.getElapsedTime();
+          this.running = false;
+          this.autoStart = false;
+        }
+        /**
+         * Returns the elapsed time in seconds.
+         *
+         * @return {number} The elapsed time.
+         */
+        getElapsedTime() {
+          this.getDelta();
+          return this.elapsedTime;
+        }
+        /**
+         * Returns the delta time in seconds.
+         *
+         * @return {number} The delta time.
+         */
+        getDelta() {
+          let diff = 0;
+          if (this.autoStart && !this.running) {
+            this.start();
+            return 0;
+          }
+          if (this.running) {
+            const newTime = performance.now();
+            diff = (newTime - this.oldTime) / 1e3;
+            this.oldTime = newTime;
+            this.elapsedTime += diff;
+          }
+          return diff;
+        }
+      };
       Matrix2 = class {
         static {
           this.prototype.isMatrix2 = true;
@@ -21477,16 +22152,16 @@
               camera2.far = far;
               camera2.updateProjectionMatrix();
             }
-            _lightPositionWorld.setFromMatrixPosition(light.matrixWorld);
-            camera2.position.copy(_lightPositionWorld);
-            _lookTarget.copy(camera2.position);
-            _lookTarget.add(_cubeDirections[face]);
+            _lightPositionWorld2.setFromMatrixPosition(light.matrixWorld);
+            camera2.position.copy(_lightPositionWorld2);
+            _lookTarget2.copy(camera2.position);
+            _lookTarget2.add(_cubeDirections[face]);
             camera2.up.copy(_cubeUps[face]);
-            camera2.lookAt(_lookTarget);
+            camera2.lookAt(_lookTarget2);
             camera2.updateMatrixWorld();
-            shadowMatrix.makeTranslation(-_lightPositionWorld.x, -_lightPositionWorld.y, -_lightPositionWorld.z);
-            _projScreenMatrix.multiplyMatrices(camera2.projectionMatrix, camera2.matrixWorldInverse);
-            shadow._frustum.setFromProjectionMatrix(_projScreenMatrix, camera2.coordinateSystem, camera2.reversedDepth);
+            shadowMatrix.makeTranslation(-_lightPositionWorld2.x, -_lightPositionWorld2.y, -_lightPositionWorld2.z);
+            _projScreenMatrix2.multiplyMatrices(camera2.projectionMatrix, camera2.matrixWorldInverse);
+            shadow._frustum.setFromProjectionMatrix(_projScreenMatrix2, camera2.coordinateSystem, camera2.reversedDepth);
           }
           if (shadow.map.isWebGLCubeRenderTarget) {
             renderer.setRenderTarget(shadow.map, face);
@@ -24432,7 +25107,7 @@
     }
     return lut;
   }
-  var alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, lightprobes_pars_fragment, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphinstance_vertex, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, _m1$12, _m$1, WebGLCubeRenderTarget, MIN_SIZE, LOD_MIN, BLUR_SAMPLES, GGX_SAMPLES, INTEGRATION_SIZE, INTEGRATION_LEVELS, _origin, _clearColor, PMREMGenerator, toneMappingMap, emptyTexture, emptyShadowTexture, emptyCubeShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, _m0, toneMappingFunctions, _v0, includePattern, unrollLoopPattern, shadowMapTypeDefines, envMapModeDefines, envMapBlendingDefines, _id, WebGLShaderCache, WebGLShaderStage, nextVersion, vertex, fragment, _cubeDirections, _cubeUps, _projScreenMatrix, _lightPositionWorld, _lookTarget, _occlusion_vertex, _occlusion_fragment, WebXRDepthSensing, WebXRManager, _m12, _m, DATA, lut, WebGLRenderer;
+  var alphahash_fragment, alphahash_pars_fragment, alphamap_fragment, alphamap_pars_fragment, alphatest_fragment, alphatest_pars_fragment, aomap_fragment, aomap_pars_fragment, batching_pars_vertex, batching_vertex, begin_vertex, beginnormal_vertex, bsdfs, iridescence_fragment, bumpmap_pars_fragment, clipping_planes_fragment, clipping_planes_pars_fragment, clipping_planes_pars_vertex, clipping_planes_vertex, color_fragment, color_pars_fragment, color_pars_vertex, color_vertex, common, defaultnormal_vertex, displacementmap_pars_vertex, displacementmap_vertex, emissivemap_fragment, emissivemap_pars_fragment, colorspace_fragment, colorspace_pars_fragment, envmap_fragment, envmap_common_pars_fragment, envmap_pars_fragment, envmap_pars_vertex, envmap_vertex, fog_vertex, fog_pars_vertex, fog_fragment, fog_pars_fragment, gradientmap_pars_fragment, lightmap_pars_fragment, lights_lambert_fragment, lights_lambert_pars_fragment, lights_pars_begin, envmap_physical_pars_fragment, lights_toon_fragment, lights_toon_pars_fragment, lights_phong_fragment, lights_phong_pars_fragment, lights_physical_fragment, lights_physical_pars_fragment, lights_fragment_begin, lights_fragment_maps, lights_fragment_end, lightprobes_pars_fragment, logdepthbuf_fragment, logdepthbuf_pars_fragment, logdepthbuf_pars_vertex, logdepthbuf_vertex, map_fragment, map_pars_fragment, map_particle_fragment, map_particle_pars_fragment, metalnessmap_fragment, metalnessmap_pars_fragment, morphinstance_vertex, morphcolor_vertex, morphnormal_vertex, morphtarget_pars_vertex, morphtarget_vertex, normal_fragment_begin, normal_fragment_maps, normal_pars_fragment, normal_pars_vertex, normal_vertex, normalmap_pars_fragment, clearcoat_normal_fragment_begin, clearcoat_normal_fragment_maps, clearcoat_pars_fragment, iridescence_pars_fragment, opaque_fragment, packing, premultiplied_alpha_fragment, project_vertex, dithering_fragment, dithering_pars_fragment, roughnessmap_fragment, roughnessmap_pars_fragment, shadowmap_pars_fragment, shadowmap_pars_vertex, shadowmap_vertex, shadowmask_pars_fragment, skinbase_vertex, skinning_pars_vertex, skinning_vertex, skinnormal_vertex, specularmap_fragment, specularmap_pars_fragment, tonemapping_fragment, tonemapping_pars_fragment, transmission_fragment, transmission_pars_fragment, uv_pars_fragment, uv_pars_vertex, uv_vertex, worldpos_vertex, vertex$h, fragment$h, vertex$g, fragment$g, vertex$f, fragment$f, vertex$e, fragment$e, vertex$d, fragment$d, vertex$c, fragment$c, vertex$b, fragment$b, vertex$a, fragment$a, vertex$9, fragment$9, vertex$8, fragment$8, vertex$7, fragment$7, vertex$6, fragment$6, vertex$5, fragment$5, vertex$4, fragment$4, vertex$3, fragment$3, vertex$2, fragment$2, vertex$1, fragment$1, ShaderChunk, UniformsLib, ShaderLib, _rgb, _m1$12, _m$1, WebGLCubeRenderTarget, MIN_SIZE, LOD_MIN, BLUR_SAMPLES, GGX_SAMPLES, INTEGRATION_SIZE, INTEGRATION_LEVELS, _origin, _clearColor, PMREMGenerator, toneMappingMap, emptyTexture, emptyShadowTexture, emptyCubeShadowTexture, emptyArrayTexture, empty3dTexture, emptyCubeTexture, arrayCacheF32, arrayCacheI32, mat4array, mat3array, mat2array, SingleUniform, PureArrayUniform, StructuredUniform, RePathPart, WebGLUniforms, COMPLETION_STATUS_KHR, programIdCount, _m0, toneMappingFunctions, _v0, includePattern, unrollLoopPattern, shadowMapTypeDefines, envMapModeDefines, envMapBlendingDefines, _id, WebGLShaderCache, WebGLShaderStage, nextVersion, vertex, fragment, _cubeDirections, _cubeUps, _projScreenMatrix2, _lightPositionWorld2, _lookTarget2, _occlusion_vertex, _occlusion_fragment, WebXRDepthSensing, WebXRManager, _m12, _m, DATA, lut, WebGLRenderer;
   var init_three_module = __esm({
     "node_modules/three/build/three.module.js"() {
       init_three_core();
@@ -25782,9 +26457,9 @@
         /* @__PURE__ */ new Vector3(0, -1, 0),
         /* @__PURE__ */ new Vector3(0, -1, 0)
       ];
-      _projScreenMatrix = /* @__PURE__ */ new Matrix4();
-      _lightPositionWorld = /* @__PURE__ */ new Vector3();
-      _lookTarget = /* @__PURE__ */ new Vector3();
+      _projScreenMatrix2 = /* @__PURE__ */ new Matrix4();
+      _lightPositionWorld2 = /* @__PURE__ */ new Vector3();
+      _lookTarget2 = /* @__PURE__ */ new Vector3();
       _occlusion_vertex = `
 void main() {
 
@@ -26976,7 +27651,7 @@ void main() {
           const _frustumArray = new FrustumArray();
           let _clippingEnabled = false;
           let _localClippingEnabled = false;
-          const _projScreenMatrix2 = new Matrix4();
+          const _projScreenMatrix3 = new Matrix4();
           const _vector3 = new Vector3();
           const _vector4 = new Vector4();
           const _emptyScene = { background: null, fog: null, environment: null, overrideMaterial: null, isScene: true };
@@ -27529,11 +28204,11 @@ void main() {
             currentRenderState.init(camera);
             currentRenderState.state.textureUnits = textures.getTextureUnits();
             renderStateStack.push(currentRenderState);
-            _projScreenMatrix2.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+            _projScreenMatrix3.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
             if (camera.isArrayCamera) {
               _frustumArray.setFromArrayCamera(camera);
             } else {
-              _frustum.setFromProjectionMatrix(_projScreenMatrix2, WebGLCoordinateSystem, camera.reversedDepth);
+              _frustum.setFromProjectionMatrix(_projScreenMatrix3, WebGLCoordinateSystem, camera.reversedDepth);
             }
             _localClippingEnabled = this.localClippingEnabled;
             _clippingEnabled = clipping.init(this.clippingPlanes, _localClippingEnabled);
@@ -27632,7 +28307,7 @@ void main() {
                 const frustum = camera.isArrayCamera ? _frustumArray : _frustum;
                 if (!object.frustumCulled || object.intersectsFrustum(frustum)) {
                   if (sortObjects) {
-                    _vector4.setFromMatrixPosition(object.matrixWorld).applyMatrix4(_projScreenMatrix2);
+                    _vector4.setFromMatrixPosition(object.matrixWorld).applyMatrix4(_projScreenMatrix3);
                   }
                   const geometry = objects.update(object);
                   const material = object.material;
@@ -27653,7 +28328,7 @@ void main() {
                       if (geometry.boundingSphere === null) geometry.computeBoundingSphere();
                       _vector4.copy(geometry.boundingSphere.center);
                     }
-                    _vector4.applyMatrix4(object.matrixWorld).applyMatrix4(_projScreenMatrix2);
+                    _vector4.applyMatrix4(object.matrixWorld).applyMatrix4(_projScreenMatrix3);
                   }
                   if (Array.isArray(material)) {
                     const groups = geometry.groups;
@@ -28581,6 +29256,131 @@ void main() {
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       document.body.appendChild(renderer.domElement);
+      var navigation = {
+        yaw: 0,
+        pitch: 0,
+        sensitivity: 25e-4,
+        speed: 8,
+        boostSpeed: 16,
+        acceleration: 6,
+        dragging: false,
+        keys: {}
+      };
+      var navigationStart = {
+        position: camera.position.clone(),
+        yaw: navigation.yaw,
+        pitch: navigation.pitch
+      };
+      var navigationClock = new Clock();
+      var navigationVelocity = new Vector3();
+      var navigationForward = new Vector3();
+      var navigationRight = new Vector3();
+      var navigationUp = new Vector3(0, 1, 0);
+      var navigationMovement = new Vector3();
+      renderer.domElement.style.touchAction = "none";
+      window.addEventListener("keydown", (event) => {
+        const key = event.key.toLowerCase();
+        if (key === "r") {
+          camera.position.copy(navigationStart.position);
+          navigation.yaw = navigationStart.yaw;
+          navigation.pitch = navigationStart.pitch;
+          camera.rotation.order = "YXZ";
+          camera.rotation.set(0, 0, 0);
+          navigationVelocity.set(0, 0, 0);
+          return;
+        }
+        if (["w", "a", "s", "d", " ", "control", "shift"].includes(key)) {
+          event.preventDefault();
+          navigation.keys[key] = true;
+        }
+      });
+      window.addEventListener("keyup", (event) => {
+        navigation.keys[event.key.toLowerCase()] = false;
+      });
+      window.addEventListener("blur", () => {
+        navigation.keys = {};
+      });
+      renderer.domElement.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0) return;
+        navigation.dragging = true;
+        renderer.domElement.setPointerCapture(event.pointerId);
+      });
+      renderer.domElement.addEventListener("pointermove", (event) => {
+        if (!navigation.dragging) return;
+        navigation.yaw -= event.movementX * navigation.sensitivity;
+        navigation.pitch -= event.movementY * navigation.sensitivity;
+        const pitchLimit = Math.PI / 2 - 0.05;
+        navigation.pitch = MathUtils.clamp(
+          navigation.pitch,
+          -pitchLimit,
+          pitchLimit
+        );
+        camera.rotation.order = "YXZ";
+        camera.rotation.set(
+          navigation.pitch,
+          navigation.yaw,
+          0
+        );
+      });
+      renderer.domElement.addEventListener("pointerup", () => {
+        navigation.dragging = false;
+      });
+      renderer.domElement.addEventListener("pointercancel", () => {
+        navigation.dragging = false;
+      });
+      renderer.domElement.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        const zoomSensitivity = 0.012;
+        const strafeSensitivity = 0.012;
+        camera.getWorldDirection(navigationForward);
+        camera.position.addScaledVector(
+          navigationForward,
+          event.deltaY * zoomSensitivity
+        );
+        navigationRight.crossVectors(
+          navigationForward,
+          navigationUp
+        ).normalize();
+        camera.position.addScaledVector(
+          navigationRight,
+          -event.deltaX * strafeSensitivity
+        );
+        navigationVelocity.set(0, 0, 0);
+      }, { passive: false });
+      function updateNavigation(delta) {
+        const inputX = (navigation.keys["d"] ? 1 : 0) - (navigation.keys["a"] ? 1 : 0);
+        const inputY = (navigation.keys[" "] ? 1 : 0) - (navigation.keys["control"] ? 1 : 0);
+        const inputZ = (navigation.keys["w"] ? 1 : 0) - (navigation.keys["s"] ? 1 : 0);
+        camera.getWorldDirection(navigationForward);
+        navigationRight.crossVectors(
+          navigationForward,
+          navigationUp
+        ).normalize();
+        navigationMovement.set(0, 0, 0);
+        navigationMovement.addScaledVector(
+          navigationForward,
+          inputZ
+        );
+        navigationMovement.addScaledVector(
+          navigationRight,
+          inputX
+        );
+        navigationMovement.addScaledVector(
+          navigationUp,
+          inputY
+        );
+        if (navigationMovement.lengthSq() > 0) {
+          navigationMovement.normalize();
+        }
+        const speed = navigation.keys["shift"] ? navigation.boostSpeed : navigation.speed;
+        const targetVelocity = navigationMovement.multiplyScalar(speed);
+        const smoothness = 1 - Math.exp(-navigation.acceleration * delta);
+        navigationVelocity.lerp(targetVelocity, smoothness);
+        camera.position.addScaledVector(
+          navigationVelocity,
+          delta
+        );
+      }
       var starCount = 1200;
       var starGeometry = new BufferGeometry();
       var positions = new Float32Array(starCount * 3);
@@ -28708,7 +29508,7 @@ void main() {
           planetRing.rotation.set(ringTilt, 0, -0.25);
           group.add(planetRing);
         }
-        const glowMaterial2 = new SpriteMaterial({
+        const glowMaterial = new SpriteMaterial({
           map: celestialGlowTexture,
           color,
           transparent: true,
@@ -28716,7 +29516,7 @@ void main() {
           blending: AdditiveBlending,
           depthWrite: false
         });
-        const glow = new Sprite(glowMaterial2);
+        const glow = new Sprite(glowMaterial);
         glow.scale.set(
           size * glowSize * 1.6,
           size * glowSize * 1.6,
@@ -28927,7 +29727,7 @@ void main() {
         });
         const trail = new Line(trailGeometry, trailMaterial);
         group.add(trail);
-        const glowMaterial2 = new SpriteMaterial({
+        const glowMaterial = new SpriteMaterial({
           map: celestialGlowTexture,
           color,
           transparent: true,
@@ -28935,7 +29735,7 @@ void main() {
           blending: AdditiveBlending,
           depthWrite: false
         });
-        const glow = new Sprite(glowMaterial2);
+        const glow = new Sprite(glowMaterial);
         glow.scale.set(0.65, 0.65, 1);
         group.add(glow);
         group.position.set(
@@ -28947,7 +29747,7 @@ void main() {
         shootingStars.push({
           group,
           trailMaterial,
-          glowMaterial: glowMaterial2,
+          glowMaterial,
           direction,
           slope,
           speed: 0.12 + Math.random() * 0.1,
@@ -28956,432 +29756,340 @@ void main() {
           active: true
         });
       }
-      var gridGroup = new Group();
-      var gridWidth = 100;
-      var gridDepth = 100;
-      var gridSegments = 50;
-      var gridMaterial = new LineBasicMaterial({
-        color: 9123327,
-        transparent: true,
-        opacity: 0.65
-      });
-      for (let i = 0; i <= gridSegments; i++) {
-        const z = -gridDepth / 2 + i / gridSegments * gridDepth;
-        const geometry = new BufferGeometry().setFromPoints([
-          new Vector3(-gridWidth / 2, 0, z),
-          new Vector3(gridWidth / 2, 0, z)
-        ]);
-        gridGroup.add(new Line(geometry, gridMaterial));
-      }
-      for (let i = 0; i <= gridSegments; i++) {
-        const x = -gridWidth / 2 + i / gridSegments * gridWidth;
-        const geometry = new BufferGeometry().setFromPoints([
-          new Vector3(x, 0, -gridDepth / 2),
-          new Vector3(x, 0, gridDepth / 2)
-        ]);
-        gridGroup.add(new Line(geometry, gridMaterial));
-      }
-      gridGroup.position.y = -3;
-      gridGroup.position.z = -20;
-      scene.add(gridGroup);
-      var glowCanvas = document.createElement("canvas");
-      glowCanvas.width = 1024;
-      glowCanvas.height = 512;
-      var glowContext = glowCanvas.getContext("2d");
-      var glowGradient = glowContext.createRadialGradient(
-        512,
-        300,
-        20,
-        512,
-        300,
-        450
+      var cloudAmbientLight = new HemisphereLight(
+        16771839,
+        5588087,
+        1.8
       );
-      glowGradient.addColorStop(0, "rgba(255, 70, 210, 0.30)");
-      glowGradient.addColorStop(0.2, "rgba(200, 70, 255, 0.17)");
-      glowGradient.addColorStop(0.4, "rgba(130, 75, 255, 0.00)");
-      glowGradient.addColorStop(0.65, "rgba(75, 55, 160, 0.025)");
-      glowGradient.addColorStop(0.85, "rgba(35, 20, 75, 0.006)");
-      glowGradient.addColorStop(1, "rgba(16, 8, 32, 0)");
-      glowContext.fillStyle = glowGradient;
-      glowContext.fillRect(0, 0, 1024, 512);
-      var glowTexture = new CanvasTexture(glowCanvas);
-      var glowMaterial = new SpriteMaterial({
-        map: glowTexture,
-        transparent: true,
-        opacity: 0.75,
-        blending: AdditiveBlending,
-        depthWrite: false
-      });
-      var horizonGlow = new Sprite(glowMaterial);
-      horizonGlow.scale.set(90, 17.5, 1);
-      horizonGlow.position.set(0, -1.2, -24);
-      scene.add(horizonGlow);
-      function smoothStep(edge0, edge1, value) {
-        const t = MathUtils.clamp(
-          (value - edge0) / (edge1 - edge0),
+      scene.add(cloudAmbientLight);
+      var cloudKeyLight = new DirectionalLight(
+        16777215,
+        2
+      );
+      cloudKeyLight.position.set(-5, 8, 10);
+      scene.add(cloudKeyLight);
+      var cloudPalettes = {
+        cottonCandy: [
+          16770540,
+          16761553,
+          16757702,
+          16748459,
+          16478098
+        ],
+        rainbowDream: [
+          16751048,
+          16578237,
+          13694174,
+          11132665,
+          14991865
+        ],
+        unicornSky: [
+          197726,
+          147082,
+          30646,
+          38599,
+          46296,
+          4770532
+        ],
+        candyCloud: [
+          13481179,
+          16763101,
+          16756684,
+          12443902,
+          10670847
+        ],
+        sunrise: [
+          4011147,
+          7764205,
+          16234497,
+          15828737,
+          15948548
+        ],
+        summerBreeze: [
+          12777840,
+          4469839,
+          5655936,
+          10004180,
+          13892821
+        ],
+        greenOasis: [
+          1133407,
+          1741679,
+          8967320,
+          13032127,
+          15985106
+        ],
+        cherryBlossom: [
+          1777697,
+          3159103,
+          8979006,
+          15360908,
+          16767450
+        ],
+        blueMagic: [
+          3752887,
+          921170,
+          1377656,
+          4496849,
+          7913696
+        ],
+        sunsetSymphony: [
+          4740758,
+          15198183,
+          16369540,
+          16546334,
+          15879168
+        ],
+        vibrantSunsetHues: [
+          7544280,
+          370858,
+          16008968,
+          16756227,
+          9718715
+        ],
+        vibrantColorFiesta: [
+          16760331,
+          16471559,
+          16711790,
+          8599788,
+          3835647
+        ],
+        brightBoldColors: [
+          16369678,
+          16279076,
+          15349062,
+          6696603,
+          4439245
+        ]
+      };
+      var activeCloudPalette = cloudPalettes.cottonCandy;
+      function getCloudGradientColor(t, palette2) {
+        const scaled = t * (palette2.length - 1);
+        const index = Math.min(
+          Math.floor(scaled),
+          palette2.length - 2
+        );
+        const blend = MathUtils.smoothstep(
+          scaled - index,
           0,
           1
         );
-        return t * t * (3 - 2 * t);
-      }
-      function createNoiseGrid(columns, rows) {
-        const values = new Float32Array(
-          (columns + 1) * (rows + 1)
+        return new Color(palette2[index]).lerp(
+          new Color(palette2[index + 1]),
+          blend
         );
-        for (let i = 0; i < values.length; i++) {
-          values[i] = Math.random();
+      }
+      var puffGeometry = new IcosahedronGeometry(1, 3);
+      var fluffyCloudLayout = [
+        { x: 0, y: 0, z: 0, w: 1.45, h: 0.75, d: 1.25 },
+        { x: -1.25, y: -0.1, z: 0.35, w: 0.85, h: 0.95, d: 0.75 },
+        { x: 1.35, y: -0.05, z: 0.07, w: 0.95, h: 1.1, d: 0.9 },
+        { x: -1.05, y: 0.35, z: 0.05, w: 0.68, h: 0.98, d: 0.77 },
+        { x: 0.85, y: 0.75, z: 0, w: 0.85, h: 1.43, d: 0.9 },
+        { x: -0.97, y: 0.75, z: 0, w: 0.65, h: 0.95, d: 0.75 },
+        { x: -0.1, y: 1, z: 0, w: 0.8, h: 0.7, d: 0.9 },
+        { x: 0.53, y: 0.72, z: 0, w: 0.78, h: 0.75, d: 1.15 },
+        { x: -0.93, y: -0.82, z: -0.2, w: 1.23, h: 0.55, d: 1.15 },
+        { x: -0.55, y: 1.35, z: 0.1, w: 0.65, h: 0.75, d: 0.8 },
+        { x: 1.45, y: 0.45, z: -0.1, w: 0.75, h: 0.9, d: 0.85 },
+        { x: 0.2, y: -0.85, z: 0.15, w: 0.9, h: 0.6, d: 1 },
+        { x: -1.5, y: 0.15, z: -0.15, w: 0.7, h: 0.8, d: 0.9 }
+      ];
+      function randomRange(min, max) {
+        return min + Math.random() * (max - min);
+      }
+      function shuffleArray(array) {
+        const shuffled = [...array];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [
+            shuffled[j],
+            shuffled[i]
+          ];
         }
-        return { values, columns, rows };
+        return shuffled;
       }
-      function sampleNoise(grid, u, v) {
-        const x = u * grid.columns;
-        const y = v * grid.rows;
-        const x0 = Math.floor(x);
-        const y0 = Math.floor(y);
-        const x1 = Math.min(x0 + 1, grid.columns);
-        const y1 = Math.min(y0 + 1, grid.rows);
-        const tx = x - x0;
-        const ty = y - y0;
-        const sx = tx * tx * (3 - 2 * tx);
-        const sy = ty * ty * (3 - 2 * ty);
-        const get = (col, row) => grid.values[row * (grid.columns + 1) + col];
-        const top = MathUtils.lerp(
-          get(x0, y0),
-          get(x1, y0),
-          sx
-        );
-        const bottom = MathUtils.lerp(
-          get(x0, y1),
-          get(x1, y1),
-          sx
-        );
-        return MathUtils.lerp(top, bottom, sy);
-      }
-      function createCloudTexture() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1024;
-        canvas.height = 512;
-        const ctx = canvas.getContext("2d");
-        const imageData = ctx.createImageData(
-          canvas.width,
-          canvas.height
-        );
-        const broadNoise = createNoiseGrid(4, 2);
-        const mediumNoise = createNoiseGrid(9, 5);
-        const fineNoise = createNoiseGrid(18, 10);
-        const detailNoise = createNoiseGrid(36, 20);
-        for (let y = 0; y < canvas.height; y++) {
-          for (let x = 0; x < canvas.width; x++) {
-            const u = x / canvas.width;
-            const v = y / canvas.height;
-            const warpX = sampleNoise(
-              mediumNoise,
-              u,
-              v
-            );
-            const warpY = sampleNoise(
-              fineNoise,
-              u,
-              v
-            );
-            const warpedU = MathUtils.clamp(
-              u + (warpX - 0.5) * 0.09,
-              0,
-              1
-            );
-            const warpedV = MathUtils.clamp(
-              v + (warpY - 0.5) * 0.09,
-              0,
-              1
-            );
-            const broad = sampleNoise(
-              broadNoise,
-              warpedU,
-              warpedV
-            );
-            const medium = sampleNoise(
-              mediumNoise,
-              warpedU,
-              warpedV
-            );
-            const fine = sampleNoise(
-              fineNoise,
-              warpedU,
-              warpedV
-            );
-            const detail = sampleNoise(
-              detailNoise,
-              warpedU,
-              warpedV
-            );
-            const density = broad * 0.48 + medium * 0.27 + fine * 0.17 + detail * 0.08;
-            const cloudMask = smoothStep(
-              0.49,
-              0.66,
-              density
-            );
-            const edgeDistance = Math.min(
-              u,
-              1 - u,
-              v,
-              1 - v
-            );
-            const edgeFade = smoothStep(
-              0,
-              0.08,
-              edgeDistance
-            );
-            const alpha = cloudMask * edgeFade;
-            const index = (y * canvas.width + x) * 4;
-            const pink = (Math.sin(u * 7 + v * 3) + 1) * 0.5;
-            const blue = (Math.sin(u * 4 - v * 5 + 1) + 1) * 0.5;
-            imageData.data[index] = 150 + pink * 85;
-            imageData.data[index + 1] = 90 + blue * 45;
-            imageData.data[index + 2] = 190 + (1 - pink) * 60;
-            imageData.data[index + 3] = alpha * 220;
-          }
+      function createFluffyCloud({
+        palette: palette2 = "unicornSky",
+        //  cottonCandy
+        puffCount = Math.floor(randomRange(6, 16))
+      } = {}) {
+        const cloudGroup = new Group();
+        const selectedPalette = cloudPalettes[palette2];
+        if (!selectedPalette) {
+          throw new Error(`Unknown cloud palette: ${palette2}`);
         }
-        ctx.putImageData(imageData, 0, 0);
-        const texture = new CanvasTexture(canvas);
-        texture.colorSpace = SRGBColorSpace;
-        return texture;
-      }
-      function createWispyCloudTexture() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1024;
-        canvas.height = 512;
-        const ctx = canvas.getContext("2d");
-        const imageData = ctx.createImageData(
-          canvas.width,
-          canvas.height
+        puffCount = MathUtils.clamp(
+          Math.floor(puffCount),
+          7,
+          fluffyCloudLayout.length
         );
-        const broadNoise = createNoiseGrid(3, 5);
-        const fineNoise = createNoiseGrid(12, 18);
-        for (let y = 0; y < canvas.height; y++) {
-          for (let x = 0; x < canvas.width; x++) {
-            const u = x / canvas.width;
-            const v = y / canvas.height;
-            const broad = sampleNoise(
-              broadNoise,
-              u,
-              v
-            );
-            const fine = sampleNoise(
-              fineNoise,
-              u,
-              v
-            );
-            const wave = Math.sin(
-              u * 24 + v * 5 + broad * 4
-            ) * 0.08;
-            const density = broad * 0.55 + fine * 0.3 + wave + 0.12;
-            const wisps = smoothStep(
-              0.48,
-              0.68,
-              density
-            );
-            const edgeFade = smoothStep(
-              0,
-              0.1,
-              Math.min(u, 1 - u)
-            );
-            const verticalFade = smoothStep(
-              0,
-              0.12,
-              Math.min(v, 1 - v)
-            );
-            const alpha = wisps * edgeFade * verticalFade;
-            const index = (y * canvas.width + x) * 4;
-            imageData.data[index] = 175 + broad * 45;
-            imageData.data[index + 1] = 145 + fine * 45;
-            imageData.data[index + 2] = 235 + broad * 20;
-            imageData.data[index + 3] = alpha * 150;
-          }
-        }
-        ctx.putImageData(imageData, 0, 0);
-        const texture = new CanvasTexture(canvas);
-        texture.colorSpace = SRGBColorSpace;
-        return texture;
-      }
-      function createTurquoiseMistTexture() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1024;
-        canvas.height = 512;
-        const ctx = canvas.getContext("2d");
-        const imageData = ctx.createImageData(
-          canvas.width,
-          canvas.height
+        const remaining = shuffleArray(
+          fluffyCloudLayout.slice(1)
         );
-        const broadNoise = createNoiseGrid(3, 5);
-        const fineNoise = createNoiseGrid(12, 18);
-        for (let y = 0; y < canvas.height; y++) {
-          for (let x = 0; x < canvas.width; x++) {
-            const u = x / canvas.width;
-            const v = y / canvas.height;
-            const broad = sampleNoise(
-              broadNoise,
-              u,
-              v
-            );
-            const fine = sampleNoise(
-              fineNoise,
-              u,
-              v
-            );
-            const wave = Math.sin(
-              u * 24 + v * 5 + broad * 4
-            ) * 0.08;
-            const density = broad * 0.55 + fine * 0.3 + wave + 0.12;
-            const wisps = smoothStep(
-              0.48,
-              0.68,
-              density
-            );
-            const edgeFade = smoothStep(
-              0,
-              0.1,
-              Math.min(u, 1 - u)
-            );
-            const verticalFade = smoothStep(
-              0,
-              0.12,
-              Math.min(v, 1 - v)
-            );
-            const alpha = wisps * edgeFade * verticalFade;
-            const index = (y * canvas.width + x) * 4;
-            imageData.data[index] = 35 + broad * 35;
-            imageData.data[index + 1] = 235 + fine * 20;
-            imageData.data[index + 2] = 155 + broad * 35;
-            imageData.data[index + 3] = alpha * 150;
-          }
-        }
-        ctx.putImageData(imageData, 0, 0);
-        const texture = new CanvasTexture(canvas);
-        texture.colorSpace = SRGBColorSpace;
-        return texture;
+        const selectedPuffs = [
+          fluffyCloudLayout[0],
+          ...remaining.slice(0, puffCount - 1)
+        ];
+        const minY = Math.min(...selectedPuffs.map((puff) => puff.y));
+        const maxY = Math.max(...selectedPuffs.map((puff) => puff.y));
+        selectedPuffs.forEach((puff) => {
+          const gradientPosition = maxY === minY ? 0.5 : (puff.y - minY) / (maxY - minY);
+          const material = new MeshStandardMaterial({
+            color: getCloudGradientColor(
+              gradientPosition,
+              selectedPalette
+            ),
+            roughness: 1,
+            metalness: 0,
+            flatShading: true
+          });
+          const mesh = new Mesh(puffGeometry, material);
+          mesh.position.set(
+            puff.x + randomRange(-0.11, 0.11),
+            puff.y + randomRange(-0.12, 0.12),
+            puff.z + randomRange(-0.25, 0.25)
+          );
+          mesh.scale.set(
+            puff.w * randomRange(0.95, 1.25),
+            puff.h * randomRange(0.85, 1.15),
+            puff.d * randomRange(0.85, 1.35)
+          );
+          cloudGroup.add(mesh);
+        });
+        return cloudGroup;
       }
-      var cloudTexture = createCloudTexture();
-      cloudTexture.wrapS = RepeatWrapping;
-      cloudTexture.wrapT = RepeatWrapping;
-      var cloudDrift = {
-        x: 0,
-        y: 0,
-        speedX: 2e-5,
-        speedY: 7e-6
+      var cloudGenerators = {
+        fluffy_cloud: createFluffyCloud
       };
-      var cloudMaterial = new SpriteMaterial({
-        map: cloudTexture,
-        transparent: true,
-        opacity: 0.45,
-        depthWrite: false,
-        blending: NormalBlending
-      });
-      var cloudLayer = new Sprite(cloudMaterial);
-      cloudLayer.position.set(0, 0, -30);
-      scene.add(cloudLayer);
-      function fitCloudLayerToView() {
-        const distance = camera.position.z - cloudLayer.position.z;
-        const halfHeight = Math.tan(
-          MathUtils.degToRad(camera.fov / 2)
-        ) * distance;
-        const halfWidth = halfHeight * camera.aspect;
-        cloudLayer.scale.set(
-          halfWidth * 2.3,
-          halfHeight * 2.3,
-          1
-        );
+      function createCloud({
+        type = "fluffy_cloud",
+        palette: palette2 = "unicornSky",
+        // Supply [x, y, z] or use 'random'.
+        position = [0, 0, 0],
+        // Used when position is 'random'.
+        randomBounds = {
+          x: [-15, 15],
+          y: [-25, 25],
+          z: [-50, -5]
+        },
+        scale = 1,
+        rotation = [0, 0, 0],
+        puffCount
+      } = {}) {
+        const generator = cloudGenerators[type];
+        if (!generator) {
+          throw new Error(`Unknown cloud type: ${type}`);
+        }
+        const cloudGroup = generator({
+          palette: palette2,
+          puffCount
+        });
+        const finalPosition = position === "random" ? [
+          randomRange(...randomBounds.x),
+          randomRange(...randomBounds.y),
+          randomRange(...randomBounds.z)
+        ] : position;
+        cloudGroup.position.set(...finalPosition);
+        cloudGroup.scale.setScalar(scale);
+        cloudGroup.rotation.set(...rotation);
+        cloudGroup.userData.cloudType = type;
+        cloudGroup.userData.palette = palette2;
+        return cloudGroup;
       }
-      fitCloudLayerToView();
-      var wispyTexture = createWispyCloudTexture();
-      wispyTexture.wrapS = RepeatWrapping;
-      wispyTexture.wrapT = RepeatWrapping;
-      var wispyDrift = {
-        x: 0,
-        y: 0,
-        speedX: -9e-5,
-        speedY: 2e-5
-      };
-      var wispyMaterial = new SpriteMaterial({
-        map: wispyTexture,
-        transparent: true,
-        opacity: 0.33,
-        depthWrite: false,
-        blending: AdditiveBlending
+      var clouds = [];
+      var cloudConfigurations = [
+        {
+          type: "fluffy_cloud",
+          palette: "cottonCandy",
+          position: "random",
+          scale: 0.9,
+          rotation: [0, 0.2, 0]
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "rainbowDream",
+          position: "random",
+          scale: 0.85
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "unicornSky",
+          position: "random",
+          scale: 1
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "candyCloud",
+          position: "random",
+          scale: 0.75
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "sunrise",
+          position: "random",
+          scale: 1
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "summerBreeze",
+          position: "random",
+          scale: 0.65
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "greenOasis",
+          position: "random",
+          scale: 0.85
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "cherryBlossom",
+          position: "random",
+          scale: 0.85
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "brightBoldColors",
+          position: "random",
+          scale: 0.75
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "vibrantColorFiesta",
+          position: "random",
+          scale: 0.75
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "vibrantSunsetHues",
+          position: "random",
+          scale: 0.75
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "sunsetSymphony",
+          position: "random",
+          scale: 0.75
+        },
+        {
+          type: "fluffy_cloud",
+          palette: "blueMagic",
+          position: "random",
+          scale: 0.75
+        }
+      ];
+      cloudConfigurations.forEach((configuration) => {
+        const cloud = createCloud(configuration);
+        clouds.push(cloud);
+        scene.add(cloud);
       });
-      var wispyLayer = new Sprite(wispyMaterial);
-      wispyLayer.position.set(0, 0, -34);
-      scene.add(wispyLayer);
-      function fitWispyLayerToView() {
-        const distance = camera.position.z - wispyLayer.position.z;
-        const halfHeight = Math.tan(
-          MathUtils.degToRad(camera.fov / 2)
-        ) * distance;
-        const halfWidth = halfHeight * camera.aspect;
-        wispyLayer.scale.set(
-          halfWidth * 2.5,
-          halfHeight * 2.5,
-          1
-        );
-      }
-      fitWispyLayerToView();
-      var mistTexture = createTurquoiseMistTexture();
-      mistTexture.wrapS = RepeatWrapping;
-      mistTexture.wrapT = RepeatWrapping;
-      var mistDrift = {
-        x: 0,
-        y: 0,
-        speedX: 12e-6,
-        speedY: -6e-6
-      };
-      var mistMaterial = new SpriteMaterial({
-        map: mistTexture,
-        transparent: true,
-        opacity: 0.18,
-        depthWrite: false,
-        blending: NormalBlending
-      });
-      var mistLayer = new Sprite(mistMaterial);
-      mistLayer.position.set(0, 0, -25);
-      scene.add(mistLayer);
-      function fitMistLayerToView() {
-        const distance = camera.position.z - mistLayer.position.z;
-        const halfHeight = Math.tan(
-          MathUtils.degToRad(camera.fov / 2)
-        ) * distance;
-        const halfWidth = halfHeight * camera.aspect;
-        mistLayer.scale.set(
-          halfWidth * 2.8,
-          halfHeight * 2.8,
-          1
-        );
-      }
-      fitMistLayerToView();
       function animate() {
         requestAnimationFrame(animate);
+        const delta = Math.min(navigationClock.getDelta(), 0.05);
+        updateNavigation(delta);
         stars.rotation.y += 15e-5;
         stars.rotation.x += 5e-5;
-        gridGroup.position.z += 0.015;
-        if (gridGroup.position.z > -10) {
-          gridGroup.position.z = -20;
-        }
-        cloudDrift.x += cloudDrift.speedX;
-        cloudDrift.y += cloudDrift.speedY;
-        cloudTexture.offset.set(
-          cloudDrift.x,
-          cloudDrift.y
-        );
-        wispyDrift.x += wispyDrift.speedX;
-        wispyDrift.y += wispyDrift.speedY;
-        wispyTexture.offset.set(
-          wispyDrift.x,
-          wispyDrift.y
-        );
-        mistDrift.x += mistDrift.speedX;
-        mistDrift.y += mistDrift.speedY;
-        mistTexture.offset.set(
-          mistDrift.x,
-          mistDrift.y
-        );
         const elapsed = performance.now() * 1e-3;
         celestialObjects.forEach((object) => {
           object.group.rotation.y += object.rotationSpeed;
@@ -29428,9 +30136,6 @@ void main() {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
-        fitCloudLayerToView();
-        fitWispyLayerToView();
-        fitMistLayerToView();
       });
     }
   });
