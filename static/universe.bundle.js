@@ -29895,8 +29895,35 @@ void main() {
         { x: 0.2, y: -0.85, z: 0.15, w: 0.9, h: 0.6, d: 1 },
         { x: -1.5, y: 0.15, z: -0.15, w: 0.7, h: 0.8, d: 0.9 }
       ];
+      var wispyCloudLayout = [
+        // Long central foundation
+        { x: 0, y: 0, z: 0, w: 2.2, h: 0.22, d: 0.45 },
+        // Left extensions
+        { x: -1.5, y: 0.12, z: 0.1, w: 1.5, h: 0.16, d: 0.35 },
+        { x: -2.7, y: 0.28, z: 0.15, w: 1, h: 0.12, d: 0.3 },
+        // Right extensions
+        { x: 1.6, y: -0.08, z: -0.1, w: 1.4, h: 0.18, d: 0.4 },
+        { x: 2.8, y: -0.18, z: -0.15, w: 0.9, h: 0.12, d: 0.3 },
+        // Upper wisps
+        { x: -0.8, y: 0.38, z: -0.1, w: 1.3, h: 0.13, d: 0.3 },
+        { x: 0.9, y: 0.32, z: 0.1, w: 1.5, h: 0.14, d: 0.35 },
+        // Lower wisps
+        { x: -1.2, y: -0.35, z: 0.15, w: 1.2, h: 0.12, d: 0.3 },
+        { x: 1.3, y: -0.32, z: -0.1, w: 1.3, h: 0.15, d: 0.35 },
+        // Smaller trailing fragments
+        { x: -3.4, y: 0.05, z: -0.2, w: 0.65, h: 0.09, d: 0.22 },
+        { x: 3.5, y: 0.25, z: 0.2, w: 0.7, h: 0.1, d: 0.25 },
+        { x: 0.1, y: 0.62, z: -0.2, w: 0.9, h: 0.1, d: 0.25 }
+      ];
       function randomRange(min, max) {
         return min + Math.random() * (max - min);
+      }
+      function randomRotation() {
+        return [
+          randomRange(-0.25, 0.25),
+          randomRange(0, Math.PI * 2),
+          randomRange(-0.15, 0.15)
+        ];
       }
       function shuffleArray(array) {
         const shuffled = [...array];
@@ -29921,7 +29948,7 @@ void main() {
         }
         puffCount = MathUtils.clamp(
           Math.floor(puffCount),
-          7,
+          6,
           fluffyCloudLayout.length
         );
         const remaining = shuffleArray(
@@ -29959,8 +29986,58 @@ void main() {
         });
         return cloudGroup;
       }
+      function createWispyCloud({
+        palette: palette2 = "cottonCandy",
+        puffCount = Math.floor(randomRange(7, 14))
+      } = {}) {
+        const cloudGroup = new Group();
+        const selectedPalette = cloudPalettes[palette2];
+        if (!selectedPalette) {
+          throw new Error(`Unknown cloud palette: ${palette2}`);
+        }
+        puffCount = MathUtils.clamp(
+          Math.floor(puffCount),
+          7,
+          wispyCloudLayout.length
+        );
+        const remaining = shuffleArray(
+          wispyCloudLayout.slice(1)
+        );
+        const selectedPuffs = [
+          wispyCloudLayout[0],
+          ...remaining.slice(0, puffCount - 1)
+        ];
+        const minY = Math.min(...selectedPuffs.map((puff) => puff.y));
+        const maxY = Math.max(...selectedPuffs.map((puff) => puff.y));
+        selectedPuffs.forEach((puff) => {
+          const gradientPosition = maxY === minY ? 0.5 : (puff.y - minY) / (maxY - minY);
+          const material = new MeshStandardMaterial({
+            color: getCloudGradientColor(
+              gradientPosition,
+              selectedPalette
+            ),
+            roughness: 1,
+            metalness: 0,
+            flatShading: true
+          });
+          const mesh = new Mesh(puffGeometry, material);
+          mesh.position.set(
+            puff.x + randomRange(-0.15, 0.15),
+            puff.y + randomRange(-0.08, 0.08),
+            puff.z + randomRange(-0.12, 0.12)
+          );
+          mesh.scale.set(
+            puff.w * randomRange(0.85, 1.15),
+            puff.h * randomRange(0.8, 1.2),
+            puff.d * randomRange(0.85, 1.15)
+          );
+          cloudGroup.add(mesh);
+        });
+        return cloudGroup;
+      }
       var cloudGenerators = {
-        fluffy_cloud: createFluffyCloud
+        fluffy_cloud: createFluffyCloud,
+        wispy_cloud: createWispyCloud
       };
       function createCloud({
         type = "fluffy_cloud",
@@ -29974,7 +30051,7 @@ void main() {
           z: [-50, -5]
         },
         scale = 1,
-        rotation = [0, 0, 0],
+        rotation = null,
         puffCount
       } = {}) {
         const generator = cloudGenerators[type];
@@ -29992,13 +30069,31 @@ void main() {
         ] : position;
         cloudGroup.position.set(...finalPosition);
         cloudGroup.scale.setScalar(scale);
-        cloudGroup.rotation.set(...rotation);
+        const finalRotation = rotation ?? randomRotation();
+        cloudGroup.rotation.set(...finalRotation);
         cloudGroup.userData.cloudType = type;
         cloudGroup.userData.palette = palette2;
         return cloudGroup;
       }
       var clouds = [];
       var cloudConfigurations = [
+        {
+          type: "wispy_cloud",
+          palette: "unicornSky",
+          position: [0, 8, -18],
+          scale: 1.5
+        },
+        {
+          type: "wispy_cloud",
+          palette: "rainbowDream"
+          //        position: [0, 5, -20]
+        },
+        {
+          type: "wispy_cloud",
+          palette: "cottonCandy",
+          position: [0, 5, -20],
+          rotation: [0, 1.2, 0]
+        },
         {
           type: "fluffy_cloud",
           palette: "cottonCandy",

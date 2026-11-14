@@ -793,348 +793,6 @@ function sampleNoise(grid, u, v) {
 
     return THREE.MathUtils.lerp(top, bottom, sy);
 }
-//
-//// Generate the cloud texture.
-//function createCloudTexture() {
-//    const canvas = document.createElement('canvas');
-//
-//    canvas.width = 1024;
-//    canvas.height = 512;
-////
-////    const ctx = canvas.getContext('2d');
-////    const imageData = ctx.createImageData(
-////        canvas.width,
-////        canvas.height
-////    );
-////
-////    // Multiple noise scales create organic formations.
-////    const broadNoise = createNoiseGrid(4, 2);
-////    const mediumNoise = createNoiseGrid(9, 5);
-////    const fineNoise = createNoiseGrid(18, 10);
-////    const detailNoise = createNoiseGrid(36, 20);
-////
-////    for (let y = 0; y < canvas.height; y++) {
-////        for (let x = 0; x < canvas.width; x++) {
-////            const u = x / canvas.width;
-////            const v = y / canvas.height;
-////
-////            // Slightly warp the sampling coordinates.
-////            const warpX = sampleNoise(
-////                mediumNoise, u, v
-////            );
-////
-////            const warpY = sampleNoise(
-////                fineNoise, u, v
-////            );
-////
-////            const warpedU = THREE.MathUtils.clamp(
-////                u + (warpX - 0.5) * 0.09,
-////                0, 1
-////            );
-////
-////            const warpedV = THREE.MathUtils.clamp(
-////                v + (warpY - 0.5) * 0.09,
-////                0, 1
-////            );
-////
-////            // Combine broad and fine cloud structures.
-////            const broad = sampleNoise(
-////                broadNoise, warpedU, warpedV
-////            );
-////
-////            const medium = sampleNoise(
-////                mediumNoise, warpedU, warpedV
-////            );
-////
-////            const fine = sampleNoise(
-////                fineNoise, warpedU, warpedV
-////            );
-////
-////            const detail = sampleNoise(
-////                detailNoise, warpedU, warpedV
-////            );
-////
-////            const density =
-////                broad * 0.48 +
-////                medium * 0.27 +
-////                fine * 0.17 +
-////                detail * 0.08;
-////
-////            // Soft cloud boundaries.
-////            const cloudMask = smoothStep(
-////                0.49,
-////                0.66,
-////                density
-////            );
-////
-////            // Fade the texture edges into transparency.
-////            const edgeDistance = Math.min(
-////                u, 1 - u, v, 1 - v
-////            );
-////
-////            const edgeFade = smoothStep(
-////                0,
-////                0.1,
-////                edgeDistance
-////            );
-////
-////            const alpha = cloudMask * edgeFade;
-////
-////            const index = (y * canvas.width + x) * 4;
-////
-////            // Blend pink, lavender and blue across the sky.
-////            const pink = (
-////                Math.sin(u * 7 + v * 3) + 1
-////            ) * 0.5;
-////
-////            const blue = (
-////                Math.sin(u * 4 - v * 5 + 1) + 1
-////            ) * 0.5;
-////
-////            imageData.data[index] =
-////                150 + pink * 85;
-////
-////            imageData.data[index + 1] =
-////                90 + blue * 45;
-////
-////            imageData.data[index + 2] =
-////                190 + (1 - pink) * 60;
-////
-////            imageData.data[index + 3] =
-////                alpha * 220;
-////        }
-////    }
-////
-////    ctx.putImageData(imageData, 0, 0);
-////
-////    const texture = new THREE.CanvasTexture(canvas);
-////    texture.colorSpace = THREE.SRGBColorSpace;
-////
-////    return texture;
-////}
-////
-////// Create a softer, elongated wispy cloud texture.
-////function createWispyCloudTexture() {
-////    const canvas = document.createElement('canvas');
-////
-////    canvas.width = 1024;
-////    canvas.height = 512;
-////
-////    const ctx = canvas.getContext('2d');
-////    const imageData = ctx.createImageData(
-////        canvas.width,
-////        canvas.height
-////    );
-////
-////    const broadNoise = createNoiseGrid(3, 5);
-////    const fineNoise = createNoiseGrid(12, 18);
-////
-////    for (let y = 0; y < canvas.height; y++) {
-////        for (let x = 0; x < canvas.width; x++) {
-////            const u = x / canvas.width;
-////            const v = y / canvas.height;
-////
-////            const broad = sampleNoise(
-////                broadNoise,
-////                u,
-////                v
-////            );
-////
-////            const fine = sampleNoise(
-////                fineNoise,
-////                u,
-////                v
-////            );
-////
-////            // Stretch the cloud formations horizontally.
-////            const wave = Math.sin(
-////                u * 24 + v * 5 + broad * 4
-////            ) * 0.08;
-////
-////            const density =
-////                broad * 0.55 +
-////                fine * 0.30 +
-////                wave +
-////                0.12;
-////
-////            const wisps = smoothStep(
-////                0.48,
-////                0.68,
-////                density
-////            );
-////
-////            // Keep the wisps soft around the edges.
-////            const edgeFade = smoothStep(
-////                0,
-////                0.10,
-////                Math.min(u, 1 - u)
-////            );
-////
-////            const verticalFade = smoothStep(
-////                0,
-////                0.12,
-////                Math.min(v, 1 - v)
-////            );
-////
-////            const alpha =
-////                wisps * edgeFade * verticalFade;
-////
-////            const index = (y * canvas.width + x) * 4;
-////
-////            // Pale lavender and icy blue.
-////            imageData.data[index] = 175 + broad * 45;
-////            imageData.data[index + 1] = 145 + fine * 45;
-////            imageData.data[index + 2] = 235 + broad * 20;
-////            imageData.data[index + 3] = alpha * 150;
-////        }
-////    }
-////
-////    ctx.putImageData(imageData, 0, 0);
-////
-////    const texture = new THREE.CanvasTexture(canvas);
-////    texture.colorSpace = THREE.SRGBColorSpace;
-////
-////    return texture;
-////}
-////
-////// Create a turquoise and icy-blue mist texture.
-////function createTurquoiseMistTexture() {
-////    const canvas = document.createElement('canvas');
-////
-////    canvas.width = 1024;
-////    canvas.height = 512;
-////
-////    const ctx = canvas.getContext('2d');
-////    const imageData = ctx.createImageData(
-////        canvas.width,
-////        canvas.height
-////    );
-////
-////    const broadNoise = createNoiseGrid(3, 5);
-////    const fineNoise = createNoiseGrid(12, 18);
-////
-////    for (let y = 0; y < canvas.height; y++) {
-////        for (let x = 0; x < canvas.width; x++) {
-////            const u = x / canvas.width;
-////            const v = y / canvas.height;
-////
-////            const broad = sampleNoise(
-////                broadNoise, u, v
-////            );
-////
-////            const fine = sampleNoise(
-////                fineNoise, u, v
-////            );
-////
-////            const wave = Math.sin(
-////                u * 24 + v * 5 + broad * 4
-////            ) * 0.08;
-////
-////            const density =
-////                broad * 0.55 +
-////                fine * 0.30 +
-////                wave +
-////                0.12;
-////
-////            const wisps = smoothStep(
-////                0.48,
-////                0.68,
-////                density
-////            );
-////
-////            const edgeFade = smoothStep(
-////                0,
-////                0.10,
-////                Math.min(u, 1 - u)
-////            );
-////
-////            const verticalFade = smoothStep(
-////                0,
-////                0.12,
-////                Math.min(v, 1 - v)
-////            );
-////
-////            const alpha =
-////                wisps * edgeFade * verticalFade;
-////
-////            const index = (y * canvas.width + x) * 4;
-////
-////            // Bright turquoise and aqua.
-////            imageData.data[index] = 35 + broad * 35;
-////            imageData.data[index + 1] = 235 + fine * 20;
-////            imageData.data[index + 2] = 155 + broad * 35;
-////            imageData.data[index + 3] = alpha * 150;
-////        }
-////    }
-////
-////    ctx.putImageData(imageData, 0, 0);
-////
-////    const texture = new THREE.CanvasTexture(canvas);
-////    texture.colorSpace = THREE.SRGBColorSpace;
-////
-////    return texture;
-////}
-////
-////// One large atmospheric cloud formation.
-////const cloudTexture = createCloudTexture();
-////
-////// Cloud drift settings
-////cloudTexture.wrapS = THREE.RepeatWrapping;
-////cloudTexture.wrapT = THREE.RepeatWrapping;
-////
-////const cloudDrift = {
-////    x: 0,
-////    y: 0,
-////    speedX: 0.00002,
-////    speedY: 0.000007
-////};
-//
-//// ----------------------------------------
-//// 3D CLOUD ENVIRONMENT
-//// ----------------------------------------
-//
-//// Keep the existing cloud texture and drift settings.
-//// Distribute cloud formations throughout the universe.
-//
-//const wispyTexture = createWispyCloudTexture();
-//
-//wispyTexture.wrapS = THREE.RepeatWrapping;
-//wispyTexture.wrapT = THREE.RepeatWrapping;
-//
-//const wispyDrift = {
-//    x: 0,
-//    y: 0,
-//    speedX: -0.00009,
-//    speedY: 0.00002
-//};
-//
-//const wispyMaterial = new THREE.SpriteMaterial({
-//    map: wispyTexture,
-//    transparent: true,
-//    opacity: 0.33,
-//    depthWrite: false,
-//    blending: THREE.AdditiveBlending
-//});
-//
-//const mistTexture = createTurquoiseMistTexture();
-//
-//mistTexture.wrapS = THREE.RepeatWrapping;
-//mistTexture.wrapT = THREE.RepeatWrapping;
-//
-//const mistDrift = {
-//    x: 0,
-//    y: 0,
-//    speedX: 0.000012,
-//    speedY: -0.000006
-//};
-//
-//const mistMaterial = new THREE.SpriteMaterial({
-//    map: mistTexture,
-//    transparent: true,
-//    opacity: 0.18,
-//    depthWrite: false,
-//    blending: THREE.NormalBlending
-//});
 
 // ----------------------------------------
 // MAGICAL 3D CLOUD FORMATION
@@ -1313,11 +971,51 @@ const fluffyCloudLayout = [
 
 
 // ----------------------------------------
+// WISPY CLOUD TEMPLATE
+// ----------------------------------------
+
+const wispyCloudLayout = [
+    // Long central foundation
+    { x: 0,    y: 0,     z: 0,     w: 2.2,  h: 0.22, d: 0.45 },
+
+    // Left extensions
+    { x: -1.5, y: 0.12,  z: 0.1,   w: 1.5,  h: 0.16, d: 0.35 },
+    { x: -2.7, y: 0.28,  z: 0.15,  w: 1.0,  h: 0.12, d: 0.3 },
+
+    // Right extensions
+    { x: 1.6,  y: -0.08, z: -0.1,  w: 1.4,  h: 0.18, d: 0.4 },
+    { x: 2.8,  y: -0.18, z: -0.15, w: 0.9, h: 0.12, d: 0.3 },
+
+    // Upper wisps
+    { x: -0.8, y: 0.38,  z: -0.1,  w: 1.3,  h: 0.13, d: 0.3 },
+    { x: 0.9,  y: 0.32,  z: 0.1,   w: 1.5,  h: 0.14, d: 0.35 },
+
+    // Lower wisps
+    { x: -1.2, y: -0.35, z: 0.15,  w: 1.2,  h: 0.12, d: 0.3 },
+    { x: 1.3,  y: -0.32, z: -0.1,  w: 1.3,  h: 0.15, d: 0.35 },
+
+    // Smaller trailing fragments
+    { x: -3.4, y: 0.05,  z: -0.2,  w: 0.65, h: 0.09, d: 0.22 },
+    { x: 3.5,  y: 0.25,  z: 0.2,   w: 0.7,  h: 0.1,  d: 0.25 },
+    { x: 0.1,  y: 0.62,  z: -0.2,  w: 0.9,  h: 0.1,  d: 0.25 }
+];
+
+
+
+// ----------------------------------------
 // GENERATOR HELPERS
 // ----------------------------------------
 
 function randomRange(min, max) {
     return min + Math.random() * (max - min);
+}
+
+function randomRotation() {
+    return [
+        randomRange(-0.25, 0.25),
+        randomRange(0, Math.PI * 2),
+        randomRange(-0.15, 0.15)
+    ];
 }
 
 function shuffleArray(array) {
@@ -1357,7 +1055,7 @@ function createFluffyCloud({
     // select the remaining puffs.
     puffCount = THREE.MathUtils.clamp(
         Math.floor(puffCount),
-        7,
+        6,
         fluffyCloudLayout.length
     );
 
@@ -1415,11 +1113,83 @@ function createFluffyCloud({
 
 
 // ----------------------------------------
+// WISPY CLOUD GENERATOR
+// ----------------------------------------
+
+function createWispyCloud({
+    palette = 'cottonCandy',
+    puffCount = Math.floor(randomRange(7, 14))
+} = {}) {
+
+    const cloudGroup = new THREE.Group();
+
+    const selectedPalette = cloudPalettes[palette];
+
+    if (!selectedPalette) {
+        throw new Error(`Unknown cloud palette: ${palette}`);
+    }
+
+    puffCount = THREE.MathUtils.clamp(
+        Math.floor(puffCount),
+        7,
+        wispyCloudLayout.length
+    );
+
+    const remaining = shuffleArray(
+        wispyCloudLayout.slice(1)
+    );
+
+    const selectedPuffs = [
+        wispyCloudLayout[0],
+        ...remaining.slice(0, puffCount - 1)
+    ];
+
+    const minY = Math.min(...selectedPuffs.map(puff => puff.y));
+    const maxY = Math.max(...selectedPuffs.map(puff => puff.y));
+
+    selectedPuffs.forEach((puff) => {
+
+        const gradientPosition = maxY === minY
+            ? 0.5
+            : (puff.y - minY) / (maxY - minY);
+
+        const material = new THREE.MeshStandardMaterial({
+            color: getCloudGradientColor(
+                gradientPosition,
+                selectedPalette
+            ),
+            roughness: 1,
+            metalness: 0,
+            flatShading: true
+        });
+
+        const mesh = new THREE.Mesh(puffGeometry, material);
+
+        mesh.position.set(
+            puff.x + randomRange(-0.15, 0.15),
+            puff.y + randomRange(-0.08, 0.08),
+            puff.z + randomRange(-0.12, 0.12)
+        );
+
+        mesh.scale.set(
+            puff.w * randomRange(0.85, 1.15),
+            puff.h * randomRange(0.8, 1.2),
+            puff.d * randomRange(0.85, 1.15)
+        );
+
+        cloudGroup.add(mesh);
+    });
+
+    return cloudGroup;
+}
+
+// ----------------------------------------
 // CLOUD TYPE REGISTRY
 // ----------------------------------------
 
 const cloudGenerators = {
-    fluffy_cloud: createFluffyCloud
+    fluffy_cloud: createFluffyCloud,
+    wispy_cloud: createWispyCloud
 };
 
 
@@ -1442,7 +1212,7 @@ function createCloud({
     },
 
     scale = 1,
-    rotation = [0, 0, 0],
+    rotation = null,
     puffCount
 } = {}) {
 
@@ -1469,7 +1239,9 @@ function createCloud({
     // Transform the entire cloud as one object.
     cloudGroup.position.set(...finalPosition);
     cloudGroup.scale.setScalar(scale);
-    cloudGroup.rotation.set(...rotation);
+    const finalRotation = rotation ?? randomRotation();
+
+    cloudGroup.rotation.set(...finalRotation);
 
     // Useful for identifying clouds later.
     cloudGroup.userData.cloudType = type;
@@ -1486,6 +1258,23 @@ function createCloud({
 const clouds = [];
 
 const cloudConfigurations = [
+    {
+        type: 'wispy_cloud',
+        palette: 'unicornSky',
+        position: [0, 8, -18],
+        scale: 1.5
+    },
+    {
+        type: 'wispy_cloud',
+        palette: 'rainbowDream'
+//        position: [0, 5, -20]
+    },
+    {
+        type: 'wispy_cloud',
+        palette: 'cottonCandy',
+        position: [0, 5, -20],
+        rotation: [0, 1.2, 0]
+    },
     {
         type: 'fluffy_cloud',
         palette: 'cottonCandy',
