@@ -1,5 +1,8 @@
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 
 // ----------------------------------------
 // SCENE
@@ -44,6 +47,20 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 document.body.appendChild(renderer.domElement);
+
+const composer = new EffectComposer(renderer);
+
+const renderPass = new RenderPass(scene, camera);
+composer.addPass(renderPass);
+
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(window.innerWidth, window.innerHeight),
+    0.2,  // Strength
+    0.25,  // Radius
+    0.2  // Threshold
+);
+
+composer.addPass(bloomPass);
 
 // ----------------------------------------
 // 3D NAVIGATION
@@ -361,7 +378,7 @@ function createCelestialOrb({
     const material = new THREE.MeshStandardMaterial({
         color,
         emissive: color,
-        emissiveIntensity: 0.8,
+        emissiveIntensity: 0.7,
         roughness: 0.35,
         metalness: 0.15
     });
@@ -1092,6 +1109,29 @@ function shuffleArray(array) {
     return shuffled;
 }
 
+function createCloudHaloTexture() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 128;
+    canvas.height = 128;
+
+    const context = canvas.getContext('2d');
+
+    const gradient = context.createRadialGradient(
+        64, 64, 5,
+        64, 64, 64
+    );
+
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
+    gradient.addColorStop(0.35, 'rgba(255, 255, 255, 0.2)');
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, 128, 128);
+
+    return new THREE.CanvasTexture(canvas);
+}
+const cloudHaloTexture = createCloudHaloTexture();
+
 
 // ----------------------------------------
 // FLUFFY CLOUD GENERATOR
@@ -1147,7 +1187,7 @@ function createFluffyCloud({
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
         });
 
         const mesh = new THREE.Mesh(puffGeometry, material);
@@ -1223,7 +1263,7 @@ function createWispyCloud({
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
         });
 
         const mesh = new THREE.Mesh(puffGeometry, material);
@@ -1301,7 +1341,7 @@ function createStretchedCloud({
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
         });
 
         const mesh = new THREE.Mesh(puffGeometry, material);
@@ -1391,10 +1431,142 @@ function createCloud({
         y: randomRange(-0.035, 0.035),
         z: randomRange(-0.08, 0.08)
     };
+    cloudGroup.userData.bob = {
+        amplitude: randomRange(0.08, 0.25),
+        speed: randomRange(0.3, 0.7),
+        offset: randomRange(0, Math.PI * 2)
+    };
+
+    cloudGroup.userData.baseY = cloudGroup.position.y;
 
     return cloudGroup;
 }
 
+// ----------------------------------------
+// ASTEROIDS
+// -----------------------------------------
+
+function createAsteroid({
+    size = 1,
+    position = [0, 0, 0],
+    randomBounds = {
+        x: [-45, 45],
+        y: [-28, 28],
+        z: [-65, 35]
+    },
+    color = 0x88847f,
+    roughness = 1,
+    metalness = 0.25,
+    rotation = null,
+    role = 'filler',
+    metadata = {}
+} = {}) {
+
+    // Resolve the asteroid's size.
+    const finalSize = Array.isArray(size)
+        ? randomRange(...size)
+        : size;
+
+    // Resolve its position.
+    const finalPosition = position === 'random'
+        ? [
+            randomRange(...randomBounds.x),
+            randomRange(...randomBounds.y),
+            randomRange(...randomBounds.z)
+        ]
+        : position;
+
+    // Create the rocky geometry.
+    const geometry = new THREE.IcosahedronGeometry(1, 1);
+    geometry.computeVertexNormals();
+
+    const material = new THREE.MeshStandardMaterial({
+        color,
+        roughness,
+        metalness,
+        flatShading: true
+    });
+
+    const asteroid = new THREE.Mesh(geometry, material);
+
+    // Apply position and size.
+    asteroid.position.set(...finalPosition);
+    asteroid.scale.setScalar(finalSize);
+
+    // Random orientation unless one is provided.
+    const finalRotation = rotation ?? [
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2)
+    ];
+
+    asteroid.rotation.set(...finalRotation);
+
+    // Keep track of what this object represents.
+    asteroid.userData = {
+        ...metadata,
+        objectType: 'asteroid',
+        role
+    };
+    asteroid.userData.movement = {
+        drift: {
+            x: randomRange(-0.3, 0.3),
+            y: randomRange(-0.15, 0.15),
+            z: randomRange(-0.2, 0.2)
+        },
+
+        rotation: {
+            x: randomRange(-0.25, 0.25),
+            y: randomRange(-0.25, 0.25),
+            z: randomRange(-0.25, 0.25)
+        }
+    };
+
+    return asteroid;
+}
+
+//const asteroid = createAsteroid({
+//    size: 1.5,
+//    position: [0, 0, -12],
+//    color: 0x99918a
+//});
+//
+//scene.add(asteroid);
+
+
+const asteroids = [];
+
+const asteroidConfigurations = [
+    {
+        size: [0.4, 1.5],
+        position: [0, 0, -12],
+        color: 0x99918a
+    },
+    {
+        size: [0.2, 1.5],
+        position: 'random',
+        role: 'filler'
+    }
+];
+
+asteroidConfigurations.forEach((configuration) => {
+    const asteroid = createAsteroid(configuration);
+
+    asteroids.push(asteroid);
+    scene.add(asteroid);
+});
+
+//const dataAsteroid = createAsteroid({
+//    size: 1.5,
+//    position: [12, 4, -20],
+//    role: 'data',
+//    metadata: {
+//        entryId: 42,
+//        entryType: 'idea'
+//    }
+//});
+//
+//scene.add(dataAsteroid);
 
 // ----------------------------------------
 // TEST CLOUD FIELD
@@ -1541,27 +1713,50 @@ for (let i = 0; i < totalClouds; i++) {
 // ----------------------------------------
 // ANIMATION
 // ----------------------------------------
+const universeClock = new THREE.Clock();
 
 function animate() {
     requestAnimationFrame(animate);
 
     const delta = Math.min(navigationClock.getDelta(), 0.05);
+    const elapsedTime = universeClock.getElapsedTime();
 
     updateNavigation(delta);
 
     stars.rotation.y += 0.00015;
     stars.rotation.x += 0.00005;
 
-    // Slowly drift the cosmic clouds
+    // Slowly drift and gently bob the cosmic clouds.
     clouds.forEach((cloud) => {
         const drift = cloud.userData.drift;
+        const bob = cloud.userData.bob;
 
         cloud.position.x += drift.x * delta;
-        cloud.position.y += drift.y * delta;
         cloud.position.z += drift.z * delta;
+
+        cloud.position.y =
+            cloud.userData.baseY +
+            drift.y * elapsedTime +
+            Math.sin(elapsedTime * bob.speed + bob.offset) *
+            bob.amplitude;
     });
+    // Asteroid movement and rotation.
+    asteroids.forEach((asteroid) => {
+        const movement = asteroid.userData.movement;
+
+        // Travel through space.
+        asteroid.position.x += movement.drift.x * delta;
+        asteroid.position.y += movement.drift.y * delta;
+        asteroid.position.z += movement.drift.z * delta;
+
+        // Independently tumble on all three axes.
+        asteroid.rotation.x += movement.rotation.x * delta;
+        asteroid.rotation.y += movement.rotation.y * delta;
+        asteroid.rotation.z += movement.rotation.z * delta;
+    });
+
     // Gently float and rotate celestial objects.
-    const elapsed = performance.now() * 0.001;
+    const elapsed = elapsedTime;
 
     celestialObjects.forEach((object) => {
         // Gentle planetary rotation.
@@ -1586,7 +1781,7 @@ function animate() {
             ) * object.driftAmountY;
     });
 
-    // Shooting star animation
+    // Shooting star animation.
     for (let i = shootingStars.length - 1; i >= 0; i--) {
         const star = shootingStars[i];
 
@@ -1617,11 +1812,14 @@ function animate() {
             shootingStars.splice(i, 1);
         }
     }
+
     if (Math.random() < 0.008 && shootingStars.length < 3) {
         createShootingStar();
     }
+
     spiralGalaxy.rotation.z += 0.00055;
-    renderer.render(scene, camera);
+
+    composer.render();
 }
 
 animate();
@@ -1635,5 +1833,6 @@ window.addEventListener('resize', () => {
     camera.updateProjectionMatrix();
 
     renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setSize(window.innerWidth, window.innerHeight);
 
 });

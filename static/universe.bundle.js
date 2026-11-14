@@ -603,6 +603,9 @@
       tangents[i] *= timeScale;
     }
   }
+  function handleVisibilityChange() {
+    if (this._document.hidden === false) this.reset();
+  }
   function getByteLength(width, height, format, type) {
     const typeByteLength = getTextureTypeByteLength(type);
     switch (format) {
@@ -715,7 +718,7 @@
     }
     throw new Error(`THREE.TextureUtils: Unknown texture type ${type}.`);
   }
-  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PolyhedronGeometry, IcosahedronGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, DirectionalLightShadow, DirectionalLight, fov, aspect, CubeCamera, ArrayCamera, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Clock, Matrix2;
+  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PolyhedronGeometry, IcosahedronGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, DirectionalLightShadow, DirectionalLight, fov, aspect, CubeCamera, ArrayCamera, Timer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Clock, Matrix2;
   var init_three_core = __esm({
     "node_modules/three/build/three.core.js"() {
       REVISION = "187";
@@ -17259,6 +17262,117 @@
           this.perCameraFrustumCulled = false;
         }
       };
+      Timer = class {
+        /**
+         * Constructs a new timer.
+         */
+        constructor() {
+          this._previousTime = 0;
+          this._currentTime = 0;
+          this._startTime = performance.now();
+          this._delta = 0;
+          this._elapsed = 0;
+          this._timescale = 1;
+          this._document = null;
+          this._pageVisibilityHandler = null;
+        }
+        /**
+         * Connect the timer to the given document.Calling this method is not mandatory to
+         * use the timer but enables the usage of the Page Visibility API to avoid large time
+         * delta values.
+         *
+         * @param {Document} document - The document.
+         */
+        connect(document2) {
+          this._document = document2;
+          if (document2.hidden !== void 0) {
+            this._pageVisibilityHandler = handleVisibilityChange.bind(this);
+            document2.addEventListener("visibilitychange", this._pageVisibilityHandler, false);
+          }
+        }
+        /**
+         * Disconnects the timer from the DOM and also disables the usage of the Page Visibility API.
+         */
+        disconnect() {
+          if (this._pageVisibilityHandler !== null) {
+            this._document.removeEventListener("visibilitychange", this._pageVisibilityHandler);
+            this._pageVisibilityHandler = null;
+          }
+          this._document = null;
+        }
+        /**
+         * Returns the time delta in seconds.
+         *
+         * @return {number} The time delta in second.
+         */
+        getDelta() {
+          return this._delta / 1e3;
+        }
+        /**
+         * Returns the elapsed time in seconds.
+         *
+         * @return {number} The elapsed time in second.
+         */
+        getElapsed() {
+          return this._elapsed / 1e3;
+        }
+        /**
+         * Returns the timescale.
+         *
+         * @return {number} The timescale.
+         */
+        getTimescale() {
+          return this._timescale;
+        }
+        /**
+         * Sets the given timescale which scale the time delta computation
+         * in `update()`.
+         *
+         * @param {number} timescale - The timescale to set.
+         * @return {Timer} A reference to this timer.
+         */
+        setTimescale(timescale) {
+          this._timescale = timescale;
+          return this;
+        }
+        /**
+         * Resets the time computation for the current simulation step.
+         *
+         * @return {Timer} A reference to this timer.
+         */
+        reset() {
+          this._currentTime = performance.now() - this._startTime;
+          return this;
+        }
+        /**
+         * Can be used to free all internal resources. Usually called when
+         * the timer instance isn't required anymore.
+         */
+        dispose() {
+          this.disconnect();
+        }
+        /**
+         * Updates the internal state of the timer. This method should be called
+         * once per simulation step and before you perform queries against the timer
+         * (e.g. via `getDelta()`).
+         *
+         * @param {number} timestamp - The current time in milliseconds. Can be obtained
+         * from the `requestAnimationFrame` callback argument. If not provided, the current
+         * time will be determined with `performance.now`.
+         * @return {Timer} A reference to this timer.
+         */
+        update(timestamp) {
+          if (this._pageVisibilityHandler !== null && this._document.hidden === true) {
+            this._delta = 0;
+          } else {
+            this._previousTime = this._currentTime;
+            this._currentTime = (timestamp !== void 0 ? timestamp : performance.now()) - this._startTime;
+            this._delta = (this._currentTime - this._previousTime) * this._timescale;
+            this._elapsed += this._delta;
+          }
+          return this;
+        }
+      };
       _RESERVED_CHARS_RE = "\\[\\]\\.:\\/";
       _reservedRe = new RegExp("[" + _RESERVED_CHARS_RE + "]", "g");
       _wordChar = "[^" + _RESERVED_CHARS_RE + "]";
@@ -29227,10 +29341,1001 @@ void main() {
     }
   });
 
+  // node_modules/three/examples/jsm/shaders/CopyShader.js
+  var CopyShader;
+  var init_CopyShader = __esm({
+    "node_modules/three/examples/jsm/shaders/CopyShader.js"() {
+      CopyShader = {
+        name: "CopyShader",
+        uniforms: {
+          "tDiffuse": { value: null },
+          "opacity": { value: 1 }
+        },
+        vertexShader: (
+          /* glsl */
+          `
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vUv = uv;
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+		}`
+        ),
+        fragmentShader: (
+          /* glsl */
+          `
+
+		uniform float opacity;
+
+		uniform sampler2D tDiffuse;
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vec4 texel = texture2D( tDiffuse, vUv );
+			gl_FragColor = opacity * texel;
+
+
+		}`
+        )
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/Pass.js
+  var Pass, _camera, FullscreenTriangleGeometry, _geometry2, FullScreenQuad;
+  var init_Pass = __esm({
+    "node_modules/three/examples/jsm/postprocessing/Pass.js"() {
+      init_three_module();
+      Pass = class {
+        /**
+         * Constructs a new pass.
+         */
+        constructor() {
+          this.isPass = true;
+          this.enabled = true;
+          this.needsSwap = true;
+          this.clear = false;
+          this.renderToScreen = false;
+        }
+        /**
+         * Sets the size of the pass.
+         *
+         * @abstract
+         * @param {number} width - The width to set.
+         * @param {number} height - The height to set.
+         */
+        setSize() {
+        }
+        /**
+         * This method holds the render logic of a pass. It must be implemented in all derived classes.
+         *
+         * @abstract
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render() {
+          console.error("THREE.Pass: .render() must be implemented in derived pass.");
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever the pass is no longer used in your app.
+         *
+         * @abstract
+         */
+        dispose() {
+        }
+      };
+      _camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      FullscreenTriangleGeometry = class extends BufferGeometry {
+        constructor() {
+          super();
+          this.setAttribute("position", new Float32BufferAttribute([-1, 3, 0, -1, -1, 0, 3, -1, 0], 3));
+          this.setAttribute("uv", new Float32BufferAttribute([0, 2, 0, 0, 2, 0], 2));
+        }
+      };
+      _geometry2 = new FullscreenTriangleGeometry();
+      FullScreenQuad = class {
+        /**
+         * Constructs a new full screen quad.
+         *
+         * @param {?Material} material - The material to render te full screen quad with.
+         */
+        constructor(material) {
+          this._mesh = new Mesh(_geometry2, material);
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever the instance is no longer used in your app.
+         */
+        dispose() {
+          this._mesh.geometry.dispose();
+        }
+        /**
+         * Renders the full screen quad.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         */
+        render(renderer) {
+          renderer.render(this._mesh, _camera);
+        }
+        /**
+         * The quad's material.
+         *
+         * @type {?Material}
+         */
+        get material() {
+          return this._mesh.material;
+        }
+        set material(value) {
+          this._mesh.material = value;
+        }
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/ShaderPass.js
+  var ShaderPass;
+  var init_ShaderPass = __esm({
+    "node_modules/three/examples/jsm/postprocessing/ShaderPass.js"() {
+      init_three_module();
+      init_Pass();
+      ShaderPass = class extends Pass {
+        /**
+         * Constructs a new shader pass.
+         *
+         * @param {Object|ShaderMaterial} [shader] - A shader object holding vertex and fragment shader as well as
+         * defines and uniforms. It's also valid to pass a custom shader material.
+         * @param {string} [textureID='tDiffuse'] - The name of the texture uniform that should sample
+         * the read buffer.
+         */
+        constructor(shader, textureID = "tDiffuse") {
+          super();
+          this.textureID = textureID;
+          this.uniforms = null;
+          this.material = null;
+          if (shader instanceof ShaderMaterial) {
+            this.uniforms = shader.uniforms;
+            this.material = shader;
+          } else if (shader) {
+            this.uniforms = UniformsUtils.clone(shader.uniforms);
+            this.material = new ShaderMaterial({
+              name: shader.name !== void 0 ? shader.name : "unspecified",
+              defines: Object.assign({}, shader.defines),
+              uniforms: this.uniforms,
+              vertexShader: shader.vertexShader,
+              fragmentShader: shader.fragmentShader
+            });
+          }
+          this._fsQuad = new FullScreenQuad(this.material);
+        }
+        /**
+         * Performs the shader pass.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render(renderer, writeBuffer, readBuffer) {
+          if (this.uniforms[this.textureID]) {
+            this.uniforms[this.textureID].value = readBuffer.texture;
+          }
+          this._fsQuad.material = this.material;
+          if (this.renderToScreen) {
+            renderer.setRenderTarget(null);
+            this._fsQuad.render(renderer);
+          } else {
+            renderer.setRenderTarget(writeBuffer);
+            if (this.clear) renderer.clear(renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil);
+            this._fsQuad.render(renderer);
+          }
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever the pass is no longer used in your app.
+         */
+        dispose() {
+          this.material.dispose();
+          this._fsQuad.dispose();
+        }
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/MaskPass.js
+  var MaskPass, ClearMaskPass;
+  var init_MaskPass = __esm({
+    "node_modules/three/examples/jsm/postprocessing/MaskPass.js"() {
+      init_Pass();
+      MaskPass = class extends Pass {
+        /**
+         * Constructs a new mask pass.
+         *
+         * @param {Scene} scene - The 3D objects in this scene will define the mask.
+         * @param {Camera} camera - The camera.
+         */
+        constructor(scene, camera) {
+          super();
+          this.scene = scene;
+          this.camera = camera;
+          this.clear = true;
+          this.needsSwap = false;
+          this.inverse = false;
+        }
+        /**
+         * Performs a mask pass with the configured scene and camera.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render(renderer, writeBuffer, readBuffer) {
+          const context = renderer.getContext();
+          const state = renderer.state;
+          state.buffers.color.setMask(false);
+          state.buffers.depth.setMask(false);
+          state.buffers.color.setLocked(true);
+          state.buffers.depth.setLocked(true);
+          let writeValue, clearValue;
+          if (this.inverse) {
+            writeValue = 0;
+            clearValue = 1;
+          } else {
+            writeValue = 1;
+            clearValue = 0;
+          }
+          state.buffers.stencil.setTest(true);
+          state.buffers.stencil.setOp(context.REPLACE, context.REPLACE, context.REPLACE);
+          state.buffers.stencil.setFunc(context.ALWAYS, writeValue, 4294967295);
+          state.buffers.stencil.setClear(clearValue);
+          state.buffers.stencil.setLocked(true);
+          renderer.setRenderTarget(readBuffer);
+          if (this.clear) renderer.clear();
+          renderer.render(this.scene, this.camera);
+          renderer.setRenderTarget(writeBuffer);
+          if (this.clear) renderer.clear();
+          renderer.render(this.scene, this.camera);
+          state.buffers.color.setLocked(false);
+          state.buffers.depth.setLocked(false);
+          state.buffers.color.setMask(true);
+          state.buffers.depth.setMask(true);
+          state.buffers.stencil.setLocked(false);
+          state.buffers.stencil.setFunc(context.EQUAL, 1, 4294967295);
+          state.buffers.stencil.setOp(context.KEEP, context.KEEP, context.KEEP);
+          state.buffers.stencil.setLocked(true);
+        }
+      };
+      ClearMaskPass = class extends Pass {
+        /**
+         * Constructs a new clear mask pass.
+         */
+        constructor() {
+          super();
+          this.needsSwap = false;
+        }
+        /**
+         * Performs the clear of the currently defined mask.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render(renderer) {
+          renderer.state.buffers.stencil.setLocked(false);
+          renderer.state.buffers.stencil.setTest(false);
+        }
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/EffectComposer.js
+  var EffectComposer;
+  var init_EffectComposer = __esm({
+    "node_modules/three/examples/jsm/postprocessing/EffectComposer.js"() {
+      init_three_module();
+      init_CopyShader();
+      init_ShaderPass();
+      init_MaskPass();
+      EffectComposer = class {
+        /**
+         * Constructs a new effect composer.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} [renderTarget] - This render target and a clone will
+         * be used as the internal read and write buffers. If not given, the composer creates
+         * the buffers automatically.
+         */
+        constructor(renderer, renderTarget) {
+          this.renderer = renderer;
+          this._pixelRatio = renderer.getPixelRatio();
+          if (renderTarget === void 0) {
+            const size = renderer.getSize(new Vector2());
+            this._width = size.width;
+            this._height = size.height;
+            renderTarget = new WebGLRenderTarget(this._width * this._pixelRatio, this._height * this._pixelRatio, { type: HalfFloatType });
+            renderTarget.texture.name = "EffectComposer.rt1";
+          } else {
+            this._width = renderTarget.width;
+            this._height = renderTarget.height;
+          }
+          this.renderTarget1 = renderTarget;
+          this.renderTarget2 = renderTarget.clone();
+          this.renderTarget2.texture.name = "EffectComposer.rt2";
+          this.writeBuffer = this.renderTarget1;
+          this.readBuffer = this.renderTarget2;
+          this.renderToScreen = true;
+          this.passes = [];
+          this.copyPass = new ShaderPass(CopyShader);
+          this.copyPass.material.blending = NoBlending;
+          this.timer = new Timer();
+        }
+        /**
+         * Swaps the internal read/write buffers.
+         */
+        swapBuffers() {
+          const tmp = this.readBuffer;
+          this.readBuffer = this.writeBuffer;
+          this.writeBuffer = tmp;
+        }
+        /**
+         * Adds the given pass to the pass chain.
+         *
+         * @param {Pass} pass - The pass to add.
+         */
+        addPass(pass) {
+          this.passes.push(pass);
+          pass.setSize(this._width * this._pixelRatio, this._height * this._pixelRatio);
+        }
+        /**
+         * Inserts the given pass at a given index.
+         *
+         * @param {Pass} pass - The pass to insert.
+         * @param {number} index - The index into the pass chain.
+         */
+        insertPass(pass, index) {
+          this.passes.splice(index, 0, pass);
+          pass.setSize(this._width * this._pixelRatio, this._height * this._pixelRatio);
+        }
+        /**
+         * Removes the given pass from the pass chain.
+         *
+         * @param {Pass} pass - The pass to remove.
+         */
+        removePass(pass) {
+          const index = this.passes.indexOf(pass);
+          if (index !== -1) {
+            this.passes.splice(index, 1);
+          }
+        }
+        /**
+         * Returns `true` if the pass for the given index is the last enabled pass in the pass chain.
+         *
+         * @param {number} passIndex - The pass index.
+         * @return {boolean} Whether the pass for the given index is the last pass in the pass chain.
+         */
+        isLastEnabledPass(passIndex) {
+          for (let i = passIndex + 1; i < this.passes.length; i++) {
+            if (this.passes[i].enabled) {
+              return false;
+            }
+          }
+          return true;
+        }
+        /**
+         * Executes all enabled post-processing passes in order to produce the final frame.
+         *
+         * @param {number} deltaTime - The delta time in seconds. If not given, the composer computes
+         * its own time delta value.
+         */
+        render(deltaTime) {
+          this.timer.update();
+          if (deltaTime === void 0) {
+            deltaTime = this.timer.getDelta();
+          }
+          const currentRenderTarget = this.renderer.getRenderTarget();
+          let maskActive = false;
+          for (let i = 0, il = this.passes.length; i < il; i++) {
+            const pass = this.passes[i];
+            if (pass.enabled === false) continue;
+            pass.renderToScreen = this.renderToScreen && this.isLastEnabledPass(i);
+            pass.render(this.renderer, this.writeBuffer, this.readBuffer, deltaTime, maskActive);
+            if (pass.needsSwap) {
+              if (maskActive) {
+                const context = this.renderer.getContext();
+                const stencil = this.renderer.state.buffers.stencil;
+                stencil.setFunc(context.NOTEQUAL, 1, 4294967295);
+                this.copyPass.render(this.renderer, this.writeBuffer, this.readBuffer, deltaTime);
+                stencil.setFunc(context.EQUAL, 1, 4294967295);
+              }
+              this.swapBuffers();
+            }
+            if (MaskPass !== void 0) {
+              if (pass instanceof MaskPass) {
+                maskActive = true;
+              } else if (pass instanceof ClearMaskPass) {
+                maskActive = false;
+              }
+            }
+          }
+          this.renderer.setRenderTarget(currentRenderTarget);
+        }
+        /**
+         * Resets the internal state of the EffectComposer.
+         *
+         * @param {WebGLRenderTarget} [renderTarget] - This render target has the same purpose like
+         * the one from the constructor. If set, it is used to setup the read and write buffers.
+         */
+        reset(renderTarget) {
+          if (renderTarget === void 0) {
+            const size = this.renderer.getSize(new Vector2());
+            this._pixelRatio = this.renderer.getPixelRatio();
+            this._width = size.width;
+            this._height = size.height;
+            renderTarget = this.renderTarget1.clone();
+            renderTarget.setSize(this._width * this._pixelRatio, this._height * this._pixelRatio);
+          }
+          this.renderTarget1.dispose();
+          this.renderTarget2.dispose();
+          this.renderTarget1 = renderTarget;
+          this.renderTarget2 = renderTarget.clone();
+          this.writeBuffer = this.renderTarget1;
+          this.readBuffer = this.renderTarget2;
+        }
+        /**
+         * Resizes the internal read and write buffers as well as all passes. Similar to {@link WebGLRenderer#setSize},
+         * this method honors the current pixel ration.
+         *
+         * @param {number} width - The width in logical pixels.
+         * @param {number} height - The height in logical pixels.
+         */
+        setSize(width, height) {
+          this._width = width;
+          this._height = height;
+          const effectiveWidth = this._width * this._pixelRatio;
+          const effectiveHeight = this._height * this._pixelRatio;
+          this.renderTarget1.setSize(effectiveWidth, effectiveHeight);
+          this.renderTarget2.setSize(effectiveWidth, effectiveHeight);
+          for (let i = 0; i < this.passes.length; i++) {
+            this.passes[i].setSize(effectiveWidth, effectiveHeight);
+          }
+        }
+        /**
+         * Sets device pixel ratio. This is usually used for HiDPI device to prevent blurring output.
+         * Setting the pixel ratio will automatically resize the composer.
+         *
+         * @param {number} pixelRatio - The pixel ratio to set.
+         */
+        setPixelRatio(pixelRatio) {
+          this._pixelRatio = pixelRatio;
+          this.setSize(this._width, this._height);
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever the composer is no longer used in your app.
+         */
+        dispose() {
+          this.renderTarget1.dispose();
+          this.renderTarget2.dispose();
+          this.copyPass.dispose();
+        }
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/RenderPass.js
+  var RenderPass;
+  var init_RenderPass = __esm({
+    "node_modules/three/examples/jsm/postprocessing/RenderPass.js"() {
+      init_three_module();
+      init_Pass();
+      RenderPass = class extends Pass {
+        /**
+         * Constructs a new render pass.
+         *
+         * @param {Scene} scene - The scene to render.
+         * @param {Camera} camera - The camera.
+         * @param {?Material} [overrideMaterial=null] - The override material. If set, this material is used
+         * for all objects in the scene.
+         * @param {?(number|Color|string)} [clearColor=null] - The clear color of the render pass.
+         * @param {?number} [clearAlpha=null] - The clear alpha of the render pass.
+         */
+        constructor(scene, camera, overrideMaterial = null, clearColor = null, clearAlpha = null) {
+          super();
+          this.scene = scene;
+          this.camera = camera;
+          this.overrideMaterial = overrideMaterial;
+          this.clearColor = clearColor;
+          this.clearAlpha = clearAlpha;
+          this.clear = true;
+          this.clearDepth = false;
+          this.needsSwap = false;
+          this.isRenderPass = true;
+          this._oldClearColor = new Color();
+        }
+        /**
+         * Performs a beauty pass with the configured scene and camera.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render(renderer, writeBuffer, readBuffer) {
+          const oldAutoClear = renderer.autoClear;
+          renderer.autoClear = false;
+          let oldClearAlpha, oldOverrideMaterial;
+          if (this.overrideMaterial !== null) {
+            oldOverrideMaterial = this.scene.overrideMaterial;
+            this.scene.overrideMaterial = this.overrideMaterial;
+          }
+          if (this.clearColor !== null) {
+            renderer.getClearColor(this._oldClearColor);
+            renderer.setClearColor(this.clearColor, renderer.getClearAlpha());
+          }
+          if (this.clearAlpha !== null) {
+            oldClearAlpha = renderer.getClearAlpha();
+            renderer.setClearAlpha(this.clearAlpha);
+          }
+          if (this.clearDepth == true) {
+            renderer.clearDepth();
+          }
+          renderer.setRenderTarget(this.renderToScreen ? null : readBuffer);
+          if (this.clear === true) {
+            renderer.clear(renderer.autoClearColor, renderer.autoClearDepth, renderer.autoClearStencil);
+          }
+          renderer.render(this.scene, this.camera);
+          if (this.clearColor !== null) {
+            renderer.setClearColor(this._oldClearColor);
+          }
+          if (this.clearAlpha !== null) {
+            renderer.setClearAlpha(oldClearAlpha);
+          }
+          if (this.overrideMaterial !== null) {
+            this.scene.overrideMaterial = oldOverrideMaterial;
+          }
+          renderer.autoClear = oldAutoClear;
+        }
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js
+  var LuminosityHighPassShader;
+  var init_LuminosityHighPassShader = __esm({
+    "node_modules/three/examples/jsm/shaders/LuminosityHighPassShader.js"() {
+      init_three_module();
+      LuminosityHighPassShader = {
+        name: "LuminosityHighPassShader",
+        uniforms: {
+          "tDiffuse": { value: null },
+          "luminosityThreshold": { value: 1 },
+          "smoothWidth": { value: 1 },
+          "defaultColor": { value: new Color(0) },
+          "defaultOpacity": { value: 0 }
+        },
+        vertexShader: (
+          /* glsl */
+          `
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vUv = uv;
+
+			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+		}`
+        ),
+        fragmentShader: (
+          /* glsl */
+          `
+
+		uniform sampler2D tDiffuse;
+		uniform vec3 defaultColor;
+		uniform float defaultOpacity;
+		uniform float luminosityThreshold;
+		uniform float smoothWidth;
+
+		varying vec2 vUv;
+
+		void main() {
+
+			vec4 texel = texture2D( tDiffuse, vUv );
+
+			float v = luminance( texel.xyz );
+
+			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );
+
+			float alpha = smoothstep( luminosityThreshold, luminosityThreshold + smoothWidth, v );
+
+			gl_FragColor = mix( outputColor, texel, alpha );
+
+		}`
+        )
+      };
+    }
+  });
+
+  // node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js
+  var UnrealBloomPass;
+  var init_UnrealBloomPass = __esm({
+    "node_modules/three/examples/jsm/postprocessing/UnrealBloomPass.js"() {
+      init_three_module();
+      init_Pass();
+      init_CopyShader();
+      init_LuminosityHighPassShader();
+      UnrealBloomPass = class _UnrealBloomPass extends Pass {
+        /**
+         * Constructs a new Unreal Bloom pass.
+         *
+         * @param {Vector2} [resolution] - The effect's resolution.
+         * @param {number} [strength=1] - The Bloom strength.
+         * @param {number} radius - The Bloom radius.
+         * @param {number} threshold - The luminance threshold limits which bright areas contribute to the Bloom effect.
+         */
+        constructor(resolution, strength = 1, radius, threshold) {
+          super();
+          this.strength = strength;
+          this.radius = radius;
+          this.threshold = threshold;
+          this.resolution = resolution !== void 0 ? new Vector2(resolution.x, resolution.y) : new Vector2(256, 256);
+          this.clearColor = new Color(0, 0, 0);
+          this.needsSwap = false;
+          this.renderTargetsHorizontal = [];
+          this.renderTargetsVertical = [];
+          this.nMips = 5;
+          let resx = Math.round(this.resolution.x / 2);
+          let resy = Math.round(this.resolution.y / 2);
+          this.renderTargetBright = new WebGLRenderTarget(resx, resy, { type: HalfFloatType, depthBuffer: false });
+          this.renderTargetBright.texture.name = "UnrealBloomPass.bright";
+          this.renderTargetBright.texture.generateMipmaps = false;
+          for (let i = 0; i < this.nMips; i++) {
+            const renderTargetHorizontal = new WebGLRenderTarget(resx, resy, { type: HalfFloatType, depthBuffer: false });
+            renderTargetHorizontal.texture.name = "UnrealBloomPass.h" + i;
+            renderTargetHorizontal.texture.generateMipmaps = false;
+            this.renderTargetsHorizontal.push(renderTargetHorizontal);
+            const renderTargetVertical = new WebGLRenderTarget(resx, resy, { type: HalfFloatType, depthBuffer: false });
+            renderTargetVertical.texture.name = "UnrealBloomPass.v" + i;
+            renderTargetVertical.texture.generateMipmaps = false;
+            this.renderTargetsVertical.push(renderTargetVertical);
+            resx = Math.round(resx / 2);
+            resy = Math.round(resy / 2);
+          }
+          const highPassShader = LuminosityHighPassShader;
+          this.highPassUniforms = UniformsUtils.clone(highPassShader.uniforms);
+          this.highPassUniforms["luminosityThreshold"].value = threshold;
+          this.highPassUniforms["smoothWidth"].value = 0.01;
+          this.materialHighPassFilter = new ShaderMaterial({
+            uniforms: this.highPassUniforms,
+            vertexShader: highPassShader.vertexShader,
+            fragmentShader: highPassShader.fragmentShader
+          });
+          this.separableBlurMaterials = [];
+          const kernelSizeArray = [6, 10, 14, 18, 22];
+          resx = Math.round(this.resolution.x / 2);
+          resy = Math.round(this.resolution.y / 2);
+          for (let i = 0; i < this.nMips; i++) {
+            this.separableBlurMaterials.push(this._getSeparableBlurMaterial(kernelSizeArray[i]));
+            this.separableBlurMaterials[i].uniforms["invSize"].value = new Vector2(1 / resx, 1 / resy);
+            resx = Math.round(resx / 2);
+            resy = Math.round(resy / 2);
+          }
+          this.compositeMaterial = this._getCompositeMaterial(this.nMips);
+          this.compositeMaterial.uniforms["blurTexture1"].value = this.renderTargetsVertical[0].texture;
+          this.compositeMaterial.uniforms["blurTexture2"].value = this.renderTargetsVertical[1].texture;
+          this.compositeMaterial.uniforms["blurTexture3"].value = this.renderTargetsVertical[2].texture;
+          this.compositeMaterial.uniforms["blurTexture4"].value = this.renderTargetsVertical[3].texture;
+          this.compositeMaterial.uniforms["blurTexture5"].value = this.renderTargetsVertical[4].texture;
+          this.compositeMaterial.uniforms["bloomStrength"].value = strength;
+          this.compositeMaterial.uniforms["bloomRadius"].value = 0.1;
+          const bloomFactors = [1, 0.8, 0.6, 0.4, 0.2];
+          this.compositeMaterial.uniforms["bloomFactors"].value = bloomFactors;
+          this.bloomTintColors = [new Vector3(1, 1, 1), new Vector3(1, 1, 1), new Vector3(1, 1, 1), new Vector3(1, 1, 1), new Vector3(1, 1, 1)];
+          this.compositeMaterial.uniforms["bloomTintColors"].value = this.bloomTintColors;
+          this.copyUniforms = UniformsUtils.clone(CopyShader.uniforms);
+          this.blendMaterial = new ShaderMaterial({
+            uniforms: this.copyUniforms,
+            vertexShader: CopyShader.vertexShader,
+            fragmentShader: CopyShader.fragmentShader,
+            premultipliedAlpha: true,
+            blending: AdditiveBlending,
+            depthTest: false,
+            depthWrite: false,
+            transparent: true
+          });
+          this._oldClearColor = new Color();
+          this._oldClearAlpha = 1;
+          this._basic = new MeshBasicMaterial();
+          this._fsQuad = new FullScreenQuad(null);
+        }
+        /**
+         * Frees the GPU-related resources allocated by this instance. Call this
+         * method whenever the pass is no longer used in your app.
+         */
+        dispose() {
+          for (let i = 0; i < this.renderTargetsHorizontal.length; i++) {
+            this.renderTargetsHorizontal[i].dispose();
+          }
+          for (let i = 0; i < this.renderTargetsVertical.length; i++) {
+            this.renderTargetsVertical[i].dispose();
+          }
+          this.renderTargetBright.dispose();
+          for (let i = 0; i < this.separableBlurMaterials.length; i++) {
+            this.separableBlurMaterials[i].dispose();
+          }
+          this.compositeMaterial.dispose();
+          this.blendMaterial.dispose();
+          this._basic.dispose();
+          this._fsQuad.dispose();
+        }
+        /**
+         * Sets the size of the pass.
+         *
+         * @param {number} width - The width to set.
+         * @param {number} height - The height to set.
+         */
+        setSize(width, height) {
+          let resx = Math.round(width / 2);
+          let resy = Math.round(height / 2);
+          this.renderTargetBright.setSize(resx, resy);
+          for (let i = 0; i < this.nMips; i++) {
+            this.renderTargetsHorizontal[i].setSize(resx, resy);
+            this.renderTargetsVertical[i].setSize(resx, resy);
+            this.separableBlurMaterials[i].uniforms["invSize"].value = new Vector2(1 / resx, 1 / resy);
+            resx = Math.round(resx / 2);
+            resy = Math.round(resy / 2);
+          }
+        }
+        /**
+         * Performs the Bloom pass.
+         *
+         * @param {WebGLRenderer} renderer - The renderer.
+         * @param {WebGLRenderTarget} writeBuffer - The write buffer. This buffer is intended as the rendering
+         * destination for the pass.
+         * @param {WebGLRenderTarget} readBuffer - The read buffer. The pass can access the result from the
+         * previous pass from this buffer.
+         * @param {number} deltaTime - The delta time in seconds.
+         * @param {boolean} maskActive - Whether masking is active or not.
+         */
+        render(renderer, writeBuffer, readBuffer, deltaTime, maskActive) {
+          renderer.getClearColor(this._oldClearColor);
+          this._oldClearAlpha = renderer.getClearAlpha();
+          const oldAutoClear = renderer.autoClear;
+          renderer.autoClear = false;
+          renderer.setClearColor(this.clearColor, 0);
+          if (maskActive) renderer.state.buffers.stencil.setTest(false);
+          if (this.renderToScreen) {
+            this._fsQuad.material = this._basic;
+            this._basic.map = readBuffer.texture;
+            renderer.setRenderTarget(null);
+            renderer.clear();
+            this._fsQuad.render(renderer);
+          }
+          this.highPassUniforms["tDiffuse"].value = readBuffer.texture;
+          this.highPassUniforms["luminosityThreshold"].value = this.threshold;
+          this._fsQuad.material = this.materialHighPassFilter;
+          renderer.setRenderTarget(this.renderTargetBright);
+          renderer.clear();
+          this._fsQuad.render(renderer);
+          let inputRenderTarget = this.renderTargetBright;
+          for (let i = 0; i < this.nMips; i++) {
+            this._fsQuad.material = this.separableBlurMaterials[i];
+            this.separableBlurMaterials[i].uniforms["colorTexture"].value = inputRenderTarget.texture;
+            this.separableBlurMaterials[i].uniforms["direction"].value = _UnrealBloomPass.BlurDirectionX;
+            renderer.setRenderTarget(this.renderTargetsHorizontal[i]);
+            renderer.clear();
+            this._fsQuad.render(renderer);
+            this.separableBlurMaterials[i].uniforms["colorTexture"].value = this.renderTargetsHorizontal[i].texture;
+            this.separableBlurMaterials[i].uniforms["direction"].value = _UnrealBloomPass.BlurDirectionY;
+            renderer.setRenderTarget(this.renderTargetsVertical[i]);
+            renderer.clear();
+            this._fsQuad.render(renderer);
+            inputRenderTarget = this.renderTargetsVertical[i];
+          }
+          this._fsQuad.material = this.compositeMaterial;
+          this.compositeMaterial.uniforms["bloomStrength"].value = this.strength;
+          this.compositeMaterial.uniforms["bloomRadius"].value = this.radius;
+          this.compositeMaterial.uniforms["bloomTintColors"].value = this.bloomTintColors;
+          renderer.setRenderTarget(this.renderTargetsHorizontal[0]);
+          renderer.clear();
+          this._fsQuad.render(renderer);
+          this._fsQuad.material = this.blendMaterial;
+          this.copyUniforms["tDiffuse"].value = this.renderTargetsHorizontal[0].texture;
+          if (maskActive) renderer.state.buffers.stencil.setTest(true);
+          if (this.renderToScreen) {
+            renderer.setRenderTarget(null);
+            this._fsQuad.render(renderer);
+          } else {
+            renderer.setRenderTarget(readBuffer);
+            this._fsQuad.render(renderer);
+          }
+          renderer.setClearColor(this._oldClearColor, this._oldClearAlpha);
+          renderer.autoClear = oldAutoClear;
+        }
+        // internals
+        _getSeparableBlurMaterial(kernelRadius) {
+          const coefficients = [];
+          const sigma = kernelRadius / 3;
+          for (let i = 0; i < kernelRadius; i++) {
+            coefficients.push(0.39894 * Math.exp(-0.5 * i * i / (sigma * sigma)) / sigma);
+          }
+          const offsets = [];
+          const weights = [];
+          for (let i = 1; i < kernelRadius; i += 2) {
+            const wa = coefficients[i];
+            const wb = i + 1 < kernelRadius ? coefficients[i + 1] : 0;
+            const w = wa + wb;
+            offsets.push((i * wa + (i + 1) * wb) / w);
+            weights.push(w);
+          }
+          return new ShaderMaterial({
+            defines: {
+              "KERNEL_PAIRS": offsets.length
+            },
+            uniforms: {
+              "colorTexture": { value: null },
+              "invSize": { value: new Vector2(0.5, 0.5) },
+              // inverse texture size
+              "direction": { value: new Vector2(0.5, 0.5) },
+              "centerWeight": { value: coefficients[0] },
+              "gaussianOffsets": { value: offsets },
+              "gaussianWeights": { value: weights }
+            },
+            vertexShader: (
+              /* glsl */
+              `
+
+				varying vec2 vUv;
+
+				void main() {
+
+					vUv = uv;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+				}`
+            ),
+            fragmentShader: (
+              /* glsl */
+              `
+
+				#include <common>
+
+				varying vec2 vUv;
+
+				uniform sampler2D colorTexture;
+				uniform vec2 invSize;
+				uniform vec2 direction;
+				uniform float centerWeight;
+				uniform float gaussianOffsets[KERNEL_PAIRS];
+				uniform float gaussianWeights[KERNEL_PAIRS];
+
+				void main() {
+
+					vec3 diffuseSum = texture2D( colorTexture, vUv ).rgb * centerWeight;
+
+					for ( int i = 0; i < KERNEL_PAIRS; i ++ ) {
+
+						vec2 uvOffset = direction * invSize * gaussianOffsets[ i ];
+						vec3 sample1 = texture2D( colorTexture, vUv + uvOffset ).rgb;
+						vec3 sample2 = texture2D( colorTexture, vUv - uvOffset ).rgb;
+						diffuseSum += ( sample1 + sample2 ) * gaussianWeights[ i ];
+
+					}
+
+					gl_FragColor = vec4( diffuseSum, 1.0 );
+
+				}`
+            )
+          });
+        }
+        _getCompositeMaterial(nMips) {
+          return new ShaderMaterial({
+            defines: {
+              "NUM_MIPS": nMips
+            },
+            uniforms: {
+              "blurTexture1": { value: null },
+              "blurTexture2": { value: null },
+              "blurTexture3": { value: null },
+              "blurTexture4": { value: null },
+              "blurTexture5": { value: null },
+              "bloomStrength": { value: 1 },
+              "bloomFactors": { value: null },
+              "bloomTintColors": { value: null },
+              "bloomRadius": { value: 0 }
+            },
+            vertexShader: (
+              /* glsl */
+              `
+
+				varying vec2 vUv;
+
+				void main() {
+
+					vUv = uv;
+					gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
+
+				}`
+            ),
+            fragmentShader: (
+              /* glsl */
+              `
+
+				varying vec2 vUv;
+
+				uniform sampler2D blurTexture1;
+				uniform sampler2D blurTexture2;
+				uniform sampler2D blurTexture3;
+				uniform sampler2D blurTexture4;
+				uniform sampler2D blurTexture5;
+				uniform float bloomStrength;
+				uniform float bloomRadius;
+				uniform float bloomFactors[NUM_MIPS];
+				uniform vec3 bloomTintColors[NUM_MIPS];
+
+				float lerpBloomFactor( const in float factor ) {
+
+					float mirrorFactor = 1.2 - factor;
+					return mix( factor, mirrorFactor, bloomRadius );
+
+				}
+
+				void main() {
+
+					// 3.0 for backwards compatibility with previous alpha-based intensity
+					vec3 bloom = 3.0 * bloomStrength * (
+						lerpBloomFactor( bloomFactors[ 0 ] ) * bloomTintColors[ 0 ] * texture2D( blurTexture1, vUv ).rgb +
+						lerpBloomFactor( bloomFactors[ 1 ] ) * bloomTintColors[ 1 ] * texture2D( blurTexture2, vUv ).rgb +
+						lerpBloomFactor( bloomFactors[ 2 ] ) * bloomTintColors[ 2 ] * texture2D( blurTexture3, vUv ).rgb +
+						lerpBloomFactor( bloomFactors[ 3 ] ) * bloomTintColors[ 3 ] * texture2D( blurTexture4, vUv ).rgb +
+						lerpBloomFactor( bloomFactors[ 4 ] ) * bloomTintColors[ 4 ] * texture2D( blurTexture5, vUv ).rgb
+					);
+
+					float bloomAlpha = max( bloom.r, max( bloom.g, bloom.b ) );
+					gl_FragColor = vec4( bloom, bloomAlpha );
+
+				}`
+            )
+          });
+        }
+      };
+      UnrealBloomPass.BlurDirectionX = new Vector2(1, 0);
+      UnrealBloomPass.BlurDirectionY = new Vector2(0, 1);
+    }
+  });
+
   // frontend/universe.js
   var require_universe = __commonJS({
     "frontend/universe.js"() {
       init_three_module();
+      init_EffectComposer();
+      init_RenderPass();
+      init_UnrealBloomPass();
       var scene = new Scene();
       scene.background = new Color(1050656);
       var camera = new PerspectiveCamera(
@@ -29256,6 +30361,19 @@ void main() {
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       document.body.appendChild(renderer.domElement);
+      var composer = new EffectComposer(renderer);
+      var renderPass = new RenderPass(scene, camera);
+      composer.addPass(renderPass);
+      var bloomPass = new UnrealBloomPass(
+        new Vector2(window.innerWidth, window.innerHeight),
+        0.2,
+        // Strength
+        0.25,
+        // Radius
+        0.2
+        // Threshold
+      );
+      composer.addPass(bloomPass);
       var navigation = {
         yaw: 0,
         pitch: 0,
@@ -29475,7 +30593,7 @@ void main() {
         const material = new MeshStandardMaterial({
           color,
           emissive: color,
-          emissiveIntensity: 0.8,
+          emissiveIntensity: 0.7,
           roughness: 0.35,
           metalness: 0.15
         });
@@ -29976,6 +31094,27 @@ void main() {
         }
         return shuffled;
       }
+      function createCloudHaloTexture() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 128;
+        canvas.height = 128;
+        const context = canvas.getContext("2d");
+        const gradient = context.createRadialGradient(
+          64,
+          64,
+          5,
+          64,
+          64,
+          64
+        );
+        gradient.addColorStop(0, "rgba(255, 255, 255, 0.45)");
+        gradient.addColorStop(0.35, "rgba(255, 255, 255, 0.2)");
+        gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, 128, 128);
+        return new CanvasTexture(canvas);
+      }
+      var cloudHaloTexture = createCloudHaloTexture();
       function createFluffyCloud({
         palette: palette2 = "unicornSky",
         //  cottonCandy
@@ -30011,7 +31150,7 @@ void main() {
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
           });
           const mesh = new Mesh(puffGeometry, material);
           mesh.position.set(
@@ -30062,7 +31201,7 @@ void main() {
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
           });
           const mesh = new Mesh(puffGeometry, material);
           mesh.position.set(
@@ -30114,7 +31253,7 @@ void main() {
             metalness: 0,
             flatShading: true,
             emissive: selectedPalette,
-            emissiveIntensity: 0.22
+            emissiveIntensity: 0.2
           });
           const mesh = new Mesh(puffGeometry, material);
           mesh.position.set(
@@ -30172,8 +31311,89 @@ void main() {
           y: randomRange(-0.035, 0.035),
           z: randomRange(-0.08, 0.08)
         };
+        cloudGroup.userData.bob = {
+          amplitude: randomRange(0.08, 0.25),
+          speed: randomRange(0.3, 0.7),
+          offset: randomRange(0, Math.PI * 2)
+        };
+        cloudGroup.userData.baseY = cloudGroup.position.y;
         return cloudGroup;
       }
+      function createAsteroid({
+        size = 1,
+        position = [0, 0, 0],
+        randomBounds = {
+          x: [-45, 45],
+          y: [-28, 28],
+          z: [-65, 35]
+        },
+        color = 8946815,
+        roughness = 1,
+        metalness = 0.25,
+        rotation = null,
+        role = "filler",
+        metadata = {}
+      } = {}) {
+        const finalSize = Array.isArray(size) ? randomRange(...size) : size;
+        const finalPosition = position === "random" ? [
+          randomRange(...randomBounds.x),
+          randomRange(...randomBounds.y),
+          randomRange(...randomBounds.z)
+        ] : position;
+        const geometry = new IcosahedronGeometry(1, 1);
+        geometry.computeVertexNormals();
+        const material = new MeshStandardMaterial({
+          color,
+          roughness,
+          metalness,
+          flatShading: true
+        });
+        const asteroid = new Mesh(geometry, material);
+        asteroid.position.set(...finalPosition);
+        asteroid.scale.setScalar(finalSize);
+        const finalRotation = rotation ?? [
+          randomRange(0, Math.PI * 2),
+          randomRange(0, Math.PI * 2),
+          randomRange(0, Math.PI * 2)
+        ];
+        asteroid.rotation.set(...finalRotation);
+        asteroid.userData = {
+          ...metadata,
+          objectType: "asteroid",
+          role
+        };
+        asteroid.userData.movement = {
+          drift: {
+            x: randomRange(-0.3, 0.3),
+            y: randomRange(-0.15, 0.15),
+            z: randomRange(-0.2, 0.2)
+          },
+          rotation: {
+            x: randomRange(-0.25, 0.25),
+            y: randomRange(-0.25, 0.25),
+            z: randomRange(-0.25, 0.25)
+          }
+        };
+        return asteroid;
+      }
+      var asteroids = [];
+      var asteroidConfigurations = [
+        {
+          size: [0.4, 1.5],
+          position: [0, 0, -12],
+          color: 10064266
+        },
+        {
+          size: [0.2, 1.5],
+          position: "random",
+          role: "filler"
+        }
+      ];
+      asteroidConfigurations.forEach((configuration) => {
+        const asteroid = createAsteroid(configuration);
+        asteroids.push(asteroid);
+        scene.add(asteroid);
+      });
       var clouds = [];
       var cloudTypes = Object.keys(cloudGenerators);
       var paletteNames = Object.keys(cloudPalettes);
@@ -30190,19 +31410,31 @@ void main() {
         clouds.push(cloud);
         scene.add(cloud);
       }
+      var universeClock = new Clock();
       function animate() {
         requestAnimationFrame(animate);
         const delta = Math.min(navigationClock.getDelta(), 0.05);
+        const elapsedTime = universeClock.getElapsedTime();
         updateNavigation(delta);
         stars.rotation.y += 15e-5;
         stars.rotation.x += 5e-5;
         clouds.forEach((cloud) => {
           const drift = cloud.userData.drift;
+          const bob = cloud.userData.bob;
           cloud.position.x += drift.x * delta;
-          cloud.position.y += drift.y * delta;
           cloud.position.z += drift.z * delta;
+          cloud.position.y = cloud.userData.baseY + drift.y * elapsedTime + Math.sin(elapsedTime * bob.speed + bob.offset) * bob.amplitude;
         });
-        const elapsed = performance.now() * 1e-3;
+        asteroids.forEach((asteroid) => {
+          const movement = asteroid.userData.movement;
+          asteroid.position.x += movement.drift.x * delta;
+          asteroid.position.y += movement.drift.y * delta;
+          asteroid.position.z += movement.drift.z * delta;
+          asteroid.rotation.x += movement.rotation.x * delta;
+          asteroid.rotation.y += movement.rotation.y * delta;
+          asteroid.rotation.z += movement.rotation.z * delta;
+        });
+        const elapsed = elapsedTime;
         celestialObjects.forEach((object) => {
           object.group.rotation.y += object.rotationSpeed;
           object.group.rotation.x += object.rotationSpeed * 0.4;
@@ -30241,13 +31473,14 @@ void main() {
           createShootingStar();
         }
         spiralGalaxy.rotation.z += 55e-5;
-        renderer.render(scene, camera);
+        composer.render();
       }
       animate();
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setSize(window.innerWidth, window.innerHeight);
       });
     }
   });
