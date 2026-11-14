@@ -29881,39 +29881,66 @@ void main() {
       }
       var puffGeometry = new IcosahedronGeometry(1, 3);
       var fluffyCloudLayout = [
-        { x: 0, y: 0, z: 0, w: 1.45, h: 0.75, d: 1.25 },
-        { x: -1.25, y: -0.1, z: 0.35, w: 0.85, h: 0.95, d: 0.75 },
-        { x: 1.35, y: -0.05, z: 0.07, w: 0.95, h: 1.1, d: 0.9 },
-        { x: -1.05, y: 0.35, z: 0.05, w: 0.68, h: 0.98, d: 0.77 },
-        { x: 0.85, y: 0.75, z: 0, w: 0.85, h: 1.43, d: 0.9 },
-        { x: -0.97, y: 0.75, z: 0, w: 0.65, h: 0.95, d: 0.75 },
-        { x: -0.1, y: 1, z: 0, w: 0.8, h: 0.7, d: 0.9 },
-        { x: 0.53, y: 0.72, z: 0, w: 0.78, h: 0.75, d: 1.15 },
-        { x: -0.93, y: -0.82, z: -0.2, w: 1.23, h: 0.55, d: 1.15 },
-        { x: -0.55, y: 1.35, z: 0.1, w: 0.65, h: 0.75, d: 0.8 },
-        { x: 1.45, y: 0.45, z: -0.1, w: 0.75, h: 0.9, d: 0.85 },
-        { x: 0.2, y: -0.85, z: 0.15, w: 0.9, h: 0.6, d: 1 },
-        { x: -1.5, y: 0.15, z: -0.15, w: 0.7, h: 0.8, d: 0.9 }
+        { x: 0, y: 0, z: 0, w: 0.95, h: 0.97, d: 0.96 },
+        { x: -1.15, y: -0.15, z: 0.35, w: 0.75, h: 0.77, d: 0.95 },
+        { x: 1.15, y: -0.25, z: 0.07, w: 0.86, h: 0.87, d: 0.75 },
+        { x: -1.19, y: 0.55, z: 0.05, w: 0.57, h: 0.57, d: 0.57 },
+        { x: 1.19, y: -0.35, z: 0.1, w: 0.67, h: 0.68, d: 0.63 },
+        { x: -0.97, y: 0.85, z: 0.03, w: 0.47, h: 0.47, d: 0.47 },
+        { x: -0.18, y: 1.13, z: 0.05, w: 0.34, h: 0.34, d: 0.34 },
+        { x: -0.47, y: 0.79, z: 0.02, w: 0.47, h: 0.47, d: 0.49 },
+        { x: -0.83, y: -0.82, z: -0.25, w: 0.37, h: 0.37, d: 0.36 },
+        { x: -0.55, y: 1.15, z: 0.1, w: 0.56, h: 0.56, d: 0.56 },
+        { x: 1.15, y: 0.43, z: -0.1, w: 0.89, h: 0.89, d: 0.85 },
+        { x: 0.2, y: -0.89, z: 0.15, w: 0.42, h: 0.42, d: 0.42 },
+        { x: -1.13, y: 0.15, z: -0.15, w: 0.78, h: 0.78, d: 0.78 }
       ];
       var wispyCloudLayout = [
         // Long central foundation
-        { x: 0, y: 0, z: 0, w: 2.2, h: 0.22, d: 0.45 },
+        { x: 0, y: 0, z: 0, w: 1.25, h: 0.25, d: 0.45 },
         // Left extensions
-        { x: -1.5, y: 0.12, z: 0.1, w: 1.5, h: 0.16, d: 0.35 },
+        { x: -1.5, y: 0.35, z: 0.19, w: 1.1, h: 0.16, d: 0.35 },
+        { x: -1.5, y: -0.25, z: 0.2, w: 0.95, h: 0.16, d: 0.35 },
         { x: -2.7, y: 0.28, z: 0.15, w: 1, h: 0.12, d: 0.3 },
+        { x: -3.2, y: -0.18, z: 0.15, w: 0.75, h: 0.17, d: 0.3 },
         // Right extensions
-        { x: 1.6, y: -0.08, z: -0.1, w: 1.4, h: 0.18, d: 0.4 },
-        { x: 2.8, y: -0.18, z: -0.15, w: 0.9, h: 0.12, d: 0.3 },
+        { x: 1.6, y: -0.18, z: -0.1, w: 1.18, h: 0.18, d: 0.1 },
+        { x: 2.8, y: -0.38, z: -0.15, w: 0.65, h: 0.12, d: 0.3 },
+        { x: 3.25, y: -0.48, z: -0.35, w: 0.56, h: 0.12, d: 0.3 },
         // Upper wisps
-        { x: -0.8, y: 0.38, z: -0.1, w: 1.3, h: 0.13, d: 0.3 },
-        { x: 0.9, y: 0.32, z: 0.1, w: 1.5, h: 0.14, d: 0.35 },
+        { x: -0.8, y: 0.38, z: -0.1, w: 0.86, h: 0.13, d: 0.4 },
+        { x: 0.9, y: 0.32, z: 0.1, w: 0.7, h: 0.14, d: 0.35 },
+        { x: 0.54, y: 0.27, z: 0.1, w: 0.24, h: 0.24, d: 0.35 },
+        { x: -0.62, y: -0.32, z: 0.1, w: 0.14, h: 0.14, d: 0.35 },
         // Lower wisps
-        { x: -1.2, y: -0.35, z: 0.15, w: 1.2, h: 0.12, d: 0.3 },
-        { x: 1.3, y: -0.32, z: -0.1, w: 1.3, h: 0.15, d: 0.35 },
+        { x: -1.2, y: -0.35, z: 0.15, w: 1.2, h: 0.12, d: 0.25 },
+        { x: 1.3, y: -0.32, z: -0.1, w: 0.93, h: 0.15, d: 0.35 },
         // Smaller trailing fragments
-        { x: -3.4, y: 0.05, z: -0.2, w: 0.65, h: 0.09, d: 0.22 },
-        { x: 3.5, y: 0.25, z: 0.2, w: 0.7, h: 0.1, d: 0.25 },
-        { x: 0.1, y: 0.62, z: -0.2, w: 0.9, h: 0.1, d: 0.25 }
+        { x: -3.4, y: 0.5, z: -0.2, w: 0.45, h: 0.09, d: 0.22 },
+        { x: 3.5, y: 0.45, z: 0.2, w: 0.5, h: 0.1, d: 0.25 },
+        { x: 0.1, y: 0.62, z: -0.2, w: 0.63, h: 0.1, d: 0.19 },
+        { x: -2.8, y: 0.25, z: -0.2, w: 0.25, h: 0.09, d: 0.22 }
+      ];
+      var stretchedCloudLayout = [
+        // Central elongated body
+        { x: 0, y: 0, z: 0, w: 2.5, h: 0.65, d: 1.1 },
+        { x: -1.3, y: 0.05, z: 0.15, w: 1.7, h: 0.55, d: 0.9 },
+        { x: 1.35, y: -0.05, z: -0.1, w: 1.5, h: 0.6, d: 0.95 },
+        // Upper elongated sections
+        { x: -0.8, y: 0.65, z: 0.05, w: 1.15, h: 0.65, d: 0.85 },
+        { x: 0.85, y: 0.7, z: -0.1, w: 1.2, h: 0.7, d: 0.9 },
+        // Lower elongated sections
+        { x: -0.95, y: -0.55, z: -0.1, w: 2.25, h: 0.45, d: 0.9 },
+        { x: 0.9, y: -0.6, z: 0.1, w: 1.15, h: 0.5, d: 0.85 },
+        // Rounded puffs breaking up the silhouette
+        { x: -1.7, y: 0.65, z: 0.2, w: 0.85, h: 0.85, d: 0.85 },
+        { x: 1.75, y: 0.55, z: -0.15, w: 0.9, h: 0.9, d: 0.8 },
+        { x: -0.3, y: 0.95, z: 0, w: 0.85, h: 0.85, d: 0.85 },
+        { x: 0.4, y: -0.9, z: 0.15, w: 0.85, h: 0.85, d: 0.9 },
+        // Smaller outer puffs
+        { x: -2.4, y: 0.15, z: 0, w: 0.7, h: 0.75, d: 1.05 },
+        { x: 2.45, y: 0.05, z: 0.1, w: 0.75, h: 0.8, d: 0.95 },
+        { x: -1.8, y: -0.65, z: -0.2, w: 0.5, h: 0.5, d: 0.75 }
       ];
       function randomRange(min, max) {
         return min + Math.random() * (max - min);
@@ -29924,6 +29951,19 @@ void main() {
           randomRange(0, Math.PI * 2),
           randomRange(-0.15, 0.15)
         ];
+      }
+      function randomCloudPosition(bounds, minDistance = 18) {
+        let position;
+        let attempts = 0;
+        do {
+          position = new Vector3(
+            randomRange(...bounds.x),
+            randomRange(...bounds.y),
+            randomRange(...bounds.z)
+          );
+          attempts++;
+        } while (position.distanceTo(camera.position) < minDistance && attempts < 100);
+        return [position.x, position.y, position.z];
       }
       function shuffleArray(array) {
         const shuffled = [...array];
@@ -29969,12 +30009,14 @@ void main() {
             ),
             roughness: 1,
             metalness: 0,
-            flatShading: true
+            flatShading: true,
+            emissive: selectedPalette,
+            emissiveIntensity: 0.22
           });
           const mesh = new Mesh(puffGeometry, material);
           mesh.position.set(
-            puff.x + randomRange(-0.11, 0.11),
-            puff.y + randomRange(-0.12, 0.12),
+            puff.x + randomRange(-0.13, 0.13),
+            puff.y + randomRange(-0.13, 0.13),
             puff.z + randomRange(-0.25, 0.25)
           );
           mesh.scale.set(
@@ -30018,17 +30060,71 @@ void main() {
             ),
             roughness: 1,
             metalness: 0,
-            flatShading: true
+            flatShading: true,
+            emissive: selectedPalette,
+            emissiveIntensity: 0.22
           });
           const mesh = new Mesh(puffGeometry, material);
           mesh.position.set(
-            puff.x + randomRange(-0.15, 0.15),
-            puff.y + randomRange(-0.08, 0.08),
+            puff.x + randomRange(-0.15, 0.25),
+            puff.y + randomRange(-0.07, 0.07),
             puff.z + randomRange(-0.12, 0.12)
           );
           mesh.scale.set(
-            puff.w * randomRange(0.85, 1.15),
-            puff.h * randomRange(0.8, 1.2),
+            puff.w * randomRange(0.85, 1.35),
+            puff.h * randomRange(0.8, 1.25),
+            puff.d * randomRange(0.85, 1.5)
+          );
+          cloudGroup.add(mesh);
+        });
+        return cloudGroup;
+      }
+      function createStretchedCloud({
+        palette: palette2 = "cottonCandy",
+        puffCount = Math.floor(randomRange(9, 15))
+      } = {}) {
+        const cloudGroup = new Group();
+        const selectedPalette = cloudPalettes[palette2];
+        if (!selectedPalette) {
+          throw new Error(`Unknown cloud palette: ${palette2}`);
+        }
+        puffCount = MathUtils.clamp(
+          Math.floor(puffCount),
+          9,
+          stretchedCloudLayout.length
+        );
+        const foundation = stretchedCloudLayout.slice(0, 3);
+        const remaining = shuffleArray(
+          stretchedCloudLayout.slice(3)
+        );
+        const selectedPuffs = [
+          ...foundation,
+          ...remaining.slice(0, puffCount - foundation.length)
+        ];
+        const minY = Math.min(...selectedPuffs.map((puff) => puff.y));
+        const maxY = Math.max(...selectedPuffs.map((puff) => puff.y));
+        selectedPuffs.forEach((puff) => {
+          const gradientPosition = maxY === minY ? 0.5 : (puff.y - minY) / (maxY - minY);
+          const material = new MeshStandardMaterial({
+            color: getCloudGradientColor(
+              gradientPosition,
+              selectedPalette
+            ),
+            roughness: 1,
+            metalness: 0,
+            flatShading: true,
+            emissive: selectedPalette,
+            emissiveIntensity: 0.22
+          });
+          const mesh = new Mesh(puffGeometry, material);
+          mesh.position.set(
+            puff.x + randomRange(-0.12, 0.12),
+            puff.y + randomRange(-0.1, 0.1),
+            puff.z + randomRange(-0.12, 0.12)
+          );
+          mesh.scale.set(
+            puff.w * randomRange(0.9, 1.15),
+            puff.h * randomRange(0.85, 1.15),
             puff.d * randomRange(0.85, 1.15)
           );
           cloudGroup.add(mesh);
@@ -30037,7 +30133,8 @@ void main() {
       }
       var cloudGenerators = {
         fluffy_cloud: createFluffyCloud,
-        wispy_cloud: createWispyCloud
+        wispy_cloud: createWispyCloud,
+        stretched_cloud: createStretchedCloud
       };
       function createCloud({
         type = "fluffy_cloud",
@@ -30046,10 +30143,11 @@ void main() {
         position = [0, 0, 0],
         // Used when position is 'random'.
         randomBounds = {
-          x: [-15, 15],
-          y: [-25, 25],
-          z: [-50, -5]
+          x: [-45, 45],
+          y: [-28, 28],
+          z: [-65, 35]
         },
+        minDistance = 18,
         scale = 1,
         rotation = null,
         puffCount
@@ -30062,129 +30160,48 @@ void main() {
           palette: palette2,
           puffCount
         });
-        const finalPosition = position === "random" ? [
-          randomRange(...randomBounds.x),
-          randomRange(...randomBounds.y),
-          randomRange(...randomBounds.z)
-        ] : position;
+        const finalPosition = position === "random" ? randomCloudPosition(randomBounds, minDistance) : position;
         cloudGroup.position.set(...finalPosition);
         cloudGroup.scale.setScalar(scale);
         const finalRotation = rotation ?? randomRotation();
         cloudGroup.rotation.set(...finalRotation);
         cloudGroup.userData.cloudType = type;
         cloudGroup.userData.palette = palette2;
+        cloudGroup.userData.drift = {
+          x: randomRange(-0.12, 0.12),
+          y: randomRange(-0.035, 0.035),
+          z: randomRange(-0.08, 0.08)
+        };
         return cloudGroup;
       }
       var clouds = [];
-      var cloudConfigurations = [
-        {
-          type: "wispy_cloud",
-          palette: "unicornSky",
-          position: [0, 8, -18],
-          scale: 1.5
-        },
-        {
-          type: "wispy_cloud",
-          palette: "rainbowDream"
-          //        position: [0, 5, -20]
-        },
-        {
-          type: "wispy_cloud",
-          palette: "cottonCandy",
-          position: [0, 5, -20],
-          rotation: [0, 1.2, 0]
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "cottonCandy",
+      var cloudTypes = Object.keys(cloudGenerators);
+      var paletteNames = Object.keys(cloudPalettes);
+      var totalClouds = 24;
+      for (let i = 0; i < totalClouds; i++) {
+        const randomType = cloudTypes[Math.floor(Math.random() * cloudTypes.length)];
+        const randomPalette = paletteNames[Math.floor(Math.random() * paletteNames.length)];
+        const cloud = createCloud({
+          type: randomType,
+          palette: randomPalette,
           position: "random",
-          scale: 0.9,
-          rotation: [0, 0.2, 0]
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "rainbowDream",
-          position: "random",
-          scale: 0.85
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "unicornSky",
-          position: "random",
-          scale: 1
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "candyCloud",
-          position: "random",
-          scale: 0.75
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "sunrise",
-          position: "random",
-          scale: 1
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "summerBreeze",
-          position: "random",
-          scale: 0.65
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "greenOasis",
-          position: "random",
-          scale: 0.85
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "cherryBlossom",
-          position: "random",
-          scale: 0.85
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "brightBoldColors",
-          position: "random",
-          scale: 0.75
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "vibrantColorFiesta",
-          position: "random",
-          scale: 0.75
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "vibrantSunsetHues",
-          position: "random",
-          scale: 0.75
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "sunsetSymphony",
-          position: "random",
-          scale: 0.75
-        },
-        {
-          type: "fluffy_cloud",
-          palette: "blueMagic",
-          position: "random",
-          scale: 0.75
-        }
-      ];
-      cloudConfigurations.forEach((configuration) => {
-        const cloud = createCloud(configuration);
+          scale: randomRange(0.9, 1.75)
+        });
         clouds.push(cloud);
         scene.add(cloud);
-      });
+      }
       function animate() {
         requestAnimationFrame(animate);
         const delta = Math.min(navigationClock.getDelta(), 0.05);
         updateNavigation(delta);
         stars.rotation.y += 15e-5;
         stars.rotation.x += 5e-5;
+        clouds.forEach((cloud) => {
+          const drift = cloud.userData.drift;
+          cloud.position.x += drift.x * delta;
+          cloud.position.y += drift.y * delta;
+          cloud.position.z += drift.z * delta;
+        });
         const elapsed = performance.now() * 1e-3;
         celestialObjects.forEach((object) => {
           object.group.rotation.y += object.rotationSpeed;
