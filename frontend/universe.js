@@ -1524,37 +1524,1227 @@ function createAsteroid({
 
     return asteroid;
 }
+// ----------------------------------------
+// PUFFY WHIMSICAL STARS
+// ----------------------------------------
 
-//const asteroid = createAsteroid({
-//    size: 1.5,
-//    position: [0, 0, -12],
-//    color: 0x99918a
-//});
-//
-//scene.add(asteroid);
+function createWhimsicalStar({
+    opacity = 0.18,
+    size = 1,
+    position = [0, 0, 0],
+    color = 0xffdf55,
+    role = 'filler',
+    metadata = {}
+} = {}) {
+
+    const finalSize = Array.isArray(size)
+        ? randomRange(...size)
+        : size;
+
+    // Build a rounded five-point star shape.
+    const shape = new THREE.Shape();
+
+    const points = [];
+
+    const outerRadius = 1;
+    const innerRadius = 0.48;
+
+    for (let i = 0; i < 10; i++) {
+
+        const angle = -Math.PI / 2 + i * Math.PI / 5;
+
+        const radius = i % 2 === 0
+            ? outerRadius
+            : innerRadius;
+
+        points.push({
+            x: Math.cos(angle) * radius,
+            y: Math.sin(angle) * radius
+        });
+    }
+
+    // Start halfway between the last and first points.
+    const midpoint = (a, b) => ({
+        x: (a.x + b.x) / 2,
+        y: (a.y + b.y) / 2
+    });
+
+    const firstMidpoint = midpoint(
+        points[9],
+        points[0]
+    );
+
+    shape.moveTo(firstMidpoint.x, firstMidpoint.y);
+
+    // Curve around each point to create rounded edges.
+    for (let i = 0; i < 10; i++) {
+
+        const current = points[i];
+        const next = points[(i + 1) % 10];
+
+        const nextMidpoint = midpoint(current, next);
+
+        shape.quadraticCurveTo(
+            current.x,
+            current.y,
+            nextMidpoint.x,
+            nextMidpoint.y
+        );
+    }
+
+    shape.closePath();
+
+    // Give the star some depth and rounded, puffy edges.
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth: 0.18,
+        bevelEnabled: true,
+        bevelThickness: 0.09,
+        bevelSize: 0.07,
+        bevelSegments: 5,
+        curveSegments: 8,
+        steps: 1
+    });
+
+    geometry.center();
+
+    const material = new THREE.MeshStandardMaterial({
+        color,
+        emissive: color,
+        emissiveIntensity: 0.12,
+        roughness: 0.55,
+        metalness: 0.0
+    });
+
+    const star = new THREE.Mesh(geometry, material);
+
+    const group = new THREE.Group();
+
+    group.add(star);
+
+    // Soft golden glow surrounding the star.
+    const glowMaterial = new THREE.SpriteMaterial({
+        map: celestialGlowTexture,
+        color: 0xffdf55,
+        transparent: true,
+        opacity: 0.35,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+    });
+
+    const glow = new THREE.Sprite(glowMaterial);
+
+    glow.scale.set(
+        finalSize * 2.2,
+        finalSize * 2.2,
+        1
+    );
+
+    group.add(glow);
+
+    group.scale.setScalar(finalSize);
+    group.position.set(...position);
+
+    group.userData = {
+        ...metadata,
+        objectType: 'whimsical_star',
+        role,
+
+        star,
+        glow,
+
+        rotationSpeed: randomRange(0.08, 0.2),
+        floatAmplitude: randomRange(0.15, 0.35),
+        floatSpeed: randomRange(0.3, 0.6),
+        driftAmplitude: randomRange(0.15, 0.3),
+        driftSpeed: randomRange(0.15, 0.3),
+
+        basePosition: [...position],
+        phase: Math.random() * Math.PI * 2,
+
+        // Individual sparkle timing.
+        sparkleSpeed: randomRange(0.8, 1.5),
+        sparkleOffset: Math.random() * Math.PI * 2
+    };
+
+    return group;
+}
+// ----------------------------------------
+// PLANETS
+// ----------------------------------------
+// ----------------------------------------
+// PLANET TEXTURE GENERATOR
+// ----------------------------------------
+
+function createPlanetTexture(paletteName) {
+
+    const palette = cloudPalettes[paletteName] ??
+        cloudPalettes.cottonCandy;
+
+    const width = 1024;
+    const height = 512;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext('2d');
+    const imageData = context.createImageData(width, height);
+
+    const colors = palette.map((hex) => ({
+        r: (hex >> 16) & 255,
+        g: (hex >> 8) & 255,
+        b: hex & 255
+    }));
+
+    // ----------------------------------------
+    // NOISE HELPERS
+    // ----------------------------------------
+
+    // Deterministic random value at a grid point.
+    function hashNoise(x, y) {
+        const value = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+        return (value - Math.floor(value)) * 2 - 1;
+    }
+
+    // Smooth interpolation.
+    function fade(t) {
+        return t * t * t * (t * (t * 6 - 15) + 10);
+    }
+
+    // Two-dimensional value noise.
+    // X wraps around so the texture joins at the sphere seam.
+    function valueNoise(u, v, frequencyX, frequencyY) {
+
+        const x = u * frequencyX;
+        const y = v * frequencyY;
+
+        const rawX = Math.floor(x);
+        const rawY = Math.floor(y);
+
+        const x0 = ((rawX % frequencyX) + frequencyX) % frequencyX;
+        const x1 = (x0 + 1) % frequencyX;
+
+        const y0 = Math.max(0, Math.min(frequencyY, rawY));
+        const y1 = Math.max(0, Math.min(frequencyY, rawY + 1));
+
+        const tx = fade(x - rawX);
+        const ty = fade(y - rawY);
+
+        const topLeft = hashNoise(x0, y0);
+        const topRight = hashNoise(x1, y0);
+
+        const bottomLeft = hashNoise(x0, y1);
+        const bottomRight = hashNoise(x1, y1);
+
+        const top = topLeft + (topRight - topLeft) * tx;
+        const bottom = bottomLeft + (bottomRight - bottomLeft) * tx;
+
+        return top + (bottom - top) * ty;
+    }
+
+    // ----------------------------------------
+    // LAYERED TERRAIN NOISE
+    // ----------------------------------------
+
+    function fractalNoise(u, v) {
+
+        const layers = [
+            { x: 4,  y: 2,  weight: 0.50 },
+            { x: 8,  y: 4,  weight: 0.25 },
+            { x: 16, y: 8,  weight: 0.125 },
+            { x: 32, y: 16, weight: 0.0625 },
+            { x: 64, y: 32, weight: 0.03125 }
+        ];
+
+        let total = 0;
+        let totalWeight = 0;
+
+        layers.forEach((layer) => {
+
+            const noise = valueNoise(
+                u,
+                v,
+                layer.x,
+                layer.y
+            );
+
+            total += noise * layer.weight;
+            totalWeight += layer.weight;
+        });
+
+        return total / totalWeight;
+    }
 
 
-const asteroids = [];
+    // ----------------------------------------
+    // GENERATE SURFACE
+    // ----------------------------------------
 
-const asteroidConfigurations = [
+    for (let y = 0; y < height; y++) {
+
+        for (let x = 0; x < width; x++) {
+
+            const u = x / width;
+            const v = y / height;
+
+            // Large and small terrain variations.
+            const broadNoise = valueNoise(u, v, 4, 2);
+            const mediumNoise = valueNoise(u, v, 16, 8);
+            const fineNoise = valueNoise(u, v, 64, 32);
+
+            const terrain = fractalNoise(u, v);
+
+            // Convert terrain into a palette position.
+            const normalized = Math.max(
+                0,
+                Math.min(0.999, (terrain + 1) / 2)
+            );
+
+            const colorPosition = normalized * (colors.length - 1);
+
+            const colorIndex = Math.floor(colorPosition);
+            const blend = colorPosition - colorIndex;
+
+            const colorA = colors[colorIndex];
+            const colorB = colors[Math.min(
+                colorIndex + 1,
+                colors.length - 1
+            )];
+
+            // Surface brightness variation.
+            const brightness = 0.58 + (mediumNoise + 1.2) * 0.10;
+
+            // A little extra variation from smaller terrain features.
+            const detail = 1 + fineNoise * 0.06;
+
+            const index = (y * width + x) * 4;
+
+            imageData.data[index] =
+                (colorA.r + (colorB.r - colorA.r) * blend) *
+                brightness * detail;
+
+            imageData.data[index + 1] =
+                (colorA.g + (colorB.g - colorA.g) * blend) *
+                brightness * detail;
+
+            imageData.data[index + 2] =
+                (colorA.b + (colorB.b - colorA.b) * blend) *
+                brightness * detail;
+
+            imageData.data[index + 3] = 255;
+        }
+    }
+
+    context.putImageData(imageData, 0, 0);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    return texture;
+}
+
+function createRockyPlanetMaterial(
+    paletteName,
+    roughness = 0.8,
+    metalness = 0.1
+) {
+
+    const palette = cloudPalettes[paletteName] ??
+        cloudPalettes.cottonCandy;
+
+    // Convert palette colors into Three.js colors.
+    const paletteColors = palette.map(
+        (hex) => new THREE.Color(hex)
+    );
+
+    // Our shader supports up to six colors.
+    // Pad shorter palettes with their final color.
+    while (paletteColors.length < 6) {
+        paletteColors.push(
+            paletteColors[paletteColors.length - 1].clone()
+        );
+    }
+
+    const material = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: Math.max(roughness, 0.75),
+        metalness: 0.05
+    });
+
+    material.onBeforeCompile = (shader) => {
+
+        // Pass palette colors to the GPU.
+        shader.uniforms.uPlanetPalette = {
+            value: paletteColors
+        };
+
+        shader.uniforms.uPlanetPaletteSize = {
+            value: palette.length
+        };
+
+        // ----------------------------------------
+        // VERTEX SHADER
+        // ----------------------------------------
+
+        shader.vertexShader = shader.vertexShader.replace(
+            '#include <common>',
+            `
+            #include <common>
+
+            varying vec3 vPlanetPosition;
+
+            // ----------------------------------------
+            // TERRAIN NOISE
+            // ----------------------------------------
+
+            float hash31(vec3 p) {
+                return fract(
+                    sin(dot(
+                        p,
+                        vec3(127.1, 311.7, 74.7)
+                    )) * 43758.5453
+                );
+            }
+
+            float valueNoise3D(vec3 p) {
+
+                vec3 i = floor(p);
+                vec3 f = fract(p);
+
+                f = f * f * (3.0 - 2.0 * f);
+
+                float n000 = hash31(i + vec3(0.0, 0.0, 0.0));
+                float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+                float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+                float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+
+                float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+                float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+                float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+                float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+
+                float x00 = mix(n000, n100, f.x);
+                float x10 = mix(n010, n110, f.x);
+                float x01 = mix(n001, n101, f.x);
+                float x11 = mix(n011, n111, f.x);
+
+                float y0 = mix(x00, x10, f.y);
+                float y1 = mix(x01, x11, f.y);
+
+                return mix(y0, y1, f.z);
+            }
+
+            float fractalNoise(vec3 p) {
+
+                float total = 0.0;
+                float amplitude = 0.5;
+                float frequency = 1.0;
+                float totalAmplitude = 0.0;
+
+                for (int i = 0; i < 4; i++) {
+
+                    total += valueNoise3D(p * frequency) * amplitude;
+
+                    totalAmplitude += amplitude;
+
+                    frequency *= 2.0;
+                    amplitude *= 0.5;
+                }
+
+                return total / totalAmplitude;
+            }
+            // ----------------------------------------
+            // PROCEDURAL CRATER FIELD
+            // ----------------------------------------
+
+            float getCraterDisplacement(vec3 direction) {
+
+                float totalDisplacement = 0.0;
+
+                // Number of crater centers distributed over the planet.
+                for (int i = 0; i < 64; i++) {
+
+                    float index = float(i);
+
+                    // Fibonacci sphere distribution.
+                    // This spreads crater centers evenly over the surface.
+                    float y = 1.0 - 2.0 * ((index + 0.5) / 64.0);
+
+                    float horizontalRadius = sqrt(1.0 - y * y);
+
+                    float angle = index * 2.39996323;
+
+                    vec3 craterCenter = vec3(
+                        cos(angle) * horizontalRadius,
+                        y,
+                        sin(angle) * horizontalRadius
+                    );
+
+                    // Give each crater a repeatable random size.
+                    float randomSize = hash31(
+                        vec3(index, 41.7, 9.2)
+                    );
+
+                    float craterRadius = mix(
+                        0.035,
+                        0.085,
+                        randomSize
+                    );
+
+                    // Measure distance from this surface point to the crater.
+                    float craterDistance = length(
+                        direction - craterCenter
+                    );
+
+                    float normalizedDistance =
+                        craterDistance / craterRadius;
+
+                    // ----------------------------------------
+                    // CRATER BOWL
+                    // ----------------------------------------
+
+                    float bowlShape = 1.0 - smoothstep(
+                        0.0,
+                        1.0,
+                        normalizedDistance
+                    );
+
+                    float bowl = -0.075 * bowlShape;
+
+                    // ----------------------------------------
+                    // RAISED CRATER RIM
+                    // ----------------------------------------
+
+                    float rimDistance =
+                        (normalizedDistance - 0.88) / 0.12;
+
+                    float rim = 0.035 * exp(
+                        -rimDistance * rimDistance
+                    );
+
+                    // Combine the crater features.
+                    totalDisplacement += bowl + rim;
+                }
+
+                return totalDisplacement;
+            }
+            `
+        );
+
+        shader.vertexShader = shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            `
+            #include <begin_vertex>
+
+            // Original direction from the planet's center.
+            vec3 planetDirection = normalize(position);
+
+            // Sample the same terrain layers used for surface coloring.
+            float broadTerrain = fractalNoise(
+                planetDirection * 4.0
+            );
+
+            float mediumTerrain = fractalNoise(
+                planetDirection * 12.0
+            );
+
+            float fineTerrain = fractalNoise(
+                planetDirection * 28.0
+            );
+
+            float terrain =
+                broadTerrain * 0.75 +
+                mediumTerrain * 0.35 +
+                fineTerrain * 0.12;
+
+            // Raise and lower the surface along its normal.
+            // Base terrain elevation.
+            float elevation = (terrain - 0.5) * 0.21;
+
+            // Add impact crater depressions and raised rims.
+            float craterDisplacement =
+                getCraterDisplacement(planetDirection);
+
+            // Combine both surface features.
+            elevation += craterDisplacement;
+
+            transformed += planetDirection * elevation;
+
+            vPlanetPosition = planetDirection;
+            `
+        );
+
+        // ----------------------------------------
+        // FRAGMENT SHADER
+        // ----------------------------------------
+
+        shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <common>',
+            `
+            #include <common>
+
+            varying vec3 vPlanetPosition;
+
+            uniform vec3 uPlanetPalette[6];
+            uniform int uPlanetPaletteSize;
+
+            // Pseudo-random value from a 3D coordinate.
+            float hash31(vec3 p) {
+                return fract(
+                    sin(dot(
+                        p,
+                        vec3(127.1, 311.7, 74.7)
+                    )) * 43758.5453
+                );
+            }
+
+            // Smooth 3D value noise.
+            float valueNoise3D(vec3 p) {
+
+                vec3 i = floor(p);
+                vec3 f = fract(p);
+
+                f = f * f * (3.0 - 2.0 * f);
+
+                float n000 = hash31(i + vec3(0.0, 0.0, 0.0));
+                float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+                float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+                float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+
+                float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+                float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+                float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+                float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+
+                float x00 = mix(n000, n100, f.x);
+                float x10 = mix(n010, n110, f.x);
+                float x01 = mix(n001, n101, f.x);
+                float x11 = mix(n011, n111, f.x);
+
+                float y0 = mix(x00, x10, f.y);
+                float y1 = mix(x01, x11, f.y);
+
+                return mix(y0, y1, f.z);
+            }
+
+            // Multiple layers of noise.
+            float fractalNoise(vec3 p) {
+
+                float total = 0.0;
+                float amplitude = 0.5;
+                float frequency = 1.0;
+                float totalAmplitude = 0.0;
+
+                for (int i = 0; i < 4; i++) {
+
+                    total += valueNoise3D(p * frequency) * amplitude;
+
+                    totalAmplitude += amplitude;
+
+                    frequency *= 2.0;
+                    amplitude *= 0.5;
+                }
+
+                return total / totalAmplitude;
+            }
+
+            // Blend between the selected palette colors.
+            vec3 getPlanetColor(float terrain) {
+
+                float p = clamp(terrain, 0.0, 0.9999) *
+                    float(uPlanetPaletteSize - 1);
+
+                if (p < 1.0) {
+                    return mix(
+                        uPlanetPalette[0],
+                        uPlanetPalette[1],
+                        p
+                    );
+                }
+
+                if (p < 2.0) {
+                    return mix(
+                        uPlanetPalette[1],
+                        uPlanetPalette[2],
+                        p - 1.0
+                    );
+                }
+
+                if (p < 3.0) {
+                    return mix(
+                        uPlanetPalette[2],
+                        uPlanetPalette[3],
+                        p - 2.0
+                    );
+                }
+
+                if (p < 4.0) {
+                    return mix(
+                        uPlanetPalette[3],
+                        uPlanetPalette[4],
+                        p - 3.0
+                    );
+                }
+
+                return mix(
+                    uPlanetPalette[4],
+                    uPlanetPalette[5],
+                    p - 4.0
+                );
+            }
+            `
+        );
+
+        // Generate the rocky surface color.
+        shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <color_fragment>',
+            `
+            #include <color_fragment>
+
+            float broadTerrain = fractalNoise(
+                vPlanetPosition * 4.0
+            );
+
+            float mediumTerrain = fractalNoise(
+                vPlanetPosition * 12.0
+            );
+
+            float fineTerrain = fractalNoise(
+                vPlanetPosition * 28.0
+            );
+
+            float terrain =
+                broadTerrain * 0.65 +
+                mediumTerrain * 0.25 +
+                fineTerrain * 0.10;
+
+            diffuseColor.rgb = getPlanetColor(terrain);
+            `
+        );
+    };
+
+    material.customProgramCacheKey = () => 'rocky-planet-v1';
+
+    return material;
+}
+
+
+function createGasGiantMaterial(
+    paletteName,
+    roughness = 0.9
+) {
+
+    const palette = cloudPalettes[paletteName] ??
+        cloudPalettes.cottonCandy;
+
+    const paletteColors = palette.map(
+        (hex) => new THREE.Color(hex)
+    );
+
+    while (paletteColors.length < 6) {
+        paletteColors.push(
+            paletteColors[paletteColors.length - 1].clone()
+        );
+    }
+
+    const material = new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness,
+        metalness: 0.0
+    });
+
+    material.onBeforeCompile = (shader) => {
+
+        shader.uniforms.uGasPalette = {
+            value: paletteColors
+        };
+
+        shader.uniforms.uGasPaletteSize = {
+            value: palette.length
+        };
+
+        // ----------------------------------------
+        // FRAGMENT SHADER
+        // ----------------------------------------
+
+        shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <common>',
+            `
+            #include <common>
+
+            varying vec3 vGasPosition;
+
+            uniform vec3 uGasPalette[6];
+            uniform int uGasPaletteSize;
+
+            // ----------------------------------------
+            // 3D NOISE
+            // ----------------------------------------
+
+            float gasHash(vec3 p) {
+                return fract(
+                    sin(dot(
+                        p,
+                        vec3(127.1, 311.7, 74.7)
+                    )) * 43758.5453
+                );
+            }
+
+            float gasNoise(vec3 p) {
+
+                vec3 i = floor(p);
+                vec3 f = fract(p);
+
+                f = f * f * (3.0 - 2.0 * f);
+
+                float a = gasHash(i);
+                float b = gasHash(i + vec3(1.0, 0.0, 0.0));
+                float c = gasHash(i + vec3(0.0, 1.0, 0.0));
+                float d = gasHash(i + vec3(1.0, 1.0, 0.0));
+
+                float e = gasHash(i + vec3(0.0, 0.0, 1.0));
+                float f1 = gasHash(i + vec3(1.0, 0.0, 1.0));
+                float g = gasHash(i + vec3(0.0, 1.0, 1.0));
+                float h = gasHash(i + vec3(1.0, 1.0, 1.0));
+
+                float x1 = mix(a, b, f.x);
+                float x2 = mix(c, d, f.x);
+                float x3 = mix(e, f1, f.x);
+                float x4 = mix(g, h, f.x);
+
+                float y1 = mix(x1, x2, f.y);
+                float y2 = mix(x3, x4, f.y);
+
+                return mix(y1, y2, f.z);
+            }
+
+            float gasFractalNoise(vec3 p) {
+
+                float total = 0.0;
+                float amplitude = 0.5;
+
+                for (int i = 0; i < 4; i++) {
+
+                    total += gasNoise(p) * amplitude;
+
+                    p *= 2.0;
+                    amplitude *= 0.5;
+                }
+
+                return total / 0.9375;
+            }
+
+            // ----------------------------------------
+            // PALETTE BLENDING
+            // ----------------------------------------
+
+            vec3 getGasColor(float value) {
+
+                float p = clamp(value, 0.0, 0.9999) *
+                    float(uGasPaletteSize - 1);
+
+                int index = int(floor(p));
+
+                float blend = fract(p);
+
+                vec3 colorA = uGasPalette[index];
+                vec3 colorB = uGasPalette[min(
+                    index + 1,
+                    uGasPaletteSize - 1
+                )];
+
+                return mix(colorA, colorB, blend);
+            }
+            `
+        );
+
+        // ----------------------------------------
+        // VERTEX SHADER
+        // ----------------------------------------
+
+        shader.vertexShader = shader.vertexShader.replace(
+            '#include <common>',
+            `
+            #include <common>
+
+            varying vec3 vGasPosition;
+            `
+        );
+
+        shader.vertexShader = shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            `
+            #include <begin_vertex>
+
+            vGasPosition = normalize(position);
+            `
+        );
+
+        // ----------------------------------------
+        // GAS GIANT COLORS
+        // ----------------------------------------
+
+        shader.fragmentShader = shader.fragmentShader.replace(
+            '#include <color_fragment>',
+            `
+            #include <color_fragment>
+
+            // Broad atmospheric distortion.
+            float broadNoise = gasFractalNoise(
+                vGasPosition * vec3(3.0, 5.0, 3.0)
+            );
+
+            // Smaller turbulent details.
+            float fineNoise = gasFractalNoise(
+                vGasPosition * vec3(8.0, 14.0, 8.0)
+            );
+
+            // Distort the horizontal atmospheric bands.
+            float distortedLatitude =
+                vGasPosition.y +
+                (broadNoise - 0.5) * 0.22 +
+                (fineNoise - 0.5) * 0.06;
+
+            // Generate flowing bands.
+            float bands = sin(
+                distortedLatitude * 38.0
+            );
+
+            // Blend the bands into a smooth color range.
+            float bandPattern = bands * 0.5 + 0.5;
+
+            float colorValue = mix(
+                bandPattern,
+                broadNoise,
+                0.18
+            );
+
+            diffuseColor.rgb = getGasColor(colorValue);
+            `
+        );
+    };
+
+    material.customProgramCacheKey = () => 'gas-giant-v1';
+
+    return material;
+}
+
+function createPlanet({
+    size = 1,
+    position = [0, 0, 0],
+    randomBounds = {
+        x: [-45, 45],
+        y: [-28, 28],
+        z: [-65, 35]
+    },
+    palette = 'cottonCandy',
+    roughness = 0.8,
+    metalness = 0.1,
+    rotation = null,
+    role = 'filler',
+    rings = null,
+    metadata = {}
+} = {}) {
+
+    // Resolve planet size.
+    const finalSize = Array.isArray(size)
+        ? randomRange(...size)
+        : size;
+
+    // Resolve planet position.
+    const finalPosition = position === 'random'
+        ? [
+            randomRange(...randomBounds.x),
+            randomRange(...randomBounds.y),
+            randomRange(...randomBounds.z)
+        ]
+        : position;
+
+    // Create the planet group.
+    const planetGroup = new THREE.Group();
+
+    // Create the planet surface.
+    const geometry = new THREE.SphereGeometry(
+        1,
+        96,
+        64
+    );
+
+    const planetPalette = cloudPalettes[palette] ?? cloudPalettes.cottonCandy;
+
+    const material = createRockyPlanetMaterial(
+        palette,
+        roughness,
+        metalness
+    );
+
+    const planet = new THREE.Mesh(geometry, material);
+
+    planetGroup.add(planet);
+
+    if (rings) {
+        addPlanetRings(planetGroup, rings);
+    }
+
+    // Apply size and position.
+    planetGroup.scale.setScalar(finalSize);
+    planetGroup.position.set(...finalPosition);
+
+    // Random orientation unless specified.
+    const finalRotation = rotation ?? [
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2)
+    ];
+
+    planetGroup.rotation.set(...finalRotation);
+
+    // Store object information.
+    planetGroup.userData = {
+        ...metadata,
+        objectType: 'planet',
+        role
+    };
+    addPlanetMotion(planetGroup, finalPosition);
+    return planetGroup;
+}
+
+function createGasGiant({
+    size = 1,
+    position = [0, 0, 0],
+    randomBounds = {
+        x: [-45, 45],
+        y: [-28, 28],
+        z: [-65, 35]
+    },
+    palette = 'sunsetSymphony',
+    roughness = 0.9,
+    rotation = null,
+    role = 'filler',
+    rings = null,
+    metadata = {}
+} = {}) {
+
+    // Resolve planet size.
+    const finalSize = Array.isArray(size)
+        ? randomRange(...size)
+        : size;
+
+    // Resolve planet position.
+    const finalPosition = position === 'random'
+        ? [
+            randomRange(...randomBounds.x),
+            randomRange(...randomBounds.y),
+            randomRange(...randomBounds.z)
+        ]
+        : position;
+
+    // Create the planet group.
+    const planetGroup = new THREE.Group();
+
+    // Create the gas giant sphere.
+    const geometry = new THREE.SphereGeometry(
+        1,
+        96,
+        64
+    );
+
+    const material = createGasGiantMaterial(
+        palette,
+        roughness
+    );
+
+    const planet = new THREE.Mesh(
+        geometry,
+        material
+    );
+
+    planetGroup.add(planet);
+
+    if (rings) {
+        addPlanetRings(planetGroup, rings);
+    }
+
+    // Apply size and position.
+    planetGroup.scale.setScalar(finalSize);
+    planetGroup.position.set(...finalPosition);
+
+    // Random orientation unless specified.
+    const finalRotation = rotation ?? [
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2),
+        randomRange(0, Math.PI * 2)
+    ];
+
+    planetGroup.rotation.set(...finalRotation);
+
+    // Store object information.
+    planetGroup.userData = {
+        ...metadata,
+        objectType: 'gas_giant',
+        role
+    };
+    addPlanetMotion(planetGroup, finalPosition);
+    return planetGroup;
+}
+
+// ----------------------------------------
+// PLANET RINGS
+// ----------------------------------------
+
+function addPlanetRings(planetGroup, options = {}) {
+
+    const {
+        color = 0xcbb6ff,
+        innerRadius = 1.25,
+        outerRadius = 2.1,
+        opacity = 0.7
+    } = options;
+
+    const geometry = new THREE.RingGeometry(
+        innerRadius,
+        outerRadius,
+        128
+    );
+
+    const material = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.85,
+        metalness: 0.05,
+        transparent: true,
+        opacity,
+        side: THREE.DoubleSide,
+        depthWrite: false
+    });
+
+    const ring = new THREE.Mesh(geometry, material);
+
+    // Orient the ring around the planet's equator.
+    ring.rotation.x = Math.PI / 2;
+
+    planetGroup.add(ring);
+
+    return ring;
+}
+
+// ----------------------------------------
+// PLANET MOVEMENT
+// ----------------------------------------
+
+function addPlanetMotion(planet, position) {
+
+    planet.userData.motion = {
+        basePosition: [...position],
+
+        // Gentle floating movement.
+        floatAmplitude: randomRange(0.12, 0.3),
+        floatSpeed: randomRange(0.35, 0.65),
+
+        // Very subtle space drift.
+        driftAmplitude: randomRange(0.08, 0.2),
+        driftSpeed: randomRange(0.15, 0.3),
+
+        // Different starting points in the movement cycle.
+        phase: Math.random() * Math.PI * 2,
+
+        // Slow axial rotation.
+        rotationSpeed: randomRange(0.025, 0.06),
+
+        // Slight, randomized axial tilt.
+        axialTilt: randomRange(-0.18, 0.18),
+
+        startingRotation: planet.rotation.y
+    };
+}
+
+// Test planets
+const planets = [];
+
+const planetConfigurations = [
     {
-        size: [0.4, 1.5],
-        position: [0, 0, -12],
-        color: 0x99918a
+        size: 2.5,
+        position: [0, 0, -18],
+        palette: 'brightBoldColors'
     },
     {
-        size: [0.2, 1.5],
+        size: [0.8, 1.5],
         position: 'random',
-        role: 'filler'
+        palette: 'sunrise'
+    },
+    {
+        size: [1.2, 2.0],
+        position: 'random',
+        palette: 'vibrantColorFiesta'
+    },
+    {
+        size: [0.7, 1.4],
+        position: 'random',
+        palette: 'greenOasis',
+        rings: {
+            color: 0xf4b8ff,
+            innerRadius: 1.35,
+            outerRadius: 1.55,
+            opacity: 0.75
+        }
+    },
+    {
+        size: 2.5,
+        position: [0, 0, -18],
+        palette: 'brightBoldColors',
+
+        rings: {
+            color: 0xf4b8ff,
+            innerRadius: 1.35,
+            outerRadius: 1.55,
+            opacity: 0.5
+        }
     }
 ];
 
-asteroidConfigurations.forEach((configuration) => {
-    const asteroid = createAsteroid(configuration);
+planetConfigurations.forEach((configuration) => {
+    const planet = createPlanet(configuration);
+    planets.push(planet);
+    scene.add(planet);
+});
+
+// ----------------------------------------
+// TEST GAS GIANTS
+// ----------------------------------------
+
+const gasGiants = [];
+
+const gasGiantConfigurations = [
+    {
+        size: 3.0,
+        position: [12, 2, -22],
+        palette: 'sunsetSymphony'
+    }
+];
+
+gasGiantConfigurations.forEach((configuration) => {
+    const planet = createGasGiant(configuration);
+
+    gasGiants.push(planet);
+    scene.add(planet);
+});
+// ----------------------------------------
+// RANDOM ASTEROID FIELD
+// ----------------------------------------
+
+const asteroids = [];
+
+const totalAsteroids = 20;
+
+for (let i = 0; i < totalAsteroids; i++) {
+
+    const asteroid = createAsteroid({
+        size: [0.4, .95],
+        position: 'random'
+    });
 
     asteroids.push(asteroid);
     scene.add(asteroid);
-});
+}
 
 //const dataAsteroid = createAsteroid({
 //    size: 1.5,
@@ -1569,118 +2759,6 @@ asteroidConfigurations.forEach((configuration) => {
 //scene.add(dataAsteroid);
 
 // ----------------------------------------
-// TEST CLOUD FIELD
-// ----------------------------------------
-//
-//const clouds = [];
-//
-//const cloudConfigurations = [
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'unicornSky',
-//        position: [0, 0, 0],
-//        scale: 1
-//    },
-//    {
-//        type: 'wispy_cloud',
-//        palette: 'rainbowDream'
-////        position: [0, 5, -20]
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'cottonCandy',
-//        position: [0, 5, -20],
-//        rotation: [0, 1.2, 0]
-//    },
-//    {
-//        type: 'stretched_cloud',
-//        palette: 'cottonCandy',
-//        position: 'random',
-//        scale: 0.9,
-//        rotation: [0, 0.2, 0]
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'rainbowDream',
-//        position: 'random',
-//        scale: 0.85
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'unicornSky',
-//        position: 'random',
-//        scale: 1.0
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'candyCloud',
-//        position: 'random',
-//        scale: 0.75
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'sunrise',
-//        position: 'random',
-//        scale: 1.0
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'summerBreeze',
-//        position: 'random',
-//        scale: 0.65
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'greenOasis',
-//        position: 'random',
-//        scale: 0.85
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'cherryBlossom',
-//        position: 'random',
-//        scale: 0.85
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'brightBoldColors',
-//        position: 'random',
-//        scale: 0.75
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'vibrantColorFiesta',
-//        position: 'random',
-//        scale: 0.75
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'vibrantSunsetHues',
-//        position: 'random',
-//        scale: 0.75
-//    },
-//    {
-//        type: 'fluffy_cloud',
-//        palette: 'sunsetSymphony',
-//        position: 'random',
-//        scale: 0.75
-//    },
-//    {
-//            type: 'fluffy_cloud',
-//            palette: 'blueMagic',
-//            position: 'random',
-//            scale: 0.75
-//        }
-//];
-
-//cloudConfigurations.forEach((configuration) => {
-//    const cloud = createCloud(configuration);
-//
-//    clouds.push(cloud);
-//    scene.add(cloud);
-//});
-
-// ----------------------------------------
 // RANDOM CLOUD FIELD
 // ----------------------------------------
 
@@ -1689,7 +2767,7 @@ const clouds = [];
 const cloudTypes = Object.keys(cloudGenerators);
 const paletteNames = Object.keys(cloudPalettes);
 
-const totalClouds = 24;
+const totalClouds = 15;
 
 for (let i = 0; i < totalClouds; i++) {
 
@@ -1703,11 +2781,86 @@ for (let i = 0; i < totalClouds; i++) {
         type: randomType,
         palette: randomPalette,
         position: 'random',
-        scale: randomRange(0.9, 1.75)
+        scale: randomRange(0.5, 1.5)
     });
 
     clouds.push(cloud);
     scene.add(cloud);
+}
+
+// ----------------------------------------
+// TEST WHIMSICAL STARS
+// ----------------------------------------
+
+const whimsicalStars = [];
+
+const starConfigurations = [
+    {
+        size: 1.3,
+        position: [-8, 5, -16]
+    },
+    {
+        size: 0.8,
+        position: [8, -3, -20]
+    },
+    {
+        size: 1.0,
+        position: [-14, -5, -25]
+    }
+];
+
+starConfigurations.forEach((configuration) => {
+
+    const star = createWhimsicalStar(configuration);
+
+    whimsicalStars.push(star);
+    scene.add(star);
+});
+// ----------------------------------------
+// PLANET ANIMATION
+// ----------------------------------------
+
+//const planetAnimationClock = new THREE.Clock();
+
+function animatePlanet(planet, elapsedTime) {
+
+    const motion = planet.userData.motion;
+
+    if (!motion) return;
+
+    const {
+        basePosition,
+        floatAmplitude,
+        floatSpeed,
+        driftAmplitude,
+        driftSpeed,
+        phase,
+        rotationSpeed,
+        startingRotation
+    } = motion;
+
+    // Rotate around the planet's own axis.
+    planet.rotation.z = motion.axialTilt;
+
+    planet.rotation.y =
+        startingRotation + elapsedTime * rotationSpeed;
+
+    // Float gently up and down.
+    planet.position.y =
+        basePosition[1] +
+        Math.sin(elapsedTime * floatSpeed + phase) *
+        floatAmplitude;
+
+    // Drift subtly through space.
+    planet.position.x =
+        basePosition[0] +
+        Math.sin(elapsedTime * driftSpeed + phase) *
+        driftAmplitude;
+
+    planet.position.z =
+        basePosition[2] +
+        Math.cos(elapsedTime * driftSpeed + phase) *
+        driftAmplitude;
 }
 
 // ----------------------------------------
@@ -1818,6 +2971,76 @@ function animate() {
     }
 
     spiralGalaxy.rotation.z += 0.00055;
+
+    // Planet animation
+    planets.forEach(planet => {
+        animatePlanet(planet, elapsedTime);
+    });
+
+    gasGiants.forEach(planet => {
+        animatePlanet(planet, elapsedTime);
+    });
+    // ----------------------------------------
+    // WHIMSICAL STAR ANIMATION
+    // ----------------------------------------
+
+    whimsicalStars.forEach((group) => {
+
+        const data = group.userData;
+
+        const {
+            star,
+            glow,
+            rotationSpeed,
+            floatAmplitude,
+            floatSpeed,
+            driftAmplitude,
+            driftSpeed,
+            basePosition,
+            phase,
+            sparkleSpeed,
+            sparkleOffset
+        } = data;
+
+        // Slow rotation.
+        group.rotation.z += rotationSpeed * delta;
+
+        // Gentle floating and drifting.
+        group.position.y =
+            basePosition[1] +
+            Math.sin(elapsedTime * floatSpeed + phase) *
+            floatAmplitude;
+
+        group.position.x =
+            basePosition[0] +
+            Math.sin(elapsedTime * driftSpeed + phase) *
+            driftAmplitude;
+
+        group.position.z =
+            basePosition[2] +
+            Math.cos(elapsedTime * driftSpeed + phase) *
+            driftAmplitude;
+
+        // Occasional soft sparkle.
+        const sparkle = Math.pow(
+            Math.max(
+                0,
+                Math.sin(elapsedTime * sparkleSpeed + sparkleOffset)
+            ),
+            12
+        );
+
+        star.material.emissiveIntensity = 0.12 + sparkle * 1.8;
+        glow.material.opacity = 0.12 + sparkle * 0.25;
+
+        const glowScale = 2.2 + sparkle * 0.5;
+
+        glow.scale.set(
+            group.scale.x * glowScale,
+            group.scale.y * glowScale,
+            1
+        );
+    });
 
     composer.render();
 }
