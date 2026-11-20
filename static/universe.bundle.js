@@ -34760,32 +34760,27 @@ void main() {
         labelElement.appendChild(title);
         labelElement.appendChild(id);
         const label = new CSS2DObject(labelElement);
+        label.userData.isDatabaseLabel = true;
         label.position.set(0, 2.2, 0);
         object.add(label);
         labelElement.addEventListener("click", (event) => {
           event.stopPropagation();
           focusOnObject(object);
-          showEntryDisplay(entry);
+          showEntryDisplay(entry, object);
         });
         return label;
       }
-      var entryDisplay = document.getElementById("entry-display");
-      var closeEntryDisplay = document.getElementById("close-entry-display");
-      function showEntryDisplay(entry) {
-        if (!entry || !entryDisplay) return;
-        document.getElementById("entry-category").textContent = (entry.kind || "Entry").toUpperCase();
-        document.getElementById("entry-title").textContent = entry.title?.trim() || "Untitled Entry";
-        document.getElementById("entry-body").textContent = entry.body || "No content available.";
-        document.getElementById("entry-created").textContent = formatEntryDate(entry.created_at);
-        document.getElementById("entry-updated").textContent = formatEntryDate(entry.updated_at);
-        document.getElementById("entry-tags").textContent = entry.tags?.length ? `TAGS: ${entry.tags.join(", ")}` : "NO TAGS";
-        document.getElementById("entry-favorite").textContent = entry.is_favorite ? "\u2605 FAVORITE" : "\u2606 NOT FAVORITE";
-        document.getElementById("entry-id").textContent = `DATABASE ID: ${entry.id}`;
-        entryDisplay.hidden = false;
-        requestAnimationFrame(() => {
-          entryDisplay.classList.add("visible");
+      function setDatabaseLabelsVisible(visible) {
+        scene.traverse((object) => {
+          if (object.userData.isDatabaseLabel) {
+            object.visible = visible;
+          }
         });
       }
+      var entryDisplay = document.getElementById("entry-display");
+      var selectionFrame = document.getElementById("entry-selection-frame");
+      var closeEntryDisplay = document.getElementById("close-entry-display");
+      var selectedObject = null;
       function formatEntryDate(dateString) {
         if (!dateString) return "Unknown";
         const date = new Date(dateString);
@@ -34796,18 +34791,90 @@ void main() {
           day: "numeric"
         });
       }
+      function showEntryDisplay(entry, object) {
+        if (!entry || !entryDisplay || !object) return;
+        selectedObject = object;
+        setDatabaseLabelsVisible(false);
+        document.getElementById("entry-category").textContent = (entry.kind || "Entry").toUpperCase();
+        document.getElementById("entry-title").textContent = entry.title?.trim() || "Untitled Entry";
+        document.getElementById("entry-body").textContent = entry.body || "No content available.";
+        document.getElementById("entry-created").textContent = formatEntryDate(entry.created_at);
+        document.getElementById("entry-updated").textContent = formatEntryDate(entry.updated_at);
+        document.getElementById("entry-tags").textContent = entry.tags?.length ? entry.tags.join(", ") : "No tags";
+        document.getElementById("entry-favorite").textContent = entry.is_favorite ? "\u2605 FAVORITE" : "\u2606 NOT FAVORITE";
+        document.getElementById("entry-id").textContent = entry.id;
+        entryDisplay.hidden = false;
+        requestAnimationFrame(() => {
+          entryDisplay.classList.add("visible");
+          updateSelectionFrame();
+        });
+      }
+      function updateSelectionFrame() {
+        if (!selectedObject || !selectionFrame) return;
+        const bounds = new Box3().setFromObject(selectedObject);
+        if (bounds.isEmpty()) return;
+        const corners = [];
+        for (let x = 0; x <= 1; x++) {
+          for (let y = 0; y <= 1; y++) {
+            for (let z = 0; z <= 1; z++) {
+              const corner = new Vector3(
+                x ? bounds.max.x : bounds.min.x,
+                y ? bounds.max.y : bounds.min.y,
+                z ? bounds.max.z : bounds.min.z
+              );
+              corner.project(camera);
+              corners.push(corner);
+            }
+          }
+        }
+        const visibleCorners = corners.filter(
+          (corner) => corner.z >= -1 && corner.z <= 1
+        );
+        if (visibleCorners.length === 0) {
+          selectionFrame.style.display = "none";
+          return;
+        }
+        const screenX = visibleCorners.map(
+          (corner) => (corner.x * 0.5 + 0.5) * window.innerWidth
+        );
+        const screenY = visibleCorners.map(
+          (corner) => (-corner.y * 0.5 + 0.5) * window.innerHeight
+        );
+        const padding = 12;
+        const left = Math.min(...screenX) - padding;
+        const top = Math.min(...screenY) - padding;
+        const right = Math.max(...screenX) + padding;
+        const bottom = Math.max(...screenY) + padding;
+        selectionFrame.style.display = "block";
+        selectionFrame.style.left = `${left}px`;
+        selectionFrame.style.top = `${top}px`;
+        selectionFrame.style.width = `${right - left}px`;
+        selectionFrame.style.height = `${bottom - top}px`;
+      }
       function hideEntryDisplay() {
         if (!entryDisplay) return;
         entryDisplay.classList.remove("visible");
+        selectedObject = null;
+        setDatabaseLabelsVisible(true);
         setTimeout(() => {
           if (!entryDisplay.classList.contains("visible")) {
             entryDisplay.hidden = true;
           }
         }, 250);
       }
-      closeEntryDisplay?.addEventListener("click", hideEntryDisplay);
+      closeEntryDisplay?.addEventListener("click", (event) => {
+        event.stopPropagation();
+        hideEntryDisplay();
+      });
+      document.addEventListener("click", (event) => {
+        if (!selectedObject) return;
+        if (selectionFrame.contains(event.target)) return;
+        if (event.target.closest(".database-label")) return;
+        hideEntryDisplay();
+      });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") {
+        if (!selectedObject) return;
+        if (event.key === "Escape" || event.key.toLowerCase() === "r") {
           hideEntryDisplay();
         }
       });
@@ -35115,6 +35182,9 @@ void main() {
         });
         composer.render();
         labelRenderer.render(scene, camera);
+        if (selectedObject) {
+          updateSelectionFrame();
+        }
       }
       animate();
       loadUniverseData();

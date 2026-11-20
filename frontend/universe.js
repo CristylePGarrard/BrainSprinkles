@@ -2862,6 +2862,7 @@ function createDatabaseLabel(entry, object) {
 
     // Convert the HTML element into a 3D label.
     const label = new CSS2DObject(labelElement);
+    label.userData.isDatabaseLabel = true;
 
     // Position it above the object's center.
     label.position.set(0, 2.2, 0);
@@ -2874,54 +2875,28 @@ function createDatabaseLabel(entry, object) {
         event.stopPropagation();
 
         focusOnObject(object);
-        showEntryDisplay(entry);
+        showEntryDisplay(entry, object);
     });
     return label;
 }
 
+function setDatabaseLabelsVisible(visible) {
+    scene.traverse((object) => {
+        if (object.userData.isDatabaseLabel) {
+            object.visible = visible;
+        }
+    });
+}
+
 // ----------------------------------------
-// HOLOGRAPHIC ENTRY DISPLAY
+// HOLOGRAPHIC OBJECT INSPECTION
 // ----------------------------------------
 
 const entryDisplay = document.getElementById('entry-display');
+const selectionFrame = document.getElementById('entry-selection-frame');
 const closeEntryDisplay = document.getElementById('close-entry-display');
 
-function showEntryDisplay(entry) {
-
-    if (!entry || !entryDisplay) return;
-
-    document.getElementById('entry-category').textContent =
-        (entry.kind || 'Entry').toUpperCase();
-
-    document.getElementById('entry-title').textContent =
-        entry.title?.trim() || 'Untitled Entry';
-
-    document.getElementById('entry-body').textContent =
-        entry.body || 'No content available.';
-
-    document.getElementById('entry-created').textContent =
-        formatEntryDate(entry.created_at);
-
-    document.getElementById('entry-updated').textContent =
-        formatEntryDate(entry.updated_at);
-
-    document.getElementById('entry-tags').textContent =
-        entry.tags?.length
-            ? `TAGS: ${entry.tags.join(', ')}`
-            : 'NO TAGS';
-
-    document.getElementById('entry-favorite').textContent =
-        entry.is_favorite ? '★ FAVORITE' : '☆ NOT FAVORITE';
-
-    document.getElementById('entry-id').textContent =
-        `DATABASE ID: ${entry.id}`;
-
-    entryDisplay.hidden = false;
-
-    requestAnimationFrame(() => {
-        entryDisplay.classList.add('visible');
-    });
-}
+let selectedObject = null;
 
 
 // Format database dates for display.
@@ -2941,12 +2916,120 @@ function formatEntryDate(dateString) {
 }
 
 
-// Close the display.
+// Populate the holographic data labels.
+function showEntryDisplay(entry, object) {
+
+    if (!entry || !entryDisplay || !object) return;
+
+    selectedObject = object;
+    setDatabaseLabelsVisible(false);
+
+    document.getElementById('entry-category').textContent =
+        (entry.kind || 'Entry').toUpperCase();
+
+    document.getElementById('entry-title').textContent =
+        entry.title?.trim() || 'Untitled Entry';
+
+    document.getElementById('entry-body').textContent =
+        entry.body || 'No content available.';
+
+    document.getElementById('entry-created').textContent =
+        formatEntryDate(entry.created_at);
+
+    document.getElementById('entry-updated').textContent =
+        formatEntryDate(entry.updated_at);
+
+    document.getElementById('entry-tags').textContent =
+        entry.tags?.length
+            ? entry.tags.join(', ')
+            : 'No tags';
+
+    document.getElementById('entry-favorite').textContent =
+        entry.is_favorite ? '★ FAVORITE' : '☆ NOT FAVORITE';
+
+    document.getElementById('entry-id').textContent =
+        entry.id;
+
+    entryDisplay.hidden = false;
+
+    requestAnimationFrame(() => {
+        entryDisplay.classList.add('visible');
+        updateSelectionFrame();
+    });
+}
+
+
+// Position the selection frame around the selected object.
+function updateSelectionFrame() {
+
+    if (!selectedObject || !selectionFrame) return;
+
+    // Calculate the object's world-space bounds.
+    const bounds = new THREE.Box3().setFromObject(selectedObject);
+
+    if (bounds.isEmpty()) return;
+
+    // Project all eight corners into screen coordinates.
+    const corners = [];
+
+    for (let x = 0; x <= 1; x++) {
+        for (let y = 0; y <= 1; y++) {
+            for (let z = 0; z <= 1; z++) {
+
+                const corner = new THREE.Vector3(
+                    x ? bounds.max.x : bounds.min.x,
+                    y ? bounds.max.y : bounds.min.y,
+                    z ? bounds.max.z : bounds.min.z
+                );
+
+                corner.project(camera);
+
+                corners.push(corner);
+            }
+        }
+    }
+
+    const visibleCorners = corners.filter(
+        corner => corner.z >= -1 && corner.z <= 1
+    );
+
+    if (visibleCorners.length === 0) {
+        selectionFrame.style.display = 'none';
+        return;
+    }
+
+    const screenX = visibleCorners.map(
+        corner => (corner.x * 0.5 + 0.5) * window.innerWidth
+    );
+
+    const screenY = visibleCorners.map(
+        corner => (-corner.y * 0.5 + 0.5) * window.innerHeight
+    );
+
+    const padding = 12;
+
+    const left = Math.min(...screenX) - padding;
+    const top = Math.min(...screenY) - padding;
+    const right = Math.max(...screenX) + padding;
+    const bottom = Math.max(...screenY) + padding;
+
+    selectionFrame.style.display = 'block';
+    selectionFrame.style.left = `${left}px`;
+    selectionFrame.style.top = `${top}px`;
+    selectionFrame.style.width = `${right - left}px`;
+    selectionFrame.style.height = `${bottom - top}px`;
+}
+
+
+// Close the inspection display.
 function hideEntryDisplay() {
 
     if (!entryDisplay) return;
 
     entryDisplay.classList.remove('visible');
+
+    selectedObject = null;
+    setDatabaseLabelsVisible(true);
 
     setTimeout(() => {
         if (!entryDisplay.classList.contains('visible')) {
@@ -2957,12 +3040,31 @@ function hideEntryDisplay() {
 
 
 // Close button.
-closeEntryDisplay?.addEventListener('click', hideEntryDisplay);
+closeEntryDisplay?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    hideEntryDisplay();
+});
+
+
+// Close when clicking outside the inspection area.
+document.addEventListener('click', (event) => {
+    if (!selectedObject) return;
+
+    // Don't close when clicking inside the inspection frame.
+    if (selectionFrame.contains(event.target)) return;
+
+    // Don't close when clicking another database label.
+    if (event.target.closest('.database-label')) return;
+
+    hideEntryDisplay();
+});
 
 
 // Escape key.
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+    if (!selectedObject) return;
+
+    if (event.key === 'Escape' || event.key.toLowerCase() === 'r') {
         hideEntryDisplay();
     }
 });
@@ -3478,6 +3580,10 @@ function animate() {
 
     composer.render();
     labelRenderer.render(scene, camera);
+
+    if (selectedObject) {
+        updateSelectionFrame();
+    }
 }
 
 animate();

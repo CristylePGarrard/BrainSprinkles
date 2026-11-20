@@ -24,74 +24,73 @@
 </head>
 <body>
 
+
 <!-- ----------------------------------------
-     HOLOGRAPHIC ENTRY DISPLAY
+     HOLOGRAPHIC OBJECT INSPECTION
 ---------------------------------------- -->
 
 <section
         id="entry-display"
         class="entry-display"
-        aria-label="Database entry information"
+        aria-label="Selected database object"
         hidden
 >
+    <!-- Selection frame surrounding the object -->
+    <div id="entry-selection-frame" class="entry-selection-frame">
 
-    <div class="entry-display-header">
-        <div>
-            <div class="entry-display-system">
-                ◉ EXPLORER TERMINAL
-            </div>
-            <div class="entry-display-status">
-                DATABASE LINKED
-            </div>
-        </div>
-
+        <!-- Floating close control -->
         <button
                 id="close-entry-display"
                 class="entry-display-close"
-                aria-label="Close entry display"
+                aria-label="Close object inspection"
                 type="button"
         >
             ×
         </button>
-    </div>
 
-    <div class="entry-display-content">
-
-        <div class="entry-display-category" id="entry-category">
-            ENTRY
+        <!-- Object title and category -->
+        <div class="data-callout callout-title">
+            <div class="entry-display-system">DATABASE OBJECT</div>
+            <div id="entry-category" class="entry-display-category">
+                ENTRY
+            </div>
+            <h2 id="entry-title">Entry Title</h2>
         </div>
 
-        <h2 id="entry-title">Entry Title</h2>
-
-        <div class="entry-display-section">
+        <!-- Entry content -->
+        <div class="data-callout callout-body">
             <div class="entry-display-label">ENTRY CONTENT</div>
             <div id="entry-body" class="entry-display-body"></div>
         </div>
 
-        <div class="entry-display-metadata">
-
-            <div>
-                <div class="entry-display-label">CREATED</div>
-                <div id="entry-created"></div>
-            </div>
-
-            <div>
-                <div class="entry-display-label">LAST UPDATED</div>
-                <div id="entry-updated"></div>
-            </div>
-
-        </div>
-
-        <div class="entry-display-footer">
+        <!-- Tags and favorite -->
+        <div class="data-callout callout-tags">
+            <div class="entry-display-label">TAGS</div>
             <div id="entry-tags"></div>
             <div id="entry-favorite"></div>
         </div>
 
-        <div class="entry-display-id" id="entry-id"></div>
+        <!-- Database identifier and Dates -->
+        <div class="data-callout callout-footer">
+            <div class="entry-display-label">DATABASE ID</div>
+            <div id="entry-id"></div>
+
+            <div class="entry-date-row">
+                <div class="entry-date-item">
+                    <div class="entry-display-label">CREATED</div>
+                    <div id="entry-created"></div>
+                </div>
+
+                <div class="entry-date-item">
+                    <div class="entry-display-label">LAST UPDATED</div>
+                    <div id="entry-updated"></div>
+                </div>
+            </div>
+        </div>
 
     </div>
-
 </section>
+
 
 <script src="{{ url_for('static', filename='universe.bundle.js') }}"></script>
 

@@ -62,38 +62,17 @@
     letter-spacing: 0.5px;
 }
 
+
 /* ----------------------------------------
-   HOLOGRAPHIC ENTRY DISPLAY
+   HOLOGRAPHIC OBJECT INSPECTION
 ---------------------------------------- */
 
 .entry-display {
     position: fixed;
-    top: 50%;
-    right: 40px;
-    transform: translateY(-50%);
-
-    width: min(380px, calc(100vw - 40px));
-    max-height: 75vh;
-    overflow-y: auto;
-
-    padding: 22px;
-
-    background: rgba(13, 9, 38, 0.91);
-    border: 1px solid rgba(111, 225, 255, 0.75);
-    border-radius: 18px;
-
-    color: #e9faff;
-    font-family: monospace;
-
-    box-shadow:
-        0 0 15px rgba(80, 210, 255, 0.25),
-        0 0 35px rgba(145, 85, 255, 0.18),
-        inset 0 0 25px rgba(80, 210, 255, 0.06);
-
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-
+    inset: 0;
     z-index: 100;
+
+    pointer-events: none;
 
     opacity: 0;
     visibility: hidden;
@@ -103,134 +82,290 @@
         visibility 220ms ease;
 }
 
-/* Visible state */
 .entry-display.visible {
     opacity: 1;
     visibility: visible;
-    animation: entry-display-enter 250ms ease-out;
 }
 
-/* Entrance animation */
-@keyframes entry-display-enter {
-    from {
-        transform: translate(12px, -50%);
-    }
-    to {
-        transform: translate(0, -50%);
-    }
+.entry-display[hidden] {
+    display: none;
 }
 
-/* Header */
-.entry-display-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 22px;
+/* ----------------------------------------
+   OBJECT SELECTION FRAME
+---------------------------------------- */
+
+.entry-selection-frame {
+    position: absolute;
+
+    border: 1px solid rgba(111, 225, 255, 0.9);
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 10px rgba(80, 210, 255, 0.45),
+        0 0 22px rgba(145, 85, 255, 0.3),
+        inset 0 0 15px rgba(80, 210, 255, 0.08);
+
+    pointer-events: auto;
+
+    transition:
+        left 80ms linear,
+        top 80ms linear,
+        width 80ms linear,
+        height 80ms linear;
 }
 
-.entry-display-system {
-    color: #8cecff;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 6px;
-}
+/* ----------------------------------------
+   FLOATING CLOSE BUTTON
+---------------------------------------- */
 
-.entry-display-status {
-    color: #8effc1;
-    font-size: 9px;
-    letter-spacing: 1.5px;
-}
-
-/* Close button */
 .entry-display-close {
-    background: transparent;
-    border: 1px solid rgba(111, 225, 255, 0.4);
+    position: absolute;
+    top: -16px;
+    right: -16px;
+
+    width: 32px;
+    height: 32px;
+
+    background: rgba(13, 9, 38, 0.95);
+    border: 1px solid rgba(111, 225, 255, 0.9);
     border-radius: 50%;
 
-    width: 30px;
-    height: 30px;
-
     color: #8cecff;
-    font-size: 21px;
+    font-family: monospace;
+    font-size: 22px;
     line-height: 1;
 
     cursor: pointer;
+    pointer-events: auto;
+
+    box-shadow:
+        0 0 10px rgba(80, 210, 255, 0.45),
+        0 0 18px rgba(145, 85, 255, 0.3);
 }
 
 .entry-display-close:hover {
-    background: rgba(111, 225, 255, 0.15);
-    box-shadow: 0 0 12px rgba(80, 210, 255, 0.4);
+    background: rgba(80, 210, 255, 0.2);
 }
 
-/* Entry information */
-.entry-display-category {
-    color: #b49aff;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 8px;
-}
+/* ----------------------------------------
+   HOLOGRAPHIC DATA CALLOUTS
+---------------------------------------- */
 
-.entry-display h2 {
-    color: #ffffff;
-    font-size: 23px;
-    margin: 0 0 24px;
+.data-callout {
+    position: absolute;
+
+    min-width: 150px;
+    max-width: 260px;
+
+    padding: 10px 13px;
+
+    background: rgba(12, 8, 35, 0.94);
+
+    border: 1px solid rgba(111, 225, 255, 0.85);
+    border-left: 3px solid #71e1ff;
+
+    border-radius: 4px;
+
+    color: #e9faff;
+    font-family: monospace;
+    font-size: 11px;
+
+    box-shadow:
+        0 0 10px rgba(80, 210, 255, 0.4),
+        0 0 22px rgba(145, 85, 255, 0.25),
+        inset 0 0 15px rgba(80, 210, 255, 0.08);
+
+    text-shadow: 0 0 6px rgba(130, 225, 255, 0.4);
+
+    pointer-events: auto;
     overflow-wrap: anywhere;
-    text-shadow: 0 0 10px rgba(130, 225, 255, 0.3);
 }
 
-.entry-display-section {
-    margin-bottom: 24px;
+/* ----------------------------------------
+   CALLOUT POSITIONS
+---------------------------------------- */
+
+/* Title and category above the object */
+.callout-title {
+    bottom: calc(100% + 35px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    text-align: center;
 }
 
-.entry-display-label {
+/* Tags to the left */
+.callout-tags {
+    top: 50%;
+    right: calc(100% + 45px);
+    transform: translateY(-50%);
+}
+
+/* Entry content to the right */
+.callout-body {
+    top: 50%;
+    left: calc(100% + 45px);
+    transform: translateY(-50%);
+    min-width: 200px;
+}
+
+/* Dates and database ID below */
+.callout-dates {
+    top: calc(100% + 35px);
+    left: 0;
+    min-width: 220px;
+}
+
+.callout-id {
+    top: calc(100% + 35px);
+    right: 0;
+    min-width: 300px;
+    max-width: none;
+    white-space: nowrap;
+}
+/* ----------------------------------------
+   HOLOGRAPHIC CONNECTOR LINES
+---------------------------------------- */
+
+.data-callout::before {
+    content: "";
+    position: absolute;
+    background: #71e1ff;
+    box-shadow:
+        0 0 5px #71e1ff,
+        0 0 10px rgba(80, 210, 255, 0.7);
+}
+
+.callout-title {
+    bottom: calc(100% + 35px);
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 220px;
+    text-align: center;
+    z-index: 2;
+    background: rgba(12, 8, 35, 0.98);
+}
+
+.callout-title::before {
+    width: 1px;
+    height: 36px;
+    left: 50%;
+    top: 100%;
+}
+
+/* TAGS TO THE LEFT */
+.callout-tags {
+    top: 50%;
+    right: calc(100% + 45px);
+    transform: translateY(-50%);
+}
+
+/* Tags: horizontal connector pointing toward the object */
+.callout-tags::before {
+    height: 1px;
+    width: 46px;
+    left: 100%;
+    top: 50%;
+}
+
+/* Entry content: horizontal connector pointing toward the object */
+.callout-body::before {
+    height: 1px;
+    width: 46px;
+    right: 100%;
+    top: 50%;
+}
+
+/* ENTRY CONTENT TO THE RIGHT */
+.callout-body {
+    top: 50%;
+    left: calc(100% + 45px);
+    transform: translateY(-50%);
+    min-width: 200px;
+}
+
+/* COMBINED DATABASE ID AND DATES BELOW */
+.callout-footer {
+    top: calc(100% + 35px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 390px;
+    max-width: none;
+}
+
+/* ID stays on one line */
+.callout-footer #entry-id {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    font-size: 9px;
+    letter-spacing: 0.3px;
+    color: rgba(180, 154, 255, 0.9);
+}
+
+/* Dates side by side */
+.entry-date-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 12px;
+}
+
+.entry-date-item {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Footer connector */
+.callout-footer::before {
+    width: 1px;
+    height: 36px;
+    bottom: 100%;
+    left: 50%;
+}
+
+/* ----------------------------------------
+   CALLOUT TEXT
+---------------------------------------- */
+
+.entry-display-system {
     color: #8cecff;
     font-size: 9px;
-    letter-spacing: 1.8px;
-    margin-bottom: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.entry-display-category,
+.entry-display-label {
+    color: #b49aff;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    margin-bottom: 6px;
+}
+
+.data-callout h2 {
+    color: #ffffff;
+    font-size: 16px;
+    margin: 5px 0 0;
 }
 
 .entry-display-body {
     color: #e9e4ff;
-    font-size: 12px;
-    line-height: 1.7;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-
-/* Metadata */
-.entry-display-metadata {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-
-    padding: 15px 0;
-    border-top: 1px solid rgba(111, 225, 255, 0.2);
-    border-bottom: 1px solid rgba(111, 225, 255, 0.2);
-
-    color: #e9e4ff;
     font-size: 11px;
+    line-height: 1.6;
+    white-space: pre-wrap;
 }
 
-/* Tags and favorite */
-.entry-display-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+.entry-display-label:not(:first-child) {
+    margin-top: 12px;
+}
 
-    padding-top: 16px;
+#entry-favorite {
     color: #b49aff;
-    font-size: 10px;
+    margin-top: 9px;
 }
 
-.entry-display-id {
-    color: rgba(180, 154, 255, 0.7);
+#entry-id {
+    color: rgba(180, 154, 255, 0.9);
     font-size: 9px;
-    margin-top: 18px;
-    overflow-wrap: anywhere;
-}
-
-/* Hidden state */
-.entry-display[hidden] {
-    display: none;
 }
