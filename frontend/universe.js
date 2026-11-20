@@ -3,7 +3,10 @@ import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-
+import {
+    CSS2DRenderer,
+    CSS2DObject
+} from 'three/addons/renderers/CSS2DRenderer.js';
 // ----------------------------------------
 // SCENE
 // ----------------------------------------
@@ -47,6 +50,24 @@ renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
 document.body.appendChild(renderer.domElement);
+// ----------------------------------------
+// HOLOGRAPHIC LABEL RENDERER
+// ----------------------------------------
+
+const labelRenderer = new CSS2DRenderer();
+
+labelRenderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+);
+
+labelRenderer.domElement.style.position = 'absolute';
+labelRenderer.domElement.style.top = '0';
+labelRenderer.domElement.style.left = '0';
+labelRenderer.domElement.style.pointerEvents = 'none';
+labelRenderer.domElement.style.zIndex = '1';
+
+document.body.appendChild(labelRenderer.domElement);
 
 const composer = new EffectComposer(renderer);
 
@@ -83,8 +104,64 @@ const navigationStart = {
     pitch: navigation.pitch
 };
 
-const navigationClock = new THREE.Clock();
+//const navigationClock = new THREE.Clock();
+const navigationTimer = new THREE.Timer();
 const navigationVelocity = new THREE.Vector3();
+// ----------------------------------------
+// CAMERA OBJECT FOCUS
+// ----------------------------------------
+
+const cameraFocus = {
+    active: false,
+    elapsed: 0,
+    duration: 0.8,
+    targetSize: 5,
+    startPosition: new THREE.Vector3(),
+    targetPosition: new THREE.Vector3()
+};
+
+
+// Smoothly move the camera to center an object.
+function focusOnObject(object) {
+
+    if (!object) return;
+
+    // Get the object's center in world coordinates.
+    const objectPosition = new THREE.Vector3();
+    object.getWorldPosition(objectPosition);
+
+    // Get the object's approximate world-space size.
+    const bounds = new THREE.Box3().setFromObject(object);
+    const size = new THREE.Vector3();
+    bounds.getSize(size);
+
+    const objectSize = Math.max(
+        size.x,
+        size.y,
+        size.z
+    );
+
+    // Calculate a consistent viewing distance.
+    const distance = Math.max(
+        objectSize * 2,
+        cameraFocus.targetSize
+    );
+
+    // Preserve the current viewing direction.
+    const forward = new THREE.Vector3();
+    camera.getWorldDirection(forward);
+
+    cameraFocus.startPosition.copy(camera.position);
+
+    cameraFocus.targetPosition
+        .copy(objectPosition)
+        .addScaledVector(forward, -distance);
+
+    cameraFocus.elapsed = 0;
+    cameraFocus.active = true;
+
+    navigationVelocity.set(0, 0, 0);
+}
 
 const navigationForward = new THREE.Vector3();
 const navigationRight = new THREE.Vector3();
@@ -252,6 +329,34 @@ function updateNavigation(delta) {
         navigationVelocity,
         delta
     );
+}
+
+// Animate camera movement toward a selected object.
+function updateCameraFocus(delta) {
+
+    if (!cameraFocus.active) return;
+
+    cameraFocus.elapsed += delta;
+
+    const progress = Math.min(
+        cameraFocus.elapsed / cameraFocus.duration,
+        1
+    );
+
+    // Smooth easing: starts gently and slows at the end.
+    const easedProgress =
+        progress * progress * (3 - 2 * progress);
+
+    camera.position.lerpVectors(
+        cameraFocus.startPosition,
+        cameraFocus.targetPosition,
+        easedProgress
+    );
+
+    if (progress >= 1) {
+        camera.position.copy(cameraFocus.targetPosition);
+        cameraFocus.active = false;
+    }
 }
 // ----------------------------------------
 // STARFIELD
@@ -2657,6 +2762,331 @@ function addPlanetMotion(planet, position) {
     };
 }
 
+// ----------------------------------------
+// DATABASE ENTRY VISUAL MAPPING
+// ----------------------------------------
+
+const entryVisualFactories = {
+
+    // Thoughts become fluffy clouds.
+    thought: (position) => createCloud({
+        type: 'fluffy_cloud',
+        palette: 'cottonCandy',
+        position,
+        scale: randomRange(0.8, 1.2)
+    }),
+
+    // To-dos become wispy clouds.
+    'to-do': (position) => createCloud({
+        type: 'wispy_cloud',
+        palette: 'unicornSky',
+        position,
+        scale: randomRange(0.7, 1.0)
+    }),
+
+    // Ideas become stretched clouds.
+    idea: (position) => createCloud({
+        type: 'stretched_cloud',
+        palette: 'rainbowDream',
+        position,
+        scale: randomRange(0.7, 1.0)
+    }),
+
+    // Memories become asteroids.
+    memory: (position) => createAsteroid({
+        size: [0.7, 1.2],
+        position,
+        role: 'data'
+    }),
+
+    // Projects become rocky planets.
+    project: (position) => createPlanet({
+        size: [1.2, 1.7],
+        position,
+        palette: 'brightBoldColors',
+        role: 'data'
+    }),
+
+    // Journal entries become gas giants.
+    journal: (position) => createGasGiant({
+        size: [1.5, 2.0],
+        position,
+        palette: 'sunsetSymphony',
+        role: 'data'
+    }),
+
+    // Uncategorized entries become sparkly stars.
+    entry: (position) => createWhimsicalStar({
+        size: [0.8, 1.2],
+        position,
+        role: 'data'
+    })
+};
+
+// Keep track of database objects by their entry ID.
+const databaseObjects = new Map();
+
+// ----------------------------------------
+// DATABASE HOLOGRAPHIC LABELS
+// ----------------------------------------
+
+function createDatabaseLabel(entry, object) {
+
+    const labelElement = document.createElement('div');
+    labelElement.className = 'database-label';
+
+    // Allow the label to receive mouse clicks.
+    labelElement.style.pointerEvents = 'auto';
+    labelElement.style.cursor = 'pointer';
+
+    // Label header.
+    const header = document.createElement('div');
+    header.className = 'database-label-header';
+    header.textContent = 'DATABASE OBJECT';
+
+    // Entry title.
+    const title = document.createElement('div');
+    title.className = 'database-label-title';
+    title.textContent = entry.title?.trim() || 'Untitled Entry';
+
+    // Shortened database ID.
+    const id = document.createElement('div');
+    id.className = 'database-label-id';
+
+    const shortId = `${entry.id.slice(0, 8)}...${entry.id.slice(-5)}`;
+    id.textContent = `ID: ${shortId}`;
+
+    labelElement.appendChild(header);
+    labelElement.appendChild(title);
+    labelElement.appendChild(id);
+
+    // Convert the HTML element into a 3D label.
+    const label = new CSS2DObject(labelElement);
+
+    // Position it above the object's center.
+    label.position.set(0, 2.2, 0);
+
+    // Attach it to the database object.
+    object.add(label);
+
+    // Open the database entry when its label is clicked.
+    labelElement.addEventListener('click', (event) => {
+        event.stopPropagation();
+
+        focusOnObject(object);
+        showEntryDisplay(entry);
+    });
+    return label;
+}
+
+// ----------------------------------------
+// HOLOGRAPHIC ENTRY DISPLAY
+// ----------------------------------------
+
+const entryDisplay = document.getElementById('entry-display');
+const closeEntryDisplay = document.getElementById('close-entry-display');
+
+function showEntryDisplay(entry) {
+
+    if (!entry || !entryDisplay) return;
+
+    document.getElementById('entry-category').textContent =
+        (entry.kind || 'Entry').toUpperCase();
+
+    document.getElementById('entry-title').textContent =
+        entry.title?.trim() || 'Untitled Entry';
+
+    document.getElementById('entry-body').textContent =
+        entry.body || 'No content available.';
+
+    document.getElementById('entry-created').textContent =
+        formatEntryDate(entry.created_at);
+
+    document.getElementById('entry-updated').textContent =
+        formatEntryDate(entry.updated_at);
+
+    document.getElementById('entry-tags').textContent =
+        entry.tags?.length
+            ? `TAGS: ${entry.tags.join(', ')}`
+            : 'NO TAGS';
+
+    document.getElementById('entry-favorite').textContent =
+        entry.is_favorite ? '★ FAVORITE' : '☆ NOT FAVORITE';
+
+    document.getElementById('entry-id').textContent =
+        `DATABASE ID: ${entry.id}`;
+
+    entryDisplay.hidden = false;
+
+    requestAnimationFrame(() => {
+        entryDisplay.classList.add('visible');
+    });
+}
+
+
+// Format database dates for display.
+function formatEntryDate(dateString) {
+
+    if (!dateString) return 'Unknown';
+
+    const date = new Date(dateString);
+
+    if (Number.isNaN(date.getTime())) return 'Unknown';
+
+    return date.toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+
+// Close the display.
+function hideEntryDisplay() {
+
+    if (!entryDisplay) return;
+
+    entryDisplay.classList.remove('visible');
+
+    setTimeout(() => {
+        if (!entryDisplay.classList.contains('visible')) {
+            entryDisplay.hidden = true;
+        }
+    }, 250);
+}
+
+
+// Close button.
+closeEntryDisplay?.addEventListener('click', hideEntryDisplay);
+
+
+// Escape key.
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        hideEntryDisplay();
+    }
+});
+
+// Create a visual object from one database entry.
+function createEntryObject(entry, position = null) {
+
+    if (!entry?.id) {
+        console.warn('Cannot create object: entry has no ID.', entry);
+        return null;
+    }
+
+    const kind = (entry.kind || 'Entry')
+        .trim()
+        .toLowerCase();
+
+    const factory = entryVisualFactories[kind];
+
+    if (!factory) {
+        console.warn(`No visual mapping for entry type: ${entry.kind}`);
+        return null;
+    }
+
+    // Give the object a position if one wasn't supplied.
+    const finalPosition = position ?? randomCloudPosition({
+        x: [-35, 35],
+        y: [-20, 20],
+        z: [-55, 10]
+    });
+
+    const object = factory(finalPosition);
+
+    // Preserve the generator's existing userData.
+    // Add the original database entry for future interaction.
+    object.userData = {
+        ...object.userData,
+        entryId: entry.id,
+        entry,
+        entryKind: entry.kind || 'Entry',
+        isDatabaseEntry: true,
+        role: 'data'
+    };
+
+    // Give this database object its holographic label.
+    createDatabaseLabel(entry, object);
+
+    return object;
+}
+// ----------------------------------------
+// REGISTER DATABASE OBJECTS
+// ----------------------------------------
+
+function registerDatabaseObject(object, entry) {
+
+    if (!object) return;
+
+    const objectType = object.userData.objectType;
+    const cloudType = object.userData.cloudType;
+
+    // Add the object to the appropriate animation collection.
+    if (cloudType) {
+        clouds.push(object);
+
+    } else if (objectType === 'asteroid') {
+        asteroids.push(object);
+
+    } else if (objectType === 'planet') {
+        planets.push(object);
+
+    } else if (objectType === 'gas_giant') {
+        gasGiants.push(object);
+
+    } else if (objectType === 'whimsical_star') {
+        whimsicalStars.push(object);
+    }
+
+    // Add it to the scene.
+    scene.add(object);
+
+    // Keep a reference using its database ID.
+    databaseObjects.set(entry.id, object);
+}
+
+// ----------------------------------------
+// LOAD DATABASE UNIVERSE DATA
+// ----------------------------------------
+
+async function loadUniverseData() {
+
+    try {
+        const response = await fetch('/api/universe');
+
+        if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const universeData = await response.json();
+
+        // Create visual objects for active database entries.
+        universeData.entries.forEach((entry) => {
+
+            // Don't display deleted entries.
+            if (entry.deleted) return;
+
+            const object = createEntryObject(entry);
+
+            registerDatabaseObject(object, entry);
+        });
+
+        console.log('Universe data loaded:', universeData);
+
+        console.log(
+            `Entries loaded: ${databaseObjects.size}`,
+            `Links available: ${universeData.links.length}`
+        );
+
+        return universeData;
+
+    } catch (error) {
+        console.error('Could not load universe data:', error);
+        return null;
+    }
+}
+
 // Test planets
 const planets = [];
 
@@ -2733,7 +3163,7 @@ gasGiantConfigurations.forEach((configuration) => {
 
 const asteroids = [];
 
-const totalAsteroids = 20;
+const totalAsteroids = 30;
 
 for (let i = 0; i < totalAsteroids; i++) {
 
@@ -2767,7 +3197,7 @@ const clouds = [];
 const cloudTypes = Object.keys(cloudGenerators);
 const paletteNames = Object.keys(cloudPalettes);
 
-const totalClouds = 15;
+const totalClouds = 25;
 
 for (let i = 0; i < totalClouds; i++) {
 
@@ -2820,8 +3250,6 @@ starConfigurations.forEach((configuration) => {
 // PLANET ANIMATION
 // ----------------------------------------
 
-//const planetAnimationClock = new THREE.Clock();
-
 function animatePlanet(planet, elapsedTime) {
 
     const motion = planet.userData.motion;
@@ -2866,15 +3294,21 @@ function animatePlanet(planet, elapsedTime) {
 // ----------------------------------------
 // ANIMATION
 // ----------------------------------------
-const universeClock = new THREE.Clock();
+const universeTimer = new THREE.Timer();
 
 function animate() {
     requestAnimationFrame(animate);
 
-    const delta = Math.min(navigationClock.getDelta(), 0.05);
-    const elapsedTime = universeClock.getElapsedTime();
+    navigationTimer.update();
+    const delta = Math.min(navigationTimer.getDelta(), 0.05);
+    universeTimer.update();
+    const elapsedTime = universeTimer.getElapsed();
 
-    updateNavigation(delta);
+    if (cameraFocus.active) {
+        updateCameraFocus(delta);
+    } else {
+        updateNavigation(delta);
+    }
 
     stars.rotation.y += 0.00015;
     stars.rotation.x += 0.00005;
@@ -3043,9 +3477,16 @@ function animate() {
     });
 
     composer.render();
+    labelRenderer.render(scene, camera);
 }
 
 animate();
+
+// ----------------------------------------
+// LOAD DATABASE UNIVERSE DATA
+// ----------------------------------------
+
+loadUniverseData();
 
 // ----------------------------------------
 // RESIZE
@@ -3058,4 +3499,8 @@ window.addEventListener('resize', () => {
     renderer.setSize(window.innerWidth, window.innerHeight);
     composer.setSize(window.innerWidth, window.innerHeight);
 
+    labelRenderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
 });

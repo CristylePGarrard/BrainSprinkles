@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <title>BrainSprinkles — Idea Universe</title>
 
     <style>
@@ -22,6 +23,77 @@
     </style>
 </head>
 <body>
-    <script src="{{ url_for('static', filename='universe.bundle.js') }}"></script>
+
+<!-- ----------------------------------------
+     HOLOGRAPHIC ENTRY DISPLAY
+---------------------------------------- -->
+
+<section
+        id="entry-display"
+        class="entry-display"
+        aria-label="Database entry information"
+        hidden
+>
+
+    <div class="entry-display-header">
+        <div>
+            <div class="entry-display-system">
+                ◉ EXPLORER TERMINAL
+            </div>
+            <div class="entry-display-status">
+                DATABASE LINKED
+            </div>
+        </div>
+
+        <button
+                id="close-entry-display"
+                class="entry-display-close"
+                aria-label="Close entry display"
+                type="button"
+        >
+            ×
+        </button>
+    </div>
+
+    <div class="entry-display-content">
+
+        <div class="entry-display-category" id="entry-category">
+            ENTRY
+        </div>
+
+        <h2 id="entry-title">Entry Title</h2>
+
+        <div class="entry-display-section">
+            <div class="entry-display-label">ENTRY CONTENT</div>
+            <div id="entry-body" class="entry-display-body"></div>
+        </div>
+
+        <div class="entry-display-metadata">
+
+            <div>
+                <div class="entry-display-label">CREATED</div>
+                <div id="entry-created"></div>
+            </div>
+
+            <div>
+                <div class="entry-display-label">LAST UPDATED</div>
+                <div id="entry-updated"></div>
+            </div>
+
+        </div>
+
+        <div class="entry-display-footer">
+            <div id="entry-tags"></div>
+            <div id="entry-favorite"></div>
+        </div>
+
+        <div class="entry-display-id" id="entry-id"></div>
+
+    </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='universe.bundle.js') }}"></script>
+
 </body>
 </html>

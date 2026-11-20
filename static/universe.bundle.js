@@ -1226,7 +1226,7 @@
     }
     throw new Error(`THREE.TextureUtils: Unknown texture type ${type}.`);
   }
-  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PolyhedronGeometry, Curve, EllipseCurve, ArcCurve, tmp, tmp2, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, DirectionalLightShadow, DirectionalLight, fov, aspect, CubeCamera, ArrayCamera, Timer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Clock, Matrix2;
+  var REVISION, CullFaceNone, CullFaceBack, CullFaceFront, PCFShadowMap, PCFSoftShadowMap, VSMShadowMap, FrontSide, BackSide, DoubleSide, NoBlending, NormalBlending, AdditiveBlending, SubtractiveBlending, MultiplyBlending, CustomBlending, AddEquation, SubtractEquation, ReverseSubtractEquation, MinEquation, MaxEquation, ZeroFactor, OneFactor, SrcColorFactor, OneMinusSrcColorFactor, SrcAlphaFactor, OneMinusSrcAlphaFactor, DstAlphaFactor, OneMinusDstAlphaFactor, DstColorFactor, OneMinusDstColorFactor, SrcAlphaSaturateFactor, ConstantColorFactor, OneMinusConstantColorFactor, ConstantAlphaFactor, OneMinusConstantAlphaFactor, NeverDepth, AlwaysDepth, LessDepth, LessEqualDepth, EqualDepth, GreaterEqualDepth, GreaterDepth, NotEqualDepth, MultiplyOperation, MixOperation, AddOperation, NoToneMapping, LinearToneMapping, ReinhardToneMapping, CineonToneMapping, ACESFilmicToneMapping, CustomToneMapping, AgXToneMapping, NeutralToneMapping, UVMapping, CubeReflectionMapping, CubeRefractionMapping, EquirectangularReflectionMapping, EquirectangularRefractionMapping, RepeatWrapping, ClampToEdgeWrapping, MirroredRepeatWrapping, NearestFilter, NearestMipmapNearestFilter, NearestMipmapLinearFilter, LinearFilter, LinearMipmapNearestFilter, LinearMipmapLinearFilter, UnsignedByteType, ByteType, ShortType, UnsignedShortType, IntType, UnsignedIntType, FloatType, HalfFloatType, UnsignedShort4444Type, UnsignedShort5551Type, UnsignedInt248Type, UnsignedInt5999Type, UnsignedInt101111Type, AlphaFormat, RGBFormat, RGBAFormat, DepthFormat, DepthStencilFormat, RedFormat, RedIntegerFormat, RGFormat, RGIntegerFormat, RGBAIntegerFormat, RGB_S3TC_DXT1_Format, RGBA_S3TC_DXT1_Format, RGBA_S3TC_DXT3_Format, RGBA_S3TC_DXT5_Format, RGB_PVRTC_4BPPV1_Format, RGB_PVRTC_2BPPV1_Format, RGBA_PVRTC_4BPPV1_Format, RGBA_PVRTC_2BPPV1_Format, RGB_ETC1_Format, RGB_ETC2_Format, RGBA_ETC2_EAC_Format, R11_EAC_Format, SIGNED_R11_EAC_Format, RG11_EAC_Format, SIGNED_RG11_EAC_Format, RGBA_ASTC_4x4_Format, RGBA_ASTC_5x4_Format, RGBA_ASTC_5x5_Format, RGBA_ASTC_6x5_Format, RGBA_ASTC_6x6_Format, RGBA_ASTC_8x5_Format, RGBA_ASTC_8x6_Format, RGBA_ASTC_8x8_Format, RGBA_ASTC_10x5_Format, RGBA_ASTC_10x6_Format, RGBA_ASTC_10x8_Format, RGBA_ASTC_10x10_Format, RGBA_ASTC_12x10_Format, RGBA_ASTC_12x12_Format, RGBA_BPTC_Format, RGB_BPTC_SIGNED_Format, RGB_BPTC_UNSIGNED_Format, RED_RGTC1_Format, SIGNED_RED_RGTC1_Format, RED_GREEN_RGTC2_Format, SIGNED_RED_GREEN_RGTC2_Format, InterpolateDiscrete, InterpolateLinear, InterpolateSmooth, InterpolateBezier, ZeroCurvatureEnding, ZeroSlopeEnding, WrapAroundEnding, BasicDepthPacking, TangentSpaceNormalMap, ObjectSpaceNormalMap, NoColorSpace, SRGBColorSpace, LinearSRGBColorSpace, LinearTransfer, SRGBTransfer, KeepStencilOp, AlwaysStencilFunc, NeverCompare, LessCompare, EqualCompare, LessEqualCompare, GreaterCompare, NotEqualCompare, GreaterEqualCompare, AlwaysCompare, StaticDrawUsage, GLSL3, WebGLCoordinateSystem, WebGPUCoordinateSystem, _cache, _setConsoleFunction, ReversedDepthFuncs, EventDispatcher, _lut, _seed, DEG2RAD, RAD2DEG, MathUtils, Vector2, Quaternion, Vector3, _vector$c, _quaternion$5, Matrix3, _m3, LINEAR_REC709_TO_XYZ, XYZ_TO_LINEAR_REC709, ColorManagement, _canvas, ImageUtils, _sourceId, TextureSource, _textureId, _tempVec3, Texture, Vector4, RenderTarget, WebGLRenderTarget, DataArrayTexture, Data3DTexture, Matrix4, _v1$7, _m1$2, _zero, _one, _x, _y, _z, _matrix$2, _quaternion$4, Euler, Layers, _object3DId, _v1$6, _q1, _m1$1, _target, _position$4, _scale$3, _quaternion$3, _xAxis, _yAxis, _zAxis, _addedEvent, _removedEvent, _childaddedEvent, _childremovedEvent, Object3D, Group, _moveEvent, WebXRController, _colorKeywords, _hslA, _hslB, Color, _color, Scene, _v0$2, _v1$5, _v2$4, _v3$2, _vab, _vac, _vbc, _vap, _vbp, _vcp, _v40, _v41, _v42, Triangle, Box3, _points, _vector$b, _box$4, _v0$1, _v1$4, _v2$3, _f0, _f1, _f2, _center, _extents, _triangleNormal, _testAxis, _vector$a, _vector2$1, _id$2, BufferAttribute, Uint16BufferAttribute, Uint32BufferAttribute, Float32BufferAttribute, _box$3, _v1$3, _v2$2, Sphere, _id$1, _m1, _obj, _offset, _box$2, _boxMorphTargets, _vector$9, BufferGeometry, InterleavedBuffer, _vector$8, InterleavedBufferAttribute, _vector1, _vector2, _normalMatrix, Plane, _materialId, Material, SpriteMaterial, _geometry, _intersectPoint, _worldScale, _mvPosition, _alignedPosition, _rotatedPosition, _viewWorldMatrix, _vA$1, _vB$1, _vC$1, _uvA, _uvB, _uvC, Sprite, _vector$7, _segCenter, _segDir, _diff, Ray, MeshBasicMaterial, _inverseMatrix$3, _ray$3, _sphere$6, _sphereHitAt, _vA, _vB, _vC, _tempA, _morphA, _intersectionPoint, _intersectionPointWorld, Mesh, DataTexture, _sphere$3, _defaultSpriteCenter, _vector$6, Frustum, _projScreenMatrix$1, FrustumArray, LineBasicMaterial, _vStart, _vEnd, _inverseMatrix$1, _ray$1, _sphere$1, _intersectPointOnRay, _intersectPointOnSegment, Line, PointsMaterial, _inverseMatrix, _ray, _sphere, _position$3, Points, CubeTexture, CanvasTexture, DepthTexture, CubeDepthTexture, ExternalTexture, BoxGeometry, PolyhedronGeometry, Curve, EllipseCurve, ArcCurve, tmp, tmp2, px, py, pz, CatmullRomCurve3, CubicBezierCurve, CubicBezierCurve3, LineCurve, LineCurve3, QuadraticBezierCurve, QuadraticBezierCurve3, SplineCurve, Curves, CurvePath, Path, Shape, Earcut, ShapeUtils, ExtrudeGeometry, WorldUVGenerator, IcosahedronGeometry, PlaneGeometry, RingGeometry, SphereGeometry, UniformsUtils, default_vertex, default_fragment, ShaderMaterial, RawShaderMaterial, MeshStandardMaterial, MeshDepthMaterial, MeshDistanceMaterial, Interpolant, CubicInterpolant, LinearInterpolant, DiscreteInterpolant, BezierInterpolant, KeyframeTrack, BooleanKeyframeTrack, ColorKeyframeTrack, NumberKeyframeTrack, QuaternionLinearInterpolant, QuaternionKeyframeTrack, StringKeyframeTrack, VectorKeyframeTrack, LoadingManager, DefaultLoadingManager, Loader, Light, HemisphereLight, _projScreenMatrix, _lightPositionWorld, _lookTarget, LightShadow, _position$2, _quaternion$2, _scale$2, Camera, _v3$1, _minTarget, _maxTarget, PerspectiveCamera, OrthographicCamera, DirectionalLightShadow, DirectionalLight, fov, aspect, CubeCamera, ArrayCamera, Timer, _RESERVED_CHARS_RE, _reservedRe, _wordChar, _wordCharOrDot, _directoryRe, _nodeRe, _objectRe, _propertyRe, _trackRe, _supportedObjectNames, Composite, PropertyBinding, _controlInterpolantsResultBuffer, Matrix2;
   var init_three_core = __esm({
     "node_modules/three/build/three.core.js"() {
       REVISION = "187";
@@ -20189,69 +20189,6 @@
         ]
       ];
       _controlInterpolantsResultBuffer = new Float32Array(1);
-      Clock = class {
-        /**
-         * Constructs a new clock.
-         *
-         * @deprecated since 183.
-         * @param {boolean} [autoStart=true] - Whether to automatically start the clock when
-         * `getDelta()` is called for the first time.
-         */
-        constructor(autoStart = true) {
-          this.autoStart = autoStart;
-          this.startTime = 0;
-          this.oldTime = 0;
-          this.elapsedTime = 0;
-          this.running = false;
-          warn("Clock: This module has been deprecated. Please use THREE.Timer instead.");
-        }
-        /**
-         * Starts the clock. When `autoStart` is set to `true`, the method is automatically
-         * called by the class.
-         */
-        start() {
-          this.startTime = performance.now();
-          this.oldTime = this.startTime;
-          this.elapsedTime = 0;
-          this.running = true;
-        }
-        /**
-         * Stops the clock.
-         */
-        stop() {
-          this.getElapsedTime();
-          this.running = false;
-          this.autoStart = false;
-        }
-        /**
-         * Returns the elapsed time in seconds.
-         *
-         * @return {number} The elapsed time.
-         */
-        getElapsedTime() {
-          this.getDelta();
-          return this.elapsedTime;
-        }
-        /**
-         * Returns the delta time in seconds.
-         *
-         * @return {number} The delta time.
-         */
-        getDelta() {
-          let diff = 0;
-          if (this.autoStart && !this.running) {
-            this.start();
-            return 0;
-          }
-          if (this.running) {
-            const newTime = performance.now();
-            diff = (newTime - this.oldTime) / 1e3;
-            this.oldTime = newTime;
-            this.elapsedTime += diff;
-          }
-          return diff;
-        }
-      };
       Matrix2 = class {
         static {
           this.prototype.isMatrix2 = true;
@@ -32719,6 +32656,157 @@ void main() {
     }
   });
 
+  // node_modules/three/examples/jsm/renderers/CSS2DRenderer.js
+  var CSS2DObject, _vector, _viewMatrix, _viewProjectionMatrix, _a, _b, CSS2DRenderer;
+  var init_CSS2DRenderer = __esm({
+    "node_modules/three/examples/jsm/renderers/CSS2DRenderer.js"() {
+      init_three_module();
+      CSS2DObject = class extends Object3D {
+        /**
+         * Constructs a new CSS2D object.
+         *
+         * @param {HTMLElement} [element] - The DOM element.
+         */
+        constructor(element = document.createElement("div")) {
+          super();
+          this.isCSS2DObject = true;
+          this.element = element;
+          this.element.style.position = "absolute";
+          this.element.style.userSelect = "none";
+          this.element.setAttribute("draggable", false);
+          this.center = new Vector2(0.5, 0.5);
+          this.rotation2D = 0;
+          this.addEventListener("removed", function() {
+            this.traverse(function(object) {
+              if (object.element && object.element instanceof object.element.ownerDocument.defaultView.Element && object.element.parentNode !== null) {
+                object.element.remove();
+              }
+            });
+          });
+        }
+        copy(source, recursive) {
+          super.copy(source, recursive);
+          this.element = source.element.cloneNode(true);
+          this.center = source.center;
+          this.rotation2D = source.rotation2D;
+          return this;
+        }
+      };
+      _vector = new Vector3();
+      _viewMatrix = new Matrix4();
+      _viewProjectionMatrix = new Matrix4();
+      _a = new Vector3();
+      _b = new Vector3();
+      CSS2DRenderer = class {
+        /**
+         * Constructs a new CSS2D renderer.
+         *
+         * @param {CSS2DRenderer~Parameters} [parameters] - The parameters.
+         */
+        constructor(parameters = {}) {
+          const _this = this;
+          let _width, _height;
+          let _widthHalf, _heightHalf;
+          const cache = {
+            objects: /* @__PURE__ */ new WeakMap()
+          };
+          const domElement = parameters.element !== void 0 ? parameters.element : document.createElement("div");
+          domElement.style.overflow = "hidden";
+          this.domElement = domElement;
+          this.sortObjects = true;
+          this.getSize = function() {
+            return {
+              width: _width,
+              height: _height
+            };
+          };
+          this.render = function(scene, camera) {
+            if (scene.matrixWorldAutoUpdate === true) scene.updateMatrixWorld();
+            if (camera.parent === null && camera.matrixWorldAutoUpdate === true) camera.updateMatrixWorld();
+            _viewMatrix.copy(camera.matrixWorldInverse);
+            _viewProjectionMatrix.multiplyMatrices(camera.projectionMatrix, _viewMatrix);
+            renderObject(scene, scene, camera);
+            if (this.sortObjects) zOrder2(scene);
+          };
+          this.setSize = function(width, height) {
+            _width = width;
+            _height = height;
+            _widthHalf = _width / 2;
+            _heightHalf = _height / 2;
+            domElement.style.width = width + "px";
+            domElement.style.height = height + "px";
+          };
+          function hideObject(object) {
+            if (object.isCSS2DObject) object.element.style.display = "none";
+            for (let i = 0, l = object.children.length; i < l; i++) {
+              hideObject(object.children[i]);
+            }
+          }
+          function renderObject(object, scene, camera) {
+            if (object.visible === false) {
+              hideObject(object);
+              return;
+            }
+            if (object.isCSS2DObject) {
+              _vector.setFromMatrixPosition(object.matrixWorld);
+              _vector.applyMatrix4(_viewProjectionMatrix);
+              const visible = _vector.z >= -1 && _vector.z <= 1 && object.layers.test(camera.layers) === true;
+              const element = object.element;
+              element.style.display = visible === true ? "" : "none";
+              if (visible === true) {
+                object.onBeforeRender(_this, scene, camera);
+                const cx = 100 * object.center.x;
+                const cy = 100 * object.center.y;
+                element.style.transformOrigin = `${cx}% ${cy}%`;
+                const angle = -object.rotation2D;
+                const tx = _vector.x * _widthHalf + _widthHalf;
+                const ty = -_vector.y * _heightHalf + _heightHalf;
+                element.style.transform = `translate(${-cx}%, ${-cy}%) translate(${tx}px, ${ty}px) rotate(${angle}rad)`;
+                if (element.parentNode !== domElement) {
+                  domElement.appendChild(element);
+                }
+                object.onAfterRender(_this, scene, camera);
+              }
+              const objectData = {
+                distanceToCameraSquared: getDistanceToSquared(camera, object)
+              };
+              cache.objects.set(object, objectData);
+            }
+            for (let i = 0, l = object.children.length; i < l; i++) {
+              renderObject(object.children[i], scene, camera);
+            }
+          }
+          function getDistanceToSquared(object1, object2) {
+            _a.setFromMatrixPosition(object1.matrixWorld);
+            _b.setFromMatrixPosition(object2.matrixWorld);
+            return _a.distanceToSquared(_b);
+          }
+          function filterAndFlatten(scene) {
+            const result = [];
+            scene.traverseVisible(function(object) {
+              if (object.isCSS2DObject) result.push(object);
+            });
+            return result;
+          }
+          function zOrder2(scene) {
+            const sorted = filterAndFlatten(scene).sort(function(a, b) {
+              if (a.renderOrder !== b.renderOrder) {
+                return b.renderOrder - a.renderOrder;
+              }
+              const distanceA = cache.objects.get(a).distanceToCameraSquared;
+              const distanceB = cache.objects.get(b).distanceToCameraSquared;
+              return distanceA - distanceB;
+            });
+            const zMax = sorted.length;
+            for (let i = 0, l = sorted.length; i < l; i++) {
+              sorted[i].element.style.zIndex = zMax - i;
+            }
+          }
+        }
+      };
+    }
+  });
+
   // frontend/universe.js
   var require_universe = __commonJS({
     "frontend/universe.js"() {
@@ -32726,6 +32814,7 @@ void main() {
       init_EffectComposer();
       init_RenderPass();
       init_UnrealBloomPass();
+      init_CSS2DRenderer();
       var scene = new Scene();
       scene.background = new Color(1050656);
       var camera = new PerspectiveCamera(
@@ -32751,6 +32840,17 @@ void main() {
       renderer.setSize(window.innerWidth, window.innerHeight);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       document.body.appendChild(renderer.domElement);
+      var labelRenderer = new CSS2DRenderer();
+      labelRenderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+      );
+      labelRenderer.domElement.style.position = "absolute";
+      labelRenderer.domElement.style.top = "0";
+      labelRenderer.domElement.style.left = "0";
+      labelRenderer.domElement.style.pointerEvents = "none";
+      labelRenderer.domElement.style.zIndex = "1";
+      document.body.appendChild(labelRenderer.domElement);
       var composer = new EffectComposer(renderer);
       var renderPass = new RenderPass(scene, camera);
       composer.addPass(renderPass);
@@ -32779,8 +32879,40 @@ void main() {
         yaw: navigation.yaw,
         pitch: navigation.pitch
       };
-      var navigationClock = new Clock();
+      var navigationTimer = new Timer();
       var navigationVelocity = new Vector3();
+      var cameraFocus = {
+        active: false,
+        elapsed: 0,
+        duration: 0.8,
+        targetSize: 5,
+        startPosition: new Vector3(),
+        targetPosition: new Vector3()
+      };
+      function focusOnObject(object) {
+        if (!object) return;
+        const objectPosition = new Vector3();
+        object.getWorldPosition(objectPosition);
+        const bounds = new Box3().setFromObject(object);
+        const size = new Vector3();
+        bounds.getSize(size);
+        const objectSize = Math.max(
+          size.x,
+          size.y,
+          size.z
+        );
+        const distance = Math.max(
+          objectSize * 2,
+          cameraFocus.targetSize
+        );
+        const forward = new Vector3();
+        camera.getWorldDirection(forward);
+        cameraFocus.startPosition.copy(camera.position);
+        cameraFocus.targetPosition.copy(objectPosition).addScaledVector(forward, -distance);
+        cameraFocus.elapsed = 0;
+        cameraFocus.active = true;
+        navigationVelocity.set(0, 0, 0);
+      }
       var navigationForward = new Vector3();
       var navigationRight = new Vector3();
       var navigationUp = new Vector3(0, 1, 0);
@@ -32888,6 +33020,24 @@ void main() {
           navigationVelocity,
           delta
         );
+      }
+      function updateCameraFocus(delta) {
+        if (!cameraFocus.active) return;
+        cameraFocus.elapsed += delta;
+        const progress = Math.min(
+          cameraFocus.elapsed / cameraFocus.duration,
+          1
+        );
+        const easedProgress = progress * progress * (3 - 2 * progress);
+        camera.position.lerpVectors(
+          cameraFocus.startPosition,
+          cameraFocus.targetPosition,
+          easedProgress
+        );
+        if (progress >= 1) {
+          camera.position.copy(cameraFocus.targetPosition);
+          cameraFocus.active = false;
+        }
       }
       var starCount = 1200;
       var starGeometry = new BufferGeometry();
@@ -34541,6 +34691,195 @@ void main() {
           startingRotation: planet.rotation.y
         };
       }
+      var entryVisualFactories = {
+        // Thoughts become fluffy clouds.
+        thought: (position) => createCloud({
+          type: "fluffy_cloud",
+          palette: "cottonCandy",
+          position,
+          scale: randomRange(0.8, 1.2)
+        }),
+        // To-dos become wispy clouds.
+        "to-do": (position) => createCloud({
+          type: "wispy_cloud",
+          palette: "unicornSky",
+          position,
+          scale: randomRange(0.7, 1)
+        }),
+        // Ideas become stretched clouds.
+        idea: (position) => createCloud({
+          type: "stretched_cloud",
+          palette: "rainbowDream",
+          position,
+          scale: randomRange(0.7, 1)
+        }),
+        // Memories become asteroids.
+        memory: (position) => createAsteroid({
+          size: [0.7, 1.2],
+          position,
+          role: "data"
+        }),
+        // Projects become rocky planets.
+        project: (position) => createPlanet({
+          size: [1.2, 1.7],
+          position,
+          palette: "brightBoldColors",
+          role: "data"
+        }),
+        // Journal entries become gas giants.
+        journal: (position) => createGasGiant({
+          size: [1.5, 2],
+          position,
+          palette: "sunsetSymphony",
+          role: "data"
+        }),
+        // Uncategorized entries become sparkly stars.
+        entry: (position) => createWhimsicalStar({
+          size: [0.8, 1.2],
+          position,
+          role: "data"
+        })
+      };
+      var databaseObjects = /* @__PURE__ */ new Map();
+      function createDatabaseLabel(entry, object) {
+        const labelElement = document.createElement("div");
+        labelElement.className = "database-label";
+        labelElement.style.pointerEvents = "auto";
+        labelElement.style.cursor = "pointer";
+        const header = document.createElement("div");
+        header.className = "database-label-header";
+        header.textContent = "DATABASE OBJECT";
+        const title = document.createElement("div");
+        title.className = "database-label-title";
+        title.textContent = entry.title?.trim() || "Untitled Entry";
+        const id = document.createElement("div");
+        id.className = "database-label-id";
+        const shortId = `${entry.id.slice(0, 8)}...${entry.id.slice(-5)}`;
+        id.textContent = `ID: ${shortId}`;
+        labelElement.appendChild(header);
+        labelElement.appendChild(title);
+        labelElement.appendChild(id);
+        const label = new CSS2DObject(labelElement);
+        label.position.set(0, 2.2, 0);
+        object.add(label);
+        labelElement.addEventListener("click", (event) => {
+          event.stopPropagation();
+          focusOnObject(object);
+          showEntryDisplay(entry);
+        });
+        return label;
+      }
+      var entryDisplay = document.getElementById("entry-display");
+      var closeEntryDisplay = document.getElementById("close-entry-display");
+      function showEntryDisplay(entry) {
+        if (!entry || !entryDisplay) return;
+        document.getElementById("entry-category").textContent = (entry.kind || "Entry").toUpperCase();
+        document.getElementById("entry-title").textContent = entry.title?.trim() || "Untitled Entry";
+        document.getElementById("entry-body").textContent = entry.body || "No content available.";
+        document.getElementById("entry-created").textContent = formatEntryDate(entry.created_at);
+        document.getElementById("entry-updated").textContent = formatEntryDate(entry.updated_at);
+        document.getElementById("entry-tags").textContent = entry.tags?.length ? `TAGS: ${entry.tags.join(", ")}` : "NO TAGS";
+        document.getElementById("entry-favorite").textContent = entry.is_favorite ? "\u2605 FAVORITE" : "\u2606 NOT FAVORITE";
+        document.getElementById("entry-id").textContent = `DATABASE ID: ${entry.id}`;
+        entryDisplay.hidden = false;
+        requestAnimationFrame(() => {
+          entryDisplay.classList.add("visible");
+        });
+      }
+      function formatEntryDate(dateString) {
+        if (!dateString) return "Unknown";
+        const date = new Date(dateString);
+        if (Number.isNaN(date.getTime())) return "Unknown";
+        return date.toLocaleDateString(void 0, {
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      }
+      function hideEntryDisplay() {
+        if (!entryDisplay) return;
+        entryDisplay.classList.remove("visible");
+        setTimeout(() => {
+          if (!entryDisplay.classList.contains("visible")) {
+            entryDisplay.hidden = true;
+          }
+        }, 250);
+      }
+      closeEntryDisplay?.addEventListener("click", hideEntryDisplay);
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          hideEntryDisplay();
+        }
+      });
+      function createEntryObject(entry, position = null) {
+        if (!entry?.id) {
+          console.warn("Cannot create object: entry has no ID.", entry);
+          return null;
+        }
+        const kind = (entry.kind || "Entry").trim().toLowerCase();
+        const factory = entryVisualFactories[kind];
+        if (!factory) {
+          console.warn(`No visual mapping for entry type: ${entry.kind}`);
+          return null;
+        }
+        const finalPosition = position ?? randomCloudPosition({
+          x: [-35, 35],
+          y: [-20, 20],
+          z: [-55, 10]
+        });
+        const object = factory(finalPosition);
+        object.userData = {
+          ...object.userData,
+          entryId: entry.id,
+          entry,
+          entryKind: entry.kind || "Entry",
+          isDatabaseEntry: true,
+          role: "data"
+        };
+        createDatabaseLabel(entry, object);
+        return object;
+      }
+      function registerDatabaseObject(object, entry) {
+        if (!object) return;
+        const objectType = object.userData.objectType;
+        const cloudType = object.userData.cloudType;
+        if (cloudType) {
+          clouds.push(object);
+        } else if (objectType === "asteroid") {
+          asteroids.push(object);
+        } else if (objectType === "planet") {
+          planets.push(object);
+        } else if (objectType === "gas_giant") {
+          gasGiants.push(object);
+        } else if (objectType === "whimsical_star") {
+          whimsicalStars.push(object);
+        }
+        scene.add(object);
+        databaseObjects.set(entry.id, object);
+      }
+      async function loadUniverseData() {
+        try {
+          const response = await fetch("/api/universe");
+          if (!response.ok) {
+            throw new Error(`HTTP error: ${response.status}`);
+          }
+          const universeData = await response.json();
+          universeData.entries.forEach((entry) => {
+            if (entry.deleted) return;
+            const object = createEntryObject(entry);
+            registerDatabaseObject(object, entry);
+          });
+          console.log("Universe data loaded:", universeData);
+          console.log(
+            `Entries loaded: ${databaseObjects.size}`,
+            `Links available: ${universeData.links.length}`
+          );
+          return universeData;
+        } catch (error2) {
+          console.error("Could not load universe data:", error2);
+          return null;
+        }
+      }
       var planets = [];
       var planetConfigurations = [
         {
@@ -34600,7 +34939,7 @@ void main() {
         scene.add(planet);
       });
       var asteroids = [];
-      var totalAsteroids = 20;
+      var totalAsteroids = 30;
       for (let i = 0; i < totalAsteroids; i++) {
         const asteroid = createAsteroid({
           size: [0.4, 0.95],
@@ -34612,7 +34951,7 @@ void main() {
       var clouds = [];
       var cloudTypes = Object.keys(cloudGenerators);
       var paletteNames = Object.keys(cloudPalettes);
-      var totalClouds = 15;
+      var totalClouds = 25;
       for (let i = 0; i < totalClouds; i++) {
         const randomType = cloudTypes[Math.floor(Math.random() * cloudTypes.length)];
         const randomPalette = paletteNames[Math.floor(Math.random() * paletteNames.length)];
@@ -34664,12 +35003,18 @@ void main() {
         planet.position.x = basePosition[0] + Math.sin(elapsedTime * driftSpeed + phase) * driftAmplitude;
         planet.position.z = basePosition[2] + Math.cos(elapsedTime * driftSpeed + phase) * driftAmplitude;
       }
-      var universeClock = new Clock();
+      var universeTimer = new Timer();
       function animate() {
         requestAnimationFrame(animate);
-        const delta = Math.min(navigationClock.getDelta(), 0.05);
-        const elapsedTime = universeClock.getElapsedTime();
-        updateNavigation(delta);
+        navigationTimer.update();
+        const delta = Math.min(navigationTimer.getDelta(), 0.05);
+        universeTimer.update();
+        const elapsedTime = universeTimer.getElapsed();
+        if (cameraFocus.active) {
+          updateCameraFocus(delta);
+        } else {
+          updateNavigation(delta);
+        }
         stars.rotation.y += 15e-5;
         stars.rotation.x += 5e-5;
         clouds.forEach((cloud) => {
@@ -34769,13 +35114,19 @@ void main() {
           );
         });
         composer.render();
+        labelRenderer.render(scene, camera);
       }
       animate();
+      loadUniverseData();
       window.addEventListener("resize", () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
         composer.setSize(window.innerWidth, window.innerHeight);
+        labelRenderer.setSize(
+          window.innerWidth,
+          window.innerHeight
+        );
       });
     }
   });
